@@ -103,8 +103,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
   Teilschritte werden gesprochen und sind abschaltbar (ADR 0012).
-- Robustheit (beschädigte Daten, Absturz, Autostart als Start-App, Display, Lautstärke, Sprachausgabe-Ausfall):
-  Entwurf in [ADR 0014](docs/adr/0014-robustheit.md) (Status `Akzeptiert`).
+- Robustheit (Prüfung beim Einlesen, beschädigte Daten, Absturz, Display, Sprachausgabe-Ausfall; Autostart zurückgestellt):
+  Entwurf in [ADR 0014](docs/adr/0014-robustheit.md) (Status `Vorgeschlagen`).
 
 ## Nächste Schritte
 
