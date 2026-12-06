@@ -40,7 +40,9 @@ paket.zip
 
 - Unterstützt werden **JPEG und PNG**; weitere Formate (z. B. WebP) können später folgen.
 - Beim Import werden Bilder auf eine Maximalkantenlänge verkleinert (Richtwert 512–800 px). Der Export liefert die gespeicherte Fassung.
-- Im Admin-Editor ist ein Bild pro Kachel Pflicht. Beim Import ist ein fehlendes Bild nur eine Warnung.
+- Jede Kachel hat ein Motiv: ein Bild oder ein Emoji (siehe [ADR 0007](0007-kachelmotiv-bild-oder-emoji.md)).
+  Im Admin-Editor ist es Pflicht, beim Import ist ein fehlendes Motiv nur eine Warnung.
+  Ein Paket ohne Bilder (nur Emojis) enthält keinen Ordner `bilder/`.
 
 **Import: Ersetzen**
 

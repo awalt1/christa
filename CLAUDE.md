@@ -70,6 +70,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank.
 - **Austausch:** ZIP-Paket mit `inhalt.yaml` und `bilder/` (relative Pfade, JPEG/PNG), Import ersetzt den Stand atomar,
   kein automatisches Backup ([ADR 0006](docs/adr/0006-export-import-paket-zip.md)).
+- **Kachelmotiv:** pro Kachel entweder ein Bild oder ein Emoji ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
 
 ## Offene Punkte
 
