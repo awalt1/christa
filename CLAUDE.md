@@ -70,7 +70,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank.
 - **Austausch:** ZIP-Paket mit `inhalt.yaml` und `bilder/` (relative Pfade, JPEG/PNG), Import ersetzt den Stand atomar,
   kein automatisches Backup ([ADR 0006](docs/adr/0006-export-import-paket-zip.md)).
-- **Kachelmotiv:** pro Kachel entweder ein Bild oder ein Emoji ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
+- **Kachelmotiv:** pro Kachel entweder ein Bild oder ein bis drei Emojis ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
+  Emojis werden mit mitgelieferten OpenMoji-Grafiken gezeichnet, CC BY-SA 4.0, Namensnennung nötig
+  ([ADR 0008](docs/adr/0008-openmoji-als-emoji-grafiken.md)).
 
 ## Offene Punkte
 

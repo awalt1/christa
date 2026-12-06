@@ -54,3 +54,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0005](0005-ausrichtung-quadratische-kacheln.md) | Quadratische Kacheln, Ausrichtung als Einstellung | Akzeptiert |
 | [0006](0006-export-import-paket-zip.md) | Export/Import als ZIP-Paket aus YAML und Bildern | Vorgeschlagen |
 | [0007](0007-kachelmotiv-bild-oder-emoji.md) | Kachelmotiv: Bild oder Emoji | Vorgeschlagen |
+| [0008](0008-openmoji-als-emoji-grafiken.md) | OpenMoji als mitgelieferte Emoji-Grafiken | Vorgeschlagen |

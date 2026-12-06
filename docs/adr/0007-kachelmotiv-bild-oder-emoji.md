@@ -13,19 +13,19 @@ Kacheln werden nicht von der Zielperson selbst angelegt, sondern von Bezugsperso
 einrichten. Die Auswahl darf deshalb umfangreich sein und muss nicht auf die Bedienbarkeit durch die Zielperson
 ausgelegt werden.
 
-Zu beachten: Emojis werden vom System gezeichnet. Das Zielgerät hat Android 10, dessen Emoji-Schrift neuere
-Emojis nicht kennt (sie erscheinen dann als leeres Kästchen). Auf dem Desktop sehen Emojis anders aus als auf dem Tablet.
+Zu beachten: Die Emoji-Schrift des Systems ist uneinheitlich. Das Zielgerät hat Android 10, dessen Schrift neuere
+Emojis nicht kennt, und auf dem Desktop sehen Emojis anders aus als auf dem Tablet. Die Darstellung regelt ADR 0008.
 
 ## Betrachtete Optionen
 
 1. **Nur Bilder:** einheitlich, aber für einfache Sachen unnötig aufwendig.
 2. **Bild oder Emoji, pro Kachel wählbar:** flexibel, Emojis sofort verfügbar, ohne Datei.
-   - Nachteil: Darstellung hängt von der Emoji-Schrift des Geräts ab.
-3. **Zusätzlich eine mitgelieferte Symbolbibliothek:** viel Aufwand und eigene Lizenzprüfung, vorerst nicht nötig.
+   - Nachteil: Die Darstellung muss einheitlich gelöst werden (ADR 0008).
+3. **Zusätzlich eine eigene Symbolbibliothek:** viel Aufwand, durch die Emoji-Auswahl vorerst nicht nötig.
 
 ## Entscheidung
 
-Wir nutzen **Bild oder Emoji (Option 2)**. Jede Kachel hat genau ein Motiv:
+Wir nutzen **Bild oder Emoji (Option 2)**. Jede Kachel hat genau ein Motiv (ein Bild oder ein Emoji-Motiv):
 
 ```yaml
 - id: beispiel-1
@@ -45,7 +45,8 @@ Wir nutzen **Bild oder Emoji (Option 2)**. Jede Kachel hat genau ein Motiv:
 - Der Admin-Editor bietet beim Anlegen beide Wege an: Bild hochladen oder Emojis wählen. Die Auswahl umfasst
   **alle Emojis**, nicht nur eine kuratierte Teilmenge, mit **Textsuche** (deutsche Suchbegriffe, z. B. „Tee“
   findet 🍵) und Kategorien. Die Suche filtert die Liste schon während der Eingabe.
-  Solange die Emoji-Schrift des Geräts verwendet wird, zeigt die Auswahl nur Emojis, die das Gerät darstellen kann.
+  Gezeichnet werden die Emojis mit mitgelieferten Grafiken statt mit der Schrift des Geräts
+  (siehe [ADR 0008](0008-openmoji-als-emoji-grafiken.md)).
 - Gelten gleichzeitig `bild` und `emoji`, hat das Bild Vorrang und der Import meldet eine Warnung.
   Fehlt beides oder ist das Motiv nicht darstellbar, erscheint ein neutrales Platzhaltermotiv (ebenfalls Warnung, kein Fehler).
 - Die Pflicht aus ADR 0006 lautet damit: im Editor ein Motiv (Bild oder Emoji) pro Kachel, beim Import nur Warnung.
@@ -53,12 +54,9 @@ Wir nutzen **Bild oder Emoji (Option 2)**. Jede Kachel hat genau ein Motiv:
 ## Konsequenzen
 
 - Positiv: einfache Kacheln sind in Sekunden angelegt, Pakete werden kleiner.
-- Negativ / in Kauf genommen: Emojis sehen auf Tablet und PC unterschiedlich aus.
-  Auf dem Zielgerät dürfen nur dort darstellbare Emojis angeboten werden.
+- Negativ / in Kauf genommen: Die Emoji-Grafiken müssen mit der App ausgeliefert werden (ADR 0008).
 - Bei drei Emojis wird jedes kleiner dargestellt. Das Layout in der quadratischen Kachel (nebeneinander oder
   gestaffelt) wird im Prototyp ausprobiert.
 - Die Textsuche braucht deutsche Namen und Schlagwörter zu jedem Emoji. Dafür bieten sich die Unicode-CLDR-Annotationen
   an (Lizenz vor der Einbindung prüfen). Sie liegen als Datei in der App, die Suche funktioniert offline.
-- Folgearbeiten: Darstellung der Emojis im Prototyp auf dem Tablet prüfen. Falls sie nicht überzeugt oder
-  Lücken hat, eine Emoji-Schrift mitliefern (z. B. Noto Color Emoji unter OFL, Lizenz vorher prüfen),
-  dann ist die Darstellung überall gleich und offline gesichert.
+- Folgearbeiten: Darstellung der Emojis im Prototyp auf dem Tablet prüfen (siehe ADR 0008).
