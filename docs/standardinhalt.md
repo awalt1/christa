@@ -4,6 +4,8 @@
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Persönliches ergänzen Bezugspersonen
 > im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
 > mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), Status `Vorgeschlagen`).
+> Personen werden zentral im Optionsmenü angelegt und über Platzhalter eingesetzt
+> ([ADR 0016](adr/0016-personen-und-platzhalter.md), Status `Vorgeschlagen`).
 
 ## 1. Leitlinien
 
@@ -25,8 +27,11 @@
    nur schwer sprechen.“ und „Lass mir bitte Zeit.“ gehören zum Standard. Pflegethemen sind knapp und sachlich formuliert.
 7. **Redundanz ist erlaubt.** Eine Aussage darf an zwei Stellen stehen, wenn man sie an beiden natürlich sucht
    (z. B. „Wann kommt …“ unter *Gespräch & Fragen* und unter *Familie & Menschen*).
-8. **Generisch und erweiterbar.** Der Standard deckt den Alltag ab. Lieblingsgetränke, Personen mit Foto, Sendungen
-   und Orte kommen im Admin-Modus dazu und stehen dann vorn in ihrer Ebene.
+8. **Generisch und erweiterbar.** Der Standard deckt den Alltag ab. Lieblingsgetränke, Sendungen und Orte kommen im
+   Admin-Modus dazu und stehen dann vorn in ihrer Ebene.
+9. **Personen nur einmal anlegen.** Familie, Freunde und Haustiere werden im Optionsmenü einmal angelegt (ADR 0016).
+   Der Standard enthält an allen passenden Stellen Platzhalter, dort erscheinen die Personen automatisch mit Foto.
+   Ohne Personen bleiben diese Stellen unsichtbar.
 
 ## 2. Kachelarten und Sprachregeln
 
@@ -38,6 +43,7 @@
 | **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch.“ |
 | **Kurzbeschriftung** (`satz`) | kurze Beschriftung, gesprochen wird ein ganzer Satz | „Pfefferminz“ → „Einen Pfefferminztee, bitte.“ |
 | **Joker** | offenes Ende, Gegenüber fragt nach | „etwas anderes.“, „hier, ich zeige es dir.“ |
+| **Personen-Platzhalter** | erscheint einmal je Person, mit Foto und passendem Fall (ADR 0016) | „Wie geht es“ → „{wem}?“ ergibt „Wie geht es Oma?“ |
 
 **Sprachregeln für Bausteine**
 
@@ -51,6 +57,9 @@
 - Einzelne Wünsche, die für sich stehen, enden mit „, bitte.“: „Ein Glas Wasser, bitte.“
 - Kacheltexte sind kurz: Richtwert höchstens etwa 25 Zeichen beziehungsweise zwei Zeilen. Längere Sätze laufen über
   `satz` mit kurzer Beschriftung.
+- Personen stehen nie fest im Baum, sondern als Platzhalter: `{wer}` (Nominativ), `{wem}` (Dativ), `{wen}` (Akkusativ).
+  Jeder Satz mit Platzhalter muss für eine einzelne Person oder ein einzelnes Tier stimmen (Einzahl). Sätze, die nur
+  für Menschen oder nur für Tiere passen, tragen `nur: menschen` bzw. `nur: tiere`.
 - Anrede: **du** (Familie, vertraute Pflege). Für Fremde gibt es eine kleine Sammlung in Sie-Form (5.6).
 - Der Text ist in der Ich-Form ohne grammatisches Geschlecht formuliert („Ich bin müde.“), damit er für alle passt.
 
@@ -87,7 +96,8 @@ liegt. Sie dient auch als Nachschlagetabelle „Wo finde ich …?“ für Bezugs
 | Meinung, Selbstbestimmung | gut finden, anderer Meinung, selbst entscheiden, umentschieden | Gespräch & Fragen › Meine Meinung |
 | Anlässe | Geburtstag, Feiertage, Gute Besserung, Beileid, Prost | Gespräch & Fragen › Glückwünsche |
 | Fremde | Sie-Form, Geduld, „Sprechen Sie mit mir“ | Gespräch & Fragen › Mit Fremden |
-| Familie | Wie geht es …, Wann kommt …, anrufen, grüßen, erzählen lassen | Familie & Menschen |
+| Familie, Freunde | Wie geht es …, Wann kommt …, anrufen, grüßen, holen, vermissen, erzählen lassen | Familie & Menschen (Personenseite und Listen), dazu Platzhalter in anderen Themen |
+| Haustiere | wie geht es, Futter, streicheln, zu mir bringen | Familie & Menschen (Personen mit `tier: true`) |
 | Besuch | schön, dass du da bist, bleib noch, wann kommst du wieder, kein Besuch | Familie & Menschen › Besuch |
 | Fernsehen | an/aus, laut/leise, Art der Sendung, Untertitel | Freizeit › Fernsehen |
 | Musik und Radio | Musikrichtung, Hörbuch, lauter/leiser, singen | Freizeit › Musik & Radio |
@@ -141,8 +151,13 @@ Name [T]            Themenkachel: öffnet die nächste Ebene, wird nicht gesproc
 Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" nur Notation, nicht im Text)
 Aussage.            Ende des Pfads: der Satz aus allen Bausteinen wird gesprochen
 Kurz → „Satz.“      Beschriftung „Kurz“, gesprochen wird der ganze Satz (Feld satz)
+{wer} {wem} {wen}   Personen-Platzhalter: an dieser Stelle erscheint je Person eine Kachel (ADR 0016)
+[nur Menschen]      Kachel erscheint nur für Menschen (nur: menschen), entsprechend [nur Tiere]
 -- Seite 2 --       ab hier nächste Seite (bei 4×2, also 8 Kacheln pro Seite)
 ```
+
+Seitenumbrüche sind **ohne Personen** gezählt. Jede angelegte Person verschiebt die Kacheln hinter ihrem Platzhalter
+um einen Platz.
 
 Emojis sind Vorschläge für die ersten beiden Ebenen und werden beim Anlegen gegen OpenMoji geprüft
 ([ADR 0008](adr/0008-openmoji-als-emoji-grafiken.md)). Tiefere Ebenen bekommen ihre Motive erst im Paket.
@@ -358,6 +373,9 @@ Hilfe & Pflege [T]
       eine Wärmflasche.
       einen Schal.
       etwas Leichteres zum Anziehen.
+   Bitte hol …
+      {wen}.                      [nur Menschen]
+      jemanden.
    Bitte bleib kurz bei mir.
    Bitte lass mich kurz allein.
    Mir ist etwas heruntergefallen.
@@ -694,6 +712,7 @@ Befinden & Gefühle [T]
       schwach.
       fit.
    🥳 Ich freue mich …
+      auf {wen}.
       auf den Besuch.
       über den Besuch.
       auf das Essen.
@@ -703,6 +722,7 @@ Befinden & Gefühle [T]
       darüber.
       sehr.
    💭 Ich vermisse …
+      {wen}.
       dich.
       euch.
       die Familie.
@@ -820,6 +840,7 @@ Gespräch & Fragen [T]
       Wie lange dauert es noch?
       Wann ist der nächste Termin?
       Wann kommt …
+         {wer}?
          jemand?
          Besuch?
          die Familie?
@@ -849,6 +870,7 @@ Gespräch & Fragen [T]
       die Zeitung?
       mein Buch?
       -- Seite 2 --
+      {wer}?
       mein Hörgerät?
       die Post?
       meine Jacke?
@@ -908,15 +930,43 @@ Gespräch & Fragen [T]
 
 ### 5.7 Familie & Menschen 👨‍👩‍👧
 
-Im Standard stehen nur allgemeine Personengruppen (Familie, Kinder, Enkel, Freunde, Nachbarn). Die Satzanfänge
-stehen vorn, weil die Fälle sich unterscheiden („Wie geht es *den Kindern*?“ und „Bitte ruf *die Kinder* an.“).
-Persönliche Personen mit Foto kommen im Admin-Modus **vor** diese Kacheln (Vorlage in Abschnitt 7).
+Personen werden einmal im Optionsmenü angelegt (ADR 0016) und erscheinen hier auf zwei Wegen:
+
+- **Gesicht zuerst:** Ganz vorn steht je Person eine Kachel mit Foto. Sie öffnet die **Personenseite** mit den
+  üblichen Sätzen über diese Person. Die Seite ist nur einmal angelegt und gilt für alle Personen.
+- **Satz zuerst:** In den Listen wie „Wie geht es …“ oder „Bitte ruf …“ stehen die Personen neben den allgemeinen
+  Gruppen.
+
+Gruppen (Familie, Kinder, Enkel, Freunde, Nachbarn) bleiben feste Kacheln, weil Personeneinträge immer Einzahl sind.
+Ohne angelegte Personen sieht man nur die Gruppen.
 
 ```
 Familie & Menschen [T]
-   (persönliche Personenkacheln mit Foto, Abschnitt 7)
+   {wer} [T]                      je Person eine Kachel mit Foto: die Personenseite
+      Wie geht es {wem}?
+      Wann kommt {wer}?
+      Bitte ruf {wen} an.          [nur Menschen]
+      Grüß {wen} von mir.
+      Ich vermisse {wen}.
+      Hat {wer} angerufen?         [nur Menschen]
+      Erzähl mir von {wem}.
+      Bitte hol {wen}.             [nur Menschen]
+      -- Seite 2 --
+      Wo ist {wer}?
+      Ich möchte {wen} sehen.
+      Ich freue mich auf {wen}.
+      Zeig mir Fotos von {wem}.
+      Ich möchte mit {wem} telefonieren.     [nur Menschen]
+      Ich möchte mit {wem} spazieren gehen.
+      Sag {wem} danke von mir.     [nur Menschen]
+      Wann war {wer} zuletzt hier? [nur Menschen]
+      -- Seite 3 --
+      Ich möchte {wen} streicheln. [nur Tiere]
+      Hat {wer} schon Futter bekommen?       [nur Tiere]
+      Bring {wen} bitte zu mir.    [nur Tiere]
    💬 Wie geht es …
       dir?
+      {wem}?
       euch?
       der Familie?
       den Kindern?
@@ -928,9 +978,8 @@ Familie & Menschen [T]
       deinen Eltern?
       deinem Partner?
       deiner Partnerin?
-      dem Hund?
-      der Katze?
    🚪 Wann kommt …
+      {wer}?
       jemand?
       Besuch?
       die Familie?
@@ -938,6 +987,7 @@ Familie & Menschen [T]
       der Arzt?
       die Post?
    📞 Bitte ruf …
+      {wen} an.                   [nur Menschen]
       die Familie an.
       die Kinder an.
       die Enkel an.
@@ -947,6 +997,7 @@ Familie & Menschen [T]
       den Pflegedienst an.
       jemanden für mich an.
    💌 Grüß bitte …
+      {wen} von mir.
       alle von mir.
       die Familie von mir.
       die Kinder von mir.
@@ -955,6 +1006,7 @@ Familie & Menschen [T]
       deine Familie von mir.
       meine Freunde von mir.
    📖 Erzähl mir …
+      von {wem}.
       von den Kindern.
       von den Enkeln.
       von der Familie.
@@ -980,6 +1032,7 @@ Familie & Menschen [T]
    ❤️ Ich hab dich lieb.
    -- Seite 2 --
    Ich möchte mit …
+      {wem} telefonieren.         [nur Menschen]
       der Familie telefonieren.
       den Kindern telefonieren.
       den Enkeln telefonieren.
@@ -987,9 +1040,12 @@ Familie & Menschen [T]
       jemandem reden.
       dir allein reden.
    Wann kommst du wieder?
-   Ich vermisse …                 (wie in 5.5)
+   Ich vermisse …                 (wie in 5.5, mit {wen}.)
    Ist Post gekommen?
 ```
+
+Die Seitenumbrüche der Personenseite sind für Menschen gezählt. Bei Tieren fallen die Sätze mit [nur Menschen] weg,
+die Sätze für Tiere rücken dann nach vorn.
 
 ### 5.8 Freizeit 📺
 
@@ -1096,6 +1152,10 @@ Freizeit [T]
       Die Sonne blendet.
       Es ist zu kalt draußen.
       Es ist zu warm draußen.
+      Ich möchte mit …
+         dir spazieren gehen.
+         {wem} spazieren gehen.
+         jemandem spazieren gehen.
    🎲 Spiele [T]
       Spielst du mit mir?
       Ich möchte …
@@ -1107,6 +1167,8 @@ Freizeit [T]
          würfeln.
          puzzeln.
          malen.
+         -- Seite 2 --
+         mit {wem} spielen.
       Du bist dran.
       Ich bin dran.
       Ich habe gewonnen!
@@ -1116,6 +1178,7 @@ Freizeit [T]
    📷 Fotos & Erinnerungen [T]
       Ich möchte Fotos anschauen.
       Zeig mir …
+         Fotos von {wem}.
          Fotos von der Familie.
          Fotos von früher.
          Fotos vom Urlaub.
@@ -1131,12 +1194,16 @@ Freizeit [T]
       Früher war das anders.
    📞 Telefon [T]
       Ich möchte telefonieren.
+      Bitte ruf …
+         {wen} an.                [nur Menschen]
+         jemanden für mich an.
       Ich möchte einen Videoanruf machen.
       Wer hat angerufen?
       Bitte lies mir die Nachricht vor.
       Bitte schreib eine Antwort.
       Bitte ruf zurück.
       Bitte stell das Telefon laut.
+      -- Seite 2 --
       Ich möchte jetzt nicht telefonieren.
    🥱 Mir ist langweilig.
    -- Seite 2 --
@@ -1173,6 +1240,8 @@ Freizeit [T]
 | Mir geht es schlecht. | Befinden & Gefühle › Mir geht es › schlecht. | 3 |
 | Ich habe Spaß. | Befinden & Gefühle › Ich habe › Spaß. | 3 |
 | Wie geht es den Kindern? | Familie & Menschen › Wie geht es › den Kindern? | 3 |
+| Wie geht es Oma? (angelegte Person) | Familie & Menschen › Foto „Oma“ › Wie geht es Oma? | 3 |
+| Bitte ruf Oma an. (angelegte Person) | Familie & Menschen › Bitte ruf › Oma an. | 3 |
 | Bitte gib mir meine Brille. | Hilfe & Pflege › Bitte gib mir › meine Brille. | 3 |
 | Das Licht aus, bitte. | Hilfe & Pflege › Zimmer & Licht › Das Licht aus, bitte. | 3 |
 | Ich möchte fernsehen. | Freizeit › Fernsehen › Ich möchte fernsehen. | 3 |
@@ -1189,20 +1258,24 @@ Freizeit [T]
 Der Standard bleibt generisch. Diese Muster zeigen, wie Bezugspersonen ihn persönlich machen. Die Beispiele verwenden
 Platzhalter in spitzen Klammern.
 
-**Person mit Foto** (unter *Familie & Menschen*, vor den allgemeinen Kacheln). Eine Themenkachel mit Foto,
-darunter fertige Sätze, damit Fall und Pronomen stimmen:
+**Personen (Optionsmenü › Personen, ADR 0016).** Jede Person und jedes Haustier wird einmal angelegt: Name, Foto, bei
+Bedarf die Fälle, Mensch oder Tier. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
 
-```
-<Name> [T]   (bild: Foto der Person)
-   Wie geht es <Name>?
-   Wann kommt <Name>?
-   Bitte ruf <Name> an.
-   Grüß <Name> von mir.
-   Ich vermisse <Name>.
-   Hat <Name> angerufen?
-   Erzähl mir von <Name>.
-   Ich möchte <Name> sehen.
-```
+- als Kachel mit Foto vorn in *Familie & Menschen*, die die Personenseite öffnet,
+- in „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß … von mir“, „Erzähl mir von …“,
+  „Ich möchte mit … telefonieren“ (*Familie & Menschen*),
+- in „Ich vermisse …“ und „Ich freue mich auf …“ (*Befinden & Gefühle*),
+- in „Wann kommt …“ und „Wo ist …“ (*Gespräch & Fragen*),
+- in „Bitte hol …“ (*Hilfe & Pflege*),
+- in „Zeig mir Fotos von …“, „Ich möchte mit … spazieren gehen“, „mit … spielen“ und „Bitte ruf … an“ (*Freizeit*).
+
+| Name | Dativ `{wem}` | Akkusativ `{wen}` | Art | Hinweis |
+|---|---|---|---|---|
+| Oma | Oma | Oma | Mensch | Namen und Rufnamen bleiben gleich, die Fälle muss man nicht eintragen |
+| unser Hund | unserem Hund | unseren Hund | Tier | Bezeichnungen mit Artikel brauchen die Fälle |
+
+Die Reihenfolge der Personenliste gilt überall. Die wichtigsten Personen stehen zuerst, weil jede Person die Listen
+um einen Platz verlängert.
 
 **Weitere Muster**
 
@@ -1212,14 +1285,14 @@ darunter fertige Sätze, damit Fall und Pronomen stimmen:
   z. B. „<Sendung> sehen.“
 - *Orte:* unter *Nach draußen* › „Ich möchte …“, z. B. „zu <Ort>.“
 - *Gegenstände:* unter „Bitte gib mir …“ und „Wo ist …“.
+- *Weitere Sätze über Personen:* einmal auf der Personenseite (`{wer}` unter *Familie & Menschen*) ergänzen. Sie gelten
+  dann für alle Personen.
 - *Häufiges nach vorn:* Was im Alltag oft gebraucht wird, rückt auf die ersten sechs Plätze seiner Ebene.
-
-Hilfreich wäre im Editor eine Funktion „Vorlage Person anlegen“, die das Muster oben mit Name und Foto erzeugt
-(offene Frage 9).
 
 ## 8. Bewusst nicht im Standardinhalt
 
-- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository).
+- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Die Personenliste im Standardpaket ist
+  leer, nur die Platzhalter sind vorbereitet.
 - Konkrete Diagnosen, Medikamentennamen, Hilfsmittel einer bestimmten Person.
 - Aussagen mit großer Tragweite (Krankenhaus, Behandlungswünsche, Verfügungen). Sie gehören, wenn gewünscht,
   in die persönliche Konfiguration und werden mit der Person selbst formuliert.
@@ -1247,6 +1320,11 @@ Hilfreich wäre im Editor eine Funktion „Vorlage Person anlegen“, die das Mu
    Bezugspersonen eher löschen als neu anlegen?
 8. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
    die Rangfolge für die ersten sechs Plätze?
-9. **Editor-Komfort:** Vorlagen (Person), Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von
-   „Ein Brot“ für „Ein Brötchen“) würden die Pflege stark erleichtern.
+9. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
+   „Ein Brötchen“) würden die Pflege stark erleichtern.
 10. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
+11. **Personen** ([ADR 0016](adr/0016-personen-und-platzhalter.md), `Vorgeschlagen`):
+    - Wo stehen die Personen in den Listen: vor den Gruppen (wie im Entwurf) oder dahinter?
+    - Wie viele Personen sind realistisch? Ab etwa acht Personen braucht jede Liste mit Platzhalter eine Seite mehr.
+      Dann wären Filter wie „nur Familie“ oder eine Auswahl „in Listen anzeigen“ je Person sinnvoll.
+    - Spricht die Sprachausgabe alle Namen richtig aus, oder braucht es ein Feld für die Aussprache?
