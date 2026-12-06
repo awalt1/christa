@@ -1,6 +1,6 @@
 # 0006: Export/Import als ZIP-Paket aus YAML und Bildern
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

@@ -1,6 +1,6 @@
 # 0008: OpenMoji als mitgelieferte Emoji-Grafiken
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

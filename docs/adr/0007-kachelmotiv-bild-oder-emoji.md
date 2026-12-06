@@ -1,6 +1,6 @@
 # 0007: Kachelmotiv: Bild oder Emoji
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 
