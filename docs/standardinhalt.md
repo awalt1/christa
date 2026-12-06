@@ -62,6 +62,11 @@
 - Personen stehen nie fest im Baum, sondern als Platzhalter: `{wer}` (Nominativ), `{wem}` (Dativ), `{wen}` (Akkusativ).
   Jeder Satz mit Platzhalter muss für eine einzelne Person oder ein einzelnes Tier stimmen (Einzahl). Sätze, die nur
   für Menschen oder nur für Tiere passen, tragen `nur: menschen` bzw. `nur: tiere`.
+- **Reihenfolge in Listen mit Platzhalter:** Die Position des Platzhalters in der YAML legt fest, wo die Personen
+  erscheinen (ADR 0009). Im Standard gilt: zuerst die Anrede an das Gegenüber („dir?“, „euch?“), dann die Personen,
+  dann die Gruppen („der Familie?“, „den Kindern?“ …), dann die übrigen festen Kacheln. Bei vielen Personen rücken
+  die Gruppen auf spätere Seiten. Ausnahme sind Listen, in denen Wichtigeres vorgeht (z. B. „den Notarzt!“ unter
+  *Arzt & Medikamente*).
 - Anrede: **du** (Familie, vertraute Pflege). Für Fremde gibt es eine kleine Sammlung in Sie-Form (5.6).
 - Der Text ist in der Ich-Form ohne grammatisches Geschlecht formuliert („Ich bin müde.“), damit er für alle passt.
 
@@ -486,8 +491,9 @@ Schmerzen & Beschwerden [T]
       Bitte ruf …
          den Arzt an.
          den Pflegedienst an.
-         die Familie an.
          den Notarzt!
+         {wen} an.                [nur Menschen]
+         die Familie an.
       Wann kommt der Arzt?
       Was hat der Arzt gesagt?
       Bitte erklär mir das.
@@ -724,9 +730,9 @@ Befinden & Gefühle [T]
       darüber.
       sehr.
    💭 Ich vermisse …
-      {wen}.
       dich.
       euch.
+      {wen}.
       die Familie.
       meine Freunde.
       mein Zuhause.
@@ -843,9 +849,9 @@ Gespräch & Fragen [T]
       Wann ist der nächste Termin?
       Wann kommt …
          {wer}?
+         die Familie?
          jemand?
          Besuch?
-         die Familie?
          der Pflegedienst?
          der Arzt?
          die Post?
@@ -936,11 +942,12 @@ Personen werden einmal im Optionsmenü angelegt (ADR 0016) und erscheinen hier a
 
 - **Gesicht zuerst:** Ganz vorn steht je Person eine Kachel mit Foto. Sie öffnet die **Personenseite** mit den
   üblichen Sätzen über diese Person. Die Seite ist nur einmal angelegt und gilt für alle Personen.
-- **Satz zuerst:** In den Listen wie „Wie geht es …“ oder „Bitte ruf …“ stehen die Personen neben den allgemeinen
-  Gruppen.
+- **Satz zuerst:** In den Listen wie „Wie geht es …“ oder „Bitte ruf …“ stehen die Personen vorn, die allgemeinen
+  Gruppen direkt dahinter.
 
 Gruppen (Familie, Kinder, Enkel, Freunde, Nachbarn) bleiben feste Kacheln, weil Personeneinträge immer Einzahl sind.
-Ohne angelegte Personen sieht man nur die Gruppen.
+Mit vielen Personen rücken sie auf spätere Seiten, bleiben aber erreichbar. Ohne angelegte Personen sieht man nur
+die Gruppen.
 
 ```
 Familie & Menschen [T]
@@ -968,23 +975,23 @@ Familie & Menschen [T]
       Bring {wen} bitte zu mir.    [nur Tiere]
    💬 Wie geht es …
       dir?
-      {wem}?
       euch?
+      {wem}?
       der Familie?
       den Kindern?
       den Enkeln?
-      deiner Familie?
       den Nachbarn?
       meinen Freunden?
+      deiner Familie?
       -- Seite 2 --
       deinen Eltern?
       deinem Partner?
       deiner Partnerin?
    🚪 Wann kommt …
       {wer}?
+      die Familie?
       jemand?
       Besuch?
-      die Familie?
       der Pflegedienst?
       der Arzt?
       die Post?
@@ -1005,14 +1012,14 @@ Familie & Menschen [T]
       die Kinder von mir.
       die Enkel von mir.
       die Nachbarn von mir.
-      deine Familie von mir.
       meine Freunde von mir.
+      deine Familie von mir.
    📖 Erzähl mir …
+      von dir.
       von {wem}.
+      von der Familie.
       von den Kindern.
       von den Enkeln.
-      von der Familie.
-      von dir.
       von deiner Arbeit.
       von deinem Urlaub.
       von früher.
@@ -1034,13 +1041,13 @@ Familie & Menschen [T]
    ❤️ Ich hab dich lieb.
    -- Seite 2 --
    Ich möchte mit …
+      dir allein reden.
       {wem} telefonieren.         [nur Menschen]
       der Familie telefonieren.
       den Kindern telefonieren.
       den Enkeln telefonieren.
       der Familie videotelefonieren.
       jemandem reden.
-      dir allein reden.
    Wann kommst du wieder?
    Ich vermisse …                 (wie in 5.5, mit {wen}.)
    Ist Post gekommen?
@@ -1284,9 +1291,9 @@ personen:
 | Ich habe Schmerzen im Rücken. | Schmerzen & Beschwerden › Ich habe Schmerzen › im Rücken. | 3 |
 | Mir geht es schlecht. | Befinden & Gefühle › Mir geht es › schlecht. | 3 |
 | Ich habe Spaß. | Befinden & Gefühle › Ich habe › Spaß. | 3 |
-| Wie geht es den Kindern? | Familie & Menschen › Wie geht es › den Kindern? | 3 |
-| Wie geht es Oma? (angelegte Person) | Familie & Menschen › Foto „Oma“ › Wie geht es Oma? | 3 |
-| Bitte ruf Oma an. (angelegte Person) | Familie & Menschen › Bitte ruf › Oma an. | 3 |
+| Wie geht es <Person>? | Familie & Menschen › Fotokachel › Wie geht es …? | 3 (Person 1–8), 4 (ab Person 9) |
+| Bitte ruf <Person> an. | Familie & Menschen › Fotokachel › Bitte ruf … an. | 3 (Person 1–8), 4 (ab Person 9) |
+| Wie geht es den Kindern? | Familie & Menschen › ▼ › Wie geht es › ▼ › den Kindern? | 5 (mit zwölf Personen) |
 | Bitte gib mir meine Brille. | Hilfe & Pflege › Bitte gib mir › meine Brille. | 3 |
 | Das Licht aus, bitte. | Hilfe & Pflege › Zimmer & Licht › Das Licht aus, bitte. | 3 |
 | Ich möchte fernsehen. | Freizeit › Fernsehen › Ich möchte fernsehen. | 3 |
@@ -1369,8 +1376,3 @@ um einen Platz verlängert.
 9. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
    „Ein Brötchen“) würden die Pflege stark erleichtern.
 10. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
-11. **Personen in Listen vor oder hinter den festen Kacheln?** In Listen wie „Wie geht es …“ stehen zwei Sorten
-    Kacheln: die Personen aus dem Optionsmenü („An?“, „Sa?“ …) und feste Kacheln, die immer da sind („dir?“,
-    „der Familie?“, „den Kindern?“, „den Nachbarn?“ …). Mit zwölf Personen entscheidet die Reihenfolge, was auf Seite 1
-    steht. Der Entwurf setzt „dir?“ an den Anfang, danach die Personen, danach die übrigen festen Kacheln.
-    Mit zwölf Personen stellt sich auch die Frage, welche festen Kacheln für Gruppen noch gebraucht werden.

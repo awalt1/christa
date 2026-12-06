@@ -67,7 +67,7 @@ personen:
 | `tier` | nein | `true` für ein Tier. Standard: `false` |
 
 - Ein Eintrag steht immer für **eine** Person oder **ein** Tier (Einzahl), damit Verbformen stimmen („Wann kommt …?“).
-  Gruppen wie „die Kinder“ bleiben normale Kacheln.
+  Gruppen wie „die Kinder“ bleiben normale Kacheln und stehen im Standardinhalt hinter den Personen.
 - Es werden **immer alle Personen** gezeigt (gefiltert nur nach Mensch oder Tier, siehe `nur`). Eine Auswahl je Liste
   oder je Person gibt es nicht.
 - Die **Reihenfolge der Liste gilt überall**. Die wichtigsten Personen stehen zuerst.
@@ -82,6 +82,9 @@ personen:
 - **Musterkachel:** Enthält der `text` einer Kachel einen Platzhalter und ist auf dem Pfad noch keine Person gewählt,
   erscheint an ihrer Stelle **je Person eine Kachel**, in der Reihenfolge der Liste. Die Platzhalter werden durch die
   Formen der Person ersetzt. Als Motiv gilt das Bild oder Emoji der Person, sonst das Motiv der Musterkachel.
+  Wo die Personen in einer Liste stehen, bestimmt damit die Position der Musterkachel unter ihren Geschwistern
+  (Reihenfolge der YAML, ADR 0009). Feste Kacheln davor bleiben vorn, feste Kacheln dahinter rücken mit jeder Person
+  einen Platz nach hinten.
 - **Die gewählte Person gilt im ganzen Zweig:** Unterhalb einer so erzeugten Kachel beziehen sich alle Platzhalter auf
   diese Person, es wird nicht erneut aufgefächert. So entsteht mit einer einzigen Musterkachel `{wer}` und
   `sprechen: false` ([ADR 0015](0015-kacheln-ohne-sprachausgabe.md)) für jede Person eine **Personenseite** mit Foto.
