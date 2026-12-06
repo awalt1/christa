@@ -55,7 +55,7 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0006](0006-export-import-paket-zip.md) | Export/Import als ZIP-Paket aus YAML und Bildern | Akzeptiert |
 | [0007](0007-kachelmotiv-bild-oder-emoji.md) | Kachelmotiv: Bild oder Emoji | Akzeptiert |
 | [0008](0008-openmoji-als-emoji-grafiken.md) | OpenMoji als mitgelieferte Emoji-Grafiken | Akzeptiert |
-| [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Akzeptiert |
+| [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Ersetzt durch 0017 |
 | [0010](0010-update-ueber-github-releases.md) | Update per APK über GitHub Releases | Akzeptiert |
 | [0011](0011-persistenz-dateibasiert.md) | Persistenz: Dateien im App-Speicher, keine Datenbank | Akzeptiert |
 | [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Akzeptiert |
@@ -63,3 +63,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz und Display | Akzeptiert |
 | [0015](0015-kacheln-ohne-sprachausgabe.md) | Kacheln ohne Sprachausgabe (`sprechen: false`) | Akzeptiert |
 | [0016](0016-personen-und-platzhalter.md) | Personen zentral verwalten, Platzhalter in Kacheln | Akzeptiert |
+| [0017](0017-yaml-schema-label-text-englisch.md) | YAML-Schema, Fassung 2: `label` und `text`, englische Schlüssel | Akzeptiert |

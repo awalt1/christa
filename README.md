@@ -12,11 +12,12 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 
 - **Built for limited motor control:** large, configurable tiles (about 6–8 per page), activation tuned against
   tremor and accidental double taps, and explicit page buttons instead of swipe scrolling.
-- **Fast to a full sentence:** a flat hierarchy, as a rule 2–3 levels deep. Yes/No, "one moment" and an attention signal
-  (bell) are always within reach.
+- **Fast to a full sentence:** a flat hierarchy, as a rule 2–3 levels deep. Yes/No, an attention signal (bell) and an
+  emergency signal are always within reach.
 - **100 % offline:** content, images, settings and speech output stay on the device. No backend, no account, no tracking.
-- **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet,
-  plus YAML export/import for backup and editing on a PC.
+- **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet.
+  Family members, friends and pets are set up once and appear automatically wherever a sentence needs them.
+  YAML export/import (English keys) for backup and editing on a PC.
 - **Simple distribution:** install the APK directly (USB/ADB or a local file). The app can optionally check
   GitHub Releases for updates. No app store required.
 - **German first:** the user interface and the default vocabulary are in German.
@@ -26,7 +27,7 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 - Android 10 (API 29) and later, optimized for 10" tablets. The reference device is a Lenovo Yoga Smart Tab (YT-X705F).
 - Speech output uses Android's built-in text-to-speech engine with an offline German voice.
 - Planned tech stack: Kotlin Multiplatform with Compose Multiplatform (Android and Desktop targets, iOS possible later;
-  proposed in an ADR).
+  decided in an ADR).
 
 ## Documentation
 
@@ -34,6 +35,7 @@ The project documentation is written in German:
 
 - [`CLAUDE.md`](CLAUDE.md): project overview, constraints and open questions
 - [`docs/projektbeschreibung.md`](docs/projektbeschreibung.md): the original project description
+- [`docs/standardinhalt.md`](docs/standardinhalt.md): structure and vocabulary of the default content (draft)
 - [`docs/adr/`](docs/adr/README.md): architecture decision records
 
 ## License

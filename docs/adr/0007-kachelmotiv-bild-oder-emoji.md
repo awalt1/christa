@@ -3,6 +3,8 @@
 - **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
+- **Hinweis:** Die Feldnamen in den Beispielen sind durch [ADR 0017](0017-yaml-schema-label-text-englisch.md)
+  englisch (`bild` → `image`, `text` → `label` und `text`). Die Entscheidung gilt unverändert.
 
 ## Kontext
 

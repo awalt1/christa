@@ -3,6 +3,9 @@
 - **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
+- **Hinweis:** Die Feldnamen sind durch [ADR 0017](0017-yaml-schema-label-text-englisch.md) englisch
+  (`personen` → `people`, `wem`/`wen` → `dative`/`accusative`, `tier` → `animal`, `nur` → `only` mit `humans`/`animals`,
+  Platzhalter `{wer}`/`{wem}`/`{wen}` → `{name}`/`{dative}`/`{accusative}`). Die Entscheidung gilt unverändert.
 
 ## Kontext
 

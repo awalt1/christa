@@ -3,6 +3,8 @@
 - **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
+- **Hinweis:** Die Feldnamen sind durch [ADR 0017](0017-yaml-schema-label-text-englisch.md) englisch
+  (`sprechen` → `speak`, `satz` → `sentence`, `kinder` → `children`). Die Entscheidung gilt unverändert.
 
 ## Kontext
 

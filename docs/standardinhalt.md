@@ -4,9 +4,9 @@
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
 > vorbereitet (5.9). Persönliches ergänzen Bezugspersonen
 > im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
-> mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)).
+> mit dem Feld `speak: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)).
 > Personen werden zentral im Optionsmenü angelegt und über Platzhalter eingesetzt
-> ([ADR 0016](adr/0016-personen-und-platzhalter.md)).
+> ([ADR 0016](adr/0016-personen-und-platzhalter.md)). Feldnamen und Schema: [ADR 0017](adr/0017-yaml-schema-label-text-englisch.md).
 
 ## 1. Leitlinien
 
@@ -39,31 +39,36 @@
 
 | Art | Wirkung | Beispiel |
 |---|---|---|
-| **Thema** | öffnet die nächste Ebene, wird nicht gesprochen (`sprechen: false`, ADR 0015) | *Essen & Trinken* |
+| **Thema** | öffnet die nächste Ebene, wird nicht gesprochen (`speak: false`, ADR 0015) | *Essen & Trinken* |
 | **Aussage** | Ende des Pfads, der Text ist ein ganzer Satz | „Ich habe Durst.“ |
 | **Satzanfang** | öffnet Ergänzungen, der Text ist der Anfang des Satzes | „Ich habe Schmerzen“ → „im Rücken.“ |
 | **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch.“ |
-| **Kurzbeschriftung** (`satz`) | kurze Beschriftung, gesprochen wird ein ganzer Satz | „Pfefferminz“ → „Einen Pfefferminztee, bitte.“ |
+| **Abweichende Beschriftung** | `label` zeigt eine Kurzform, `text` spricht den vollen Baustein (ADR 0017) | „Kaffee …“ spricht „eine Tasse Kaffee“ |
+| **Ganzer Satz** (`sentence`) | gesprochen wird nur dieser Satz, der Pfad davor entfällt | „Pfefferminz“ unter „Tee …“ spricht „Einen Pfefferminztee, bitte.“ |
 | **Joker** | offenes Ende, Gegenüber fragt nach | „etwas anderes.“, „hier, ich zeige es dir.“ |
-| **Personen-Platzhalter** | erscheint einmal je Person, mit Foto und passendem Fall (ADR 0016) | „Wie geht es“ → „{wem}?“ ergibt „Wie geht es Oma?“ |
+| **Personen-Platzhalter** | erscheint einmal je Person, mit Foto und passendem Fall (ADR 0016) | „Wie geht es“ → „{dative}?“ ergibt „Wie geht es Oma?“ |
 
 **Sprachregeln für Bausteine**
 
-- Die App fügt die Bausteine mit einem Leerzeichen zusammen. **Jede erreichbare Kombination muss ein korrekter Satz
-  sein**, ohne weitere Hilfe der App.
-- Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge stehen ohne Satzzeichen und ohne „…“ im Text.
-  Dass eine Kachel weiterführt, zeigt die App (offene Frage 1). In diesem Dokument steht „…“ nur als Notation.
+- Jede Kachel hat ein `label` (Anzeige) und einen `text` (Sprache), ADR 0017. Im Baum unten steht der gesprochene
+  `text`. Das `label` ist gleich, außer wo `Label → „Text“` notiert ist. Weitere Kurzformen für Labels legen wir beim
+  Anlegen des Pakets fest.
+- Die App fügt die `text`-Bausteine mit einem Leerzeichen zusammen und schreibt den ersten Buchstaben groß.
+  **Jede erreichbare Kombination muss ein korrekter Satz sein**, ohne weitere Hilfe der App.
+- Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge tragen im `text` kein Satzzeichen.
+  Ob Kacheln, die weiterführen, ein „…“ im `label` bekommen, klärt offene Frage 1. In diesem Dokument steht „…“ als
+  Notation für solche Kacheln.
 - Ergänzungen beginnen klein, außer bei Nomen.
 - Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer.“
   („Kaffee wie immer.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
 - Einzelne Wünsche, die für sich stehen, enden mit „, bitte.“: „Ein Glas Wasser, bitte.“
-- Kacheltexte sind kurz: Richtwert höchstens etwa 25 Zeichen beziehungsweise zwei Zeilen. Längere Sätze laufen über
-  `satz` mit kurzer Beschriftung.
-- Personen stehen nie fest im Baum, sondern als Platzhalter: `{wer}` (Nominativ), `{wem}` (Dativ), `{wen}` (Akkusativ).
+- Beschriftungen sind kurz: Richtwert höchstens etwa 25 Zeichen beziehungsweise zwei Zeilen. Ist der gesprochene Text
+  länger, bekommt die Kachel ein kürzeres `label`.
+- Personen stehen nie fest im Baum, sondern als Platzhalter: `{name}` (Nominativ), `{dative}` (Dativ), `{accusative}` (Akkusativ).
   Jeder Satz mit Platzhalter muss für eine einzelne Person oder ein einzelnes Tier stimmen (Einzahl). Sätze, die nur
-  für Menschen oder nur für Tiere passen, tragen `nur: menschen` bzw. `nur: tiere`.
+  für Menschen oder nur für Tiere passen, tragen `only: humans` bzw. `only: animals`.
 - **Reihenfolge in Listen mit Platzhalter:** Die Position des Platzhalters in der YAML legt fest, wo die Personen
-  erscheinen (ADR 0009). Im Standard gilt: zuerst die Anrede an das Gegenüber („dir?“, „euch?“), dann die Personen,
+  erscheinen (ADR 0017). Im Standard gilt: zuerst die Anrede an das Gegenüber („dir?“, „euch?“), dann die Personen,
   dann die Gruppen („der Familie?“, „den Kindern?“ …), dann die übrigen festen Kacheln. Bei vielen Personen rücken
   die Gruppen auf spätere Seiten. Ausnahme sind Listen, in denen Wichtigeres vorgeht (z. B. „den Notarzt!“ unter
   *Arzt & Medikamente*).
@@ -104,7 +109,7 @@ liegt. Sie dient auch als Nachschlagetabelle „Wo finde ich …?“ für Bezugs
 | Anlässe | Geburtstag, Feiertage, Gute Besserung, Beileid, Prost | Gespräch & Fragen › Glückwünsche |
 | Fremde | Sie-Form, Geduld, „Sprechen Sie mit mir“ | Gespräch & Fragen › Mit Fremden |
 | Familie, Freunde | Wie geht es …, Wann kommt …, anrufen, grüßen, holen, vermissen, erzählen lassen | Familie & Menschen (Personenseite und Listen), dazu Platzhalter in anderen Themen |
-| Haustiere | wie geht es, Futter, streicheln, zu mir bringen | Familie & Menschen (Personen mit `tier: true`) |
+| Haustiere | wie geht es, Futter, streicheln, zu mir bringen | Familie & Menschen (Personen mit `animal: true`) |
 | Besuch | schön, dass du da bist, bleib noch, wann kommst du wieder, kein Besuch | Familie & Menschen › Besuch |
 | Fernsehen | an/aus, laut/leise, Art der Sendung, Untertitel | Freizeit › Fernsehen |
 | Musik und Radio | Musikrichtung, Hörbuch, lauter/leiser, singen | Freizeit › Musik & Radio |
@@ -154,12 +159,14 @@ Danach kehrt die App zur Startseite zurück.
 **Notation**
 
 ```
-Name [T]            Themenkachel: öffnet die nächste Ebene, wird nicht gesprochen
-Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" nur Notation, nicht im Text)
+Name [T]            Themenkachel (speak: false): öffnet die nächste Ebene, wird nicht gesprochen
+Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" steht hier als Notation, siehe offene Frage 1)
 Aussage.            Ende des Pfads: der Satz aus allen Bausteinen wird gesprochen
-Kurz → „Satz.“      Beschriftung „Kurz“, gesprochen wird der ganze Satz (Feld satz)
-{wer} {wem} {wen}   Personen-Platzhalter: an dieser Stelle erscheint je Person eine Kachel (ADR 0016)
-[nur Menschen]      Kachel erscheint nur für Menschen (nur: menschen), entsprechend [nur Tiere]
+Label → „Text“      Kachel zeigt „Label“, gesprochen wird „Text“ (label und text verschieden)
+Label ⇒ „Satz.“     gesprochen wird nur dieser ganze Satz, der Pfad davor entfällt (Feld sentence)
+{name} {dative} {accusative}
+                    Personen-Platzhalter: an dieser Stelle erscheint je Person eine Kachel (ADR 0016)
+[nur Menschen]      Kachel erscheint nur für Menschen (only: humans), entsprechend [nur Tiere] (only: animals)
 -- Seite 2 --       ab hier nächste Seite (bei 4×2, also 8 Kacheln pro Seite)
 ```
 
@@ -381,7 +388,7 @@ Hilfe & Pflege [T]
       einen Schal.
       etwas Leichteres zum Anziehen.
    Bitte hol …
-      {wen}.                      [nur Menschen]
+      {accusative}.                      [nur Menschen]
       jemanden.
    Bitte bleib kurz bei mir.
    Bitte lass mich kurz allein.
@@ -492,7 +499,7 @@ Schmerzen & Beschwerden [T]
          den Arzt an.
          den Pflegedienst an.
          den Notarzt!
-         {wen} an.                [nur Menschen]
+         {accusative} an.                [nur Menschen]
          die Familie an.
       Wann kommt der Arzt?
       Was hat der Arzt gesagt?
@@ -531,13 +538,13 @@ Essen & Trinken [T]
       mit Honig.
       mit Zucker.
       mit Milch.
-      Pfefferminz → „Einen Pfefferminztee, bitte.“
-      Kamille → „Einen Kamillentee, bitte.“
+      Pfefferminz ⇒ „Einen Pfefferminztee, bitte.“
+      Kamille ⇒ „Einen Kamillentee, bitte.“
       -- Seite 2 --
-      Früchte → „Einen Früchtetee, bitte.“
-      Kräuter → „Einen Kräutertee, bitte.“
-      Schwarz → „Einen schwarzen Tee, bitte.“
-      Grün → „Einen grünen Tee, bitte.“
+      Früchte ⇒ „Einen Früchtetee, bitte.“
+      Kräuter ⇒ „Einen Kräutertee, bitte.“
+      Schwarz ⇒ „Einen schwarzen Tee, bitte.“
+      Grün ⇒ „Einen grünen Tee, bitte.“
    🧃 Andere Getränke [T]
       Sprudelwasser, bitte.
       Stilles Wasser, bitte.
@@ -720,7 +727,7 @@ Befinden & Gefühle [T]
       schwach.
       fit.
    🥳 Ich freue mich …
-      auf {wen}.
+      auf {accusative}.
       auf den Besuch.
       über den Besuch.
       auf das Essen.
@@ -732,7 +739,7 @@ Befinden & Gefühle [T]
    💭 Ich vermisse …
       dich.
       euch.
-      {wen}.
+      {accusative}.
       die Familie.
       meine Freunde.
       mein Zuhause.
@@ -848,7 +855,7 @@ Gespräch & Fragen [T]
       Wie lange dauert es noch?
       Wann ist der nächste Termin?
       Wann kommt …
-         {wer}?
+         {name}?
          die Familie?
          jemand?
          Besuch?
@@ -878,7 +885,7 @@ Gespräch & Fragen [T]
       die Zeitung?
       mein Buch?
       -- Seite 2 --
-      {wer}?
+      {name}?
       mein Hörgerät?
       die Post?
       meine Jacke?
@@ -951,32 +958,32 @@ die Gruppen.
 
 ```
 Familie & Menschen [T]
-   {wer} [T]                      je Person eine Kachel mit Foto: die Personenseite
-      Wie geht es {wem}?
-      Wann kommt {wer}?
-      Bitte ruf {wen} an.          [nur Menschen]
-      Grüß {wen} von mir.
-      Ich vermisse {wen}.
-      Hat {wer} angerufen?         [nur Menschen]
-      Erzähl mir von {wem}.
-      Bitte hol {wen}.             [nur Menschen]
+   {name} [T]                      je Person eine Kachel mit Foto: die Personenseite
+      Wie geht es {dative}?
+      Wann kommt {name}?
+      Bitte ruf {accusative} an.          [nur Menschen]
+      Grüß {accusative} von mir.
+      Ich vermisse {accusative}.
+      Hat {name} angerufen?         [nur Menschen]
+      Erzähl mir von {dative}.
+      Bitte hol {accusative}.             [nur Menschen]
       -- Seite 2 --
-      Wo ist {wer}?
-      Ich möchte {wen} sehen.
-      Ich freue mich auf {wen}.
-      Zeig mir Fotos von {wem}.
-      Ich möchte mit {wem} telefonieren.     [nur Menschen]
-      Ich möchte mit {wem} spazieren gehen.
-      Sag {wem} danke von mir.     [nur Menschen]
-      Wann war {wer} zuletzt hier? [nur Menschen]
+      Wo ist {name}?
+      Ich möchte {accusative} sehen.
+      Ich freue mich auf {accusative}.
+      Zeig mir Fotos von {dative}.
+      Ich möchte mit {dative} telefonieren.     [nur Menschen]
+      Ich möchte mit {dative} spazieren gehen.
+      Sag {dative} danke von mir.     [nur Menschen]
+      Wann war {name} zuletzt hier? [nur Menschen]
       -- Seite 3 --
-      Ich möchte {wen} streicheln. [nur Tiere]
-      Hat {wer} schon Futter bekommen?       [nur Tiere]
-      Bring {wen} bitte zu mir.    [nur Tiere]
+      Ich möchte {accusative} streicheln. [nur Tiere]
+      Hat {name} schon Futter bekommen?       [nur Tiere]
+      Bring {accusative} bitte zu mir.    [nur Tiere]
    💬 Wie geht es …
       dir?
       euch?
-      {wem}?
+      {dative}?
       der Familie?
       den Kindern?
       den Enkeln?
@@ -988,7 +995,7 @@ Familie & Menschen [T]
       deinem Partner?
       deiner Partnerin?
    🚪 Wann kommt …
-      {wer}?
+      {name}?
       die Familie?
       jemand?
       Besuch?
@@ -996,7 +1003,7 @@ Familie & Menschen [T]
       der Arzt?
       die Post?
    📞 Bitte ruf …
-      {wen} an.                   [nur Menschen]
+      {accusative} an.                   [nur Menschen]
       die Familie an.
       die Kinder an.
       die Enkel an.
@@ -1006,7 +1013,7 @@ Familie & Menschen [T]
       den Pflegedienst an.
       jemanden für mich an.
    💌 Grüß bitte …
-      {wen} von mir.
+      {accusative} von mir.
       alle von mir.
       die Familie von mir.
       die Kinder von mir.
@@ -1016,7 +1023,7 @@ Familie & Menschen [T]
       deine Familie von mir.
    📖 Erzähl mir …
       von dir.
-      von {wem}.
+      von {dative}.
       von der Familie.
       von den Kindern.
       von den Enkeln.
@@ -1042,14 +1049,14 @@ Familie & Menschen [T]
    -- Seite 2 --
    Ich möchte mit …
       dir allein reden.
-      {wem} telefonieren.         [nur Menschen]
+      {dative} telefonieren.         [nur Menschen]
       der Familie telefonieren.
       den Kindern telefonieren.
       den Enkeln telefonieren.
       der Familie videotelefonieren.
       jemandem reden.
    Wann kommst du wieder?
-   Ich vermisse …                 (wie in 5.5, mit {wen}.)
+   Ich vermisse …                 (wie in 5.5, mit {accusative}.)
    Ist Post gekommen?
 ```
 
@@ -1163,7 +1170,7 @@ Freizeit [T]
       Es ist zu warm draußen.
       Ich möchte mit …
          dir spazieren gehen.
-         {wem} spazieren gehen.
+         {dative} spazieren gehen.
          jemandem spazieren gehen.
    🎲 Spiele [T]
       Spielst du mit mir?
@@ -1177,7 +1184,7 @@ Freizeit [T]
          puzzeln.
          malen.
          -- Seite 2 --
-         mit {wem} spielen.
+         mit {dative} spielen.
       Du bist dran.
       Ich bin dran.
       Ich habe gewonnen!
@@ -1187,7 +1194,7 @@ Freizeit [T]
    📷 Fotos & Erinnerungen [T]
       Ich möchte Fotos anschauen.
       Zeig mir …
-         Fotos von {wem}.
+         Fotos von {dative}.
          Fotos von der Familie.
          Fotos von früher.
          Fotos vom Urlaub.
@@ -1204,7 +1211,7 @@ Freizeit [T]
    📞 Telefon [T]
       Ich möchte telefonieren.
       Bitte ruf …
-         {wen} an.                [nur Menschen]
+         {accusative} an.                [nur Menschen]
          jemanden für mich an.
       Ich möchte einen Videoanruf machen.
       Wer hat angerufen?
@@ -1237,7 +1244,7 @@ Freizeit [T]
 
 Das Standardpaket enthält zwölf Platzhalter-Personen mit **Kürzeln statt Namen** und ohne Fotos (ADR 0016).
 Bezugspersonen ersetzen sie im Optionsmenü durch Namen und Fotos, ergänzen weitere oder löschen sie. Kürzel bleiben
-wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `wem` oder `wen`.
+wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `dative` oder `accusative`.
 
 | Nr. | Kürzel | `id` | Art | Motiv (bis ein Foto da ist) |
 |---|---|---|---|---|
@@ -1251,22 +1258,22 @@ wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `wem` oder `wen`
 | 8 | Mc | `mc` | Mensch | 👤 |
 | 9 | Em | `em` | Mensch | 👤 |
 | 10 | He | `he` | Mensch | 👤 |
-| 11 | Fr | `fr` | Tier (`tier: true`) | 🐾 |
-| 12 | Sa | `sa-tier` | Tier (`tier: true`) | 🐾 |
+| 11 | Fr | `fr` | Tier (`animal: true`) | 🐾 |
+| 12 | Sa | `sa-animal` | Tier (`animal: true`) | 🐾 |
 
 ```yaml
-personen:
+people:
   - id: an
     name: An
     emoji: "👤"
   # … weitere Menschen wie oben …
   - id: fr
     name: Fr
-    tier: true
+    animal: true
     emoji: "🐾"
-  - id: sa-tier
+  - id: sa-animal
     name: Sa
-    tier: true
+    animal: true
     emoji: "🐾"
 ```
 
@@ -1322,7 +1329,7 @@ nachzutragen sind. Danach erscheint der Eintrag automatisch an allen Stellen mit
 - in „Bitte hol …“ (*Hilfe & Pflege*),
 - in „Zeig mir Fotos von …“, „Ich möchte mit … spazieren gehen“, „mit … spielen“ und „Bitte ruf … an“ (*Freizeit*).
 
-| Name | Dativ `{wem}` | Akkusativ `{wen}` | Art | Hinweis |
+| Name | Dativ `{dative}` | Akkusativ `{accusative}` | Art | Hinweis |
 |---|---|---|---|---|
 | Oma | Oma | Oma | Mensch | Namen und Rufnamen bleiben gleich, die Fälle muss man nicht eintragen |
 | unser Hund | unserem Hund | unseren Hund | Tier | Bezeichnungen mit Artikel brauchen die Fälle |
@@ -1338,7 +1345,7 @@ um einen Platz verlängert.
   z. B. „<Sendung> sehen.“
 - *Orte:* unter *Nach draußen* › „Ich möchte …“, z. B. „zu <Ort>.“
 - *Gegenstände:* unter „Bitte gib mir …“ und „Wo ist …“.
-- *Weitere Sätze über Personen:* einmal auf der Personenseite (`{wer}` unter *Familie & Menschen*) ergänzen. Sie gelten
+- *Weitere Sätze über Personen:* einmal auf der Personenseite (`{name}` unter *Familie & Menschen*) ergänzen. Sie gelten
   dann für alle Personen.
 - *Häufiges nach vorn:* Was im Alltag oft gebraucht wird, rückt auf die ersten sechs Plätze seiner Ebene.
 
@@ -1355,11 +1362,13 @@ um einen Platz verlängert.
 
 ## 9. Offene Fragen
 
-Themenkacheln, `satz` auf tieferen Ebenen ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)) und Personen
-([ADR 0016](adr/0016-personen-und-platzhalter.md)) sind entschieden. Offen sind noch:
+Themenkacheln, `sentence` auf tieferen Ebenen ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)) und Personen
+([ADR 0016](adr/0016-personen-und-platzhalter.md)) sind entschieden, ebenso getrennte Felder für Anzeige und
+Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind noch:
 
 1. **Markierung „führt weiter“:** Wie erkennt die Person, ob eine Kachel einen Satz beendet oder eine Ebene öffnet?
-   Vorschlag: eine kleine, einheitliche Markierung an Themen- und Satzanfangskacheln. Klärt der Prototyp.
+   Seit ADR 0017 kann ein „…“ im `label` stehen, ohne gesprochen zu werden. Offen ist, ob es von Hand ins `label`
+   geschrieben wird oder ob die App es automatisch anzeigt.
 2. **Höflichkeit:** Ergänzungen in Ketten sind kurz („Kaffee mit Milch.“), Einzelwünsche enden auf „, bitte.“.
    Ist das so recht, oder soll fast alles auf „bitte“ enden?
 3. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?

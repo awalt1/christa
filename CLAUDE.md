@@ -49,7 +49,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Entwicklung unter Windows**, ohne macOS oder Xcode. Kenntnisse in Kotlin und Java sind vorhanden.
   Zuerst am PC entwickeln und emulieren (Desktop-Target, Android-Emulator), die Prüfung auf dem Gerät folgt am Ende.
 - **Sprache:** Die App, die Doku (CLAUDE.md, ADRs, `docs/`) und die Kommunikation sind Deutsch.
-  Nur die `README.md` ist **Englisch**, damit das Projekt international auffindbar ist.
+  Nur die `README.md` ist **Englisch**, damit das Projekt international auffindbar ist. Die **Schlüssel in YAML-Dateien**
+  sind ebenfalls englisch, die Inhalte (Beschriftungen, Sätze, Namen) deutsch (ADR 0017).
 - **Kachelgröße:** Ausgelegt auf etwa **6–8 Kacheln pro Seite** auf dem 10"-Display. Kleine Bedienelemente
   wie eine Handy-Tastatur sind nicht nutzbar.
 - **Aufstellung:** Das Tablet liegt im Alltag auf dem Tisch. Daraus folgen: Blendwirkung beachten und keine
@@ -70,9 +71,11 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Kachelmotiv:** pro Kachel entweder ein Bild oder ein bis drei Emojis ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
   Emojis werden mit mitgelieferten OpenMoji-Grafiken gezeichnet, CC BY-SA 4.0, Namensnennung nötig
   ([ADR 0008](docs/adr/0008-openmoji-als-emoji-grafiken.md)).
-- **YAML-Schema:** verschachtelter Baum aus Kacheln mit `schema`-Version, Farben als Hex, Reihenfolge von oben links
-  nach unten rechts ([ADR 0009](docs/adr/0009-yaml-schema.md)). Konfigurierbar sind nur die Hauptkonversationspfade.
-  Schnellzugriff, Klingel, Notfall, Admin-Menü und App-Einstellungen sind fest in der App und nicht in der YAML.
+- **YAML-Schema:** verschachtelter Baum aus Kacheln (`tiles`, `children`) mit `schema`-Version, englischen Schlüsseln,
+  Farben als Hex, Reihenfolge von oben links nach unten rechts. Jede Kachel hat die Pflichtfelder `label` (Anzeige)
+  und `text` (gesprochen) ([ADR 0017](docs/adr/0017-yaml-schema-label-text-englisch.md), ersetzt ADR 0009).
+  Konfigurierbar sind nur die Hauptkonversationspfade und die Personen. Schnellzugriff, Klingel, Notfall, Admin-Menü
+  und App-Einstellungen sind fest in der App und nicht in der YAML.
 - **Update:** Manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
   Installation über den System-Dialog. Nur ein Schlüssel für alles (auch Debug), nie im Repository, zweifach gesichert, Releases lokal
   gebaut und signiert ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
@@ -82,13 +85,13 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Robustheit:** YAML wird beim Einlesen geprüft, nur Geprüftes wird gespeichert. Unlesbare Dateien werden beiseitegelegt
   und mit Standardwerten ersetzt. Bei Absturz startet die App neu, das Display bleibt an, bei Ausfall der Sprachausgabe
   bleibt der Satz sichtbar. Autostart ist zurückgestellt ([ADR 0014](docs/adr/0014-robustheit.md)).
-- **Kacheln ohne Sprachausgabe:** Das Feld `sprechen: false` lässt eine Kachel eine Ebene öffnen, ohne dass ihr Text
-  gesprochen wird oder zum Satz gehört (Themenkacheln). `satz` ersetzt auf jeder Ebene den Pfadsatz
+- **Kacheln ohne Sprachausgabe:** Das Feld `speak: false` lässt eine Kachel eine Ebene öffnen, ohne dass sie
+  gesprochen wird oder zum Satz gehört (Themenkacheln). `sentence` ersetzt auf jeder Ebene den Pfadsatz
   ([ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md)).
-- **Personen:** Personen und Tiere werden einmal im Optionsmenü angelegt und mit dem Inhalt exportiert. Kacheln mit
-  `{wer}`/`{wem}`/`{wen}` erscheinen einmal je Person, darunter gilt die gewählte Person (Personenseite). Es werden
-  immer alle Personen gezeigt, `nur: menschen`/`nur: tiere` filtert. Das Standardpaket enthält nur Kürzel als
-  Platzhalter ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md)).
+- **Personen:** Personen und Tiere werden einmal im Optionsmenü angelegt (`people`) und mit dem Inhalt exportiert.
+  Kacheln mit `{name}`/`{dative}`/`{accusative}` erscheinen einmal je Person, darunter gilt die gewählte Person
+  (Personenseite). Es werden immer alle Personen gezeigt, `only: humans`/`only: animals` filtert. Das Standardpaket
+  enthält nur Kürzel als Platzhalter ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md)).
 
 ## Offene Punkte
 

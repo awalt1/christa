@@ -1,6 +1,6 @@
 # 0009: YAML-Schema für die Konversationspfade
 
-- **Status:** Akzeptiert
+- **Status:** Ersetzt durch [0017](0017-yaml-schema-label-text-englisch.md)
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 
