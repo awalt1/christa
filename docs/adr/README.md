@@ -60,4 +60,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0011](0011-persistenz-dateibasiert.md) | Persistenz: Dateien im App-Speicher, keine Datenbank | Akzeptiert |
 | [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Akzeptiert |
 | [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Akzeptiert |
-| [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz und Display | Vorgeschlagen |
+| [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz und Display | Akzeptiert |

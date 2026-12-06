@@ -1,6 +1,6 @@
 # 0014: Robustheit: Fehler, Absturz und Display
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

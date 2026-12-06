@@ -79,6 +79,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Persistenz:** Dateien im privaten App-Speicher, alles YAML, keine Datenbank, keine Cloud-Sicherung. Der Verlauf
   bleibt lokal über Neustarts erhalten. Beim Erststart wird ein umfangreicher, generischer Standardinhalt aus den
   Assets eingespielt ([ADR 0011](docs/adr/0011-persistenz-dateibasiert.md)).
+- **Robustheit:** YAML wird beim Einlesen geprüft, nur Geprüftes wird gespeichert. Unlesbare Dateien werden beiseitegelegt
+  und mit Standardwerten ersetzt. Bei Absturz startet die App neu, das Display bleibt an, bei Ausfall der Sprachausgabe
+  bleibt der Satz sichtbar. Autostart ist zurückgestellt ([ADR 0014](docs/adr/0014-robustheit.md)).
 
 ## Offene Punkte
 
@@ -103,14 +106,12 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
   Teilschritte werden gesprochen und sind abschaltbar (ADR 0012).
-- Robustheit (Prüfung beim Einlesen, beschädigte Daten, Absturz, Display, Sprachausgabe-Ausfall; Autostart zurückgestellt):
-  Entwurf in [ADR 0014](docs/adr/0014-robustheit.md) (Status `Vorgeschlagen`).
 
 ## Nächste Schritte
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. ADR zur Robustheit (beschädigte Daten, Absturz, Autostart, Bildschirm-Timeout) und Standardinhalt gemeinsam erarbeiten.
+3. Standardinhalt (Kategorien, Kernvokabular, Sätze) gemeinsam erarbeiten.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
