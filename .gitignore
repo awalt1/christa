@@ -1,0 +1,6 @@
+# Lokale, persönliche Projektinformationen (niemals committen)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Persönliche Inhalte, Exporte und Backups der App-Konfiguration
+/private/

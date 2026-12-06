@@ -1,0 +1,51 @@
+# Architecture Decision Records (ADR)
+
+In diesem Ordner halten wir wichtige Entscheidungen zu Architektur und Projekt fest.
+Ein ADR beschreibt **eine** Entscheidung: den Kontext, die Entscheidung selbst und ihre Konsequenzen.
+Ziel ist, dass später nachvollziehbar bleibt, *warum* etwas so ist, wie es ist.
+
+## Wann schreibe ich ein ADR?
+
+Immer dann, wenn eine Entscheidung
+
+- schwer oder teuer rückgängig zu machen ist (z. B. Programmiersprache, Framework, Datenbank, Hosting),
+- die Struktur des Systems oder die Zusammenarbeit prägt (z. B. Schnittstellen, Datenmodell, Konventionen),
+- zwischen mehreren ernsthaften Alternativen getroffen wurde,
+- später wahrscheinlich hinterfragt wird ("Warum haben wir eigentlich …?").
+
+Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein ADR.
+
+## Ablauf
+
+1. **Nummer vergeben:** die nächste freie, vierstellige Nummer (`0001`, `0002`, …).
+2. **Datei anlegen:** `docs/adr/NNNN-kurzer-titel-in-kebab-case.md`, als Kopie von [`template.md`](template.md).
+3. **Ausfüllen:** Kontext, betrachtete Optionen, Entscheidung, Konsequenzen. Kurz und konkret.
+4. **Status setzen:** neu angelegte ADRs stehen auf `Vorgeschlagen`.
+5. **Abstimmen:** das ADR besprechen, gern in einem Pull Request.
+6. **Annehmen:** steht die Entscheidung, den Status auf `Akzeptiert` setzen und das Datum eintragen.
+7. **Index pflegen:** das ADR in die Liste unten eintragen.
+
+## Status
+
+| Status | Bedeutung |
+|---|---|
+| `Vorgeschlagen` | Entwurf, in Diskussion |
+| `Akzeptiert` | Entscheidung gilt |
+| `Abgelehnt` | Bewusst nicht so entschieden; bleibt zur Dokumentation stehen |
+| `Veraltet` | Gilt nicht mehr, ohne direkten Nachfolger |
+| `Ersetzt durch NNNN` | Durch ein neueres ADR abgelöst |
+
+## Regeln
+
+- **Akzeptierte ADRs werden nicht umgeschrieben.** Ändert sich die Entscheidung, entsteht ein neues ADR,
+  das das alte ersetzt. Im alten ADR wird nur der Status auf `Ersetzt durch NNNN` geändert.
+- Tippfehler und Klarstellungen ohne inhaltliche Änderung sind erlaubt.
+- Ein ADR pro Entscheidung. Lieber zwei kurze als ein langes.
+- Sprache: Deutsch.
+
+## Index
+
+| Nr. | Titel | Status |
+|---|---|---|
+| [0001](0001-architekturentscheidungen-dokumentieren.md) | Architekturentscheidungen mit ADRs dokumentieren | Akzeptiert |
+| [0002](0002-lizenz-gpl-3.md) | Lizenz GPL-3.0 | Akzeptiert |

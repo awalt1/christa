@@ -1,1 +1,46 @@
 # christa
+
+**An offline AAC (Augmentative and Alternative Communication) app for Android tablets: large tiles, text-to-speech, and no account, no cloud, no tracking.**
+
+christa helps people who can no longer speak reliably, and who have limited fine motor control, to communicate quickly and with dignity.
+The user picks a statement from a shallow grid of large picture-and-text tiles, and the tablet speaks it aloud.
+Every complete sentence is reachable within 2–3 taps.
+
+> **Status: concept and planning phase.** There is no code yet. See [Documentation](#documentation) for the current state.
+
+## Goals
+
+- **Built for limited motor control:** large, configurable tiles (about 6–8 per page), activation tuned against
+  tremor and accidental double taps, and explicit page buttons instead of swipe scrolling.
+- **Fast to a full sentence:** a flat hierarchy of at most 2–3 levels. Yes/No, "one moment" and an attention signal
+  (bell) are always within reach.
+- **100 % offline:** content, images, settings and speech output stay on the device. No backend, no account, no tracking.
+- **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet,
+  plus YAML export/import for backup and editing on a PC.
+- **Simple distribution:** install the APK directly (USB/ADB or a local file). The app can optionally check
+  GitHub Releases for updates. No app store required.
+- **German first:** the user interface and the default vocabulary are in German.
+
+## Target platform
+
+- Android 10 (API 29) and later, optimized for 10" tablets. The reference device is a Lenovo Yoga Smart Tab (YT-X705F).
+- Speech output uses Android's built-in text-to-speech engine with an offline German voice.
+- Planned tech stack: Kotlin and Jetpack Compose (to be confirmed in an ADR).
+
+## Documentation
+
+The project documentation is written in German:
+
+- [`CLAUDE.md`](CLAUDE.md): project overview, constraints and open questions
+- [`docs/projektbeschreibung.md`](docs/projektbeschreibung.md): the original project description
+- [`docs/adr/`](docs/adr/README.md): architecture decision records
+
+## License
+
+christa is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+
+---
+
+*Keywords: AAC, augmentative and alternative communication, Unterstützte Kommunikation, UK, talker,
+communication board, Kommunikationstafel, speech-generating device, text-to-speech, accessibility, assistive technology,
+motor impairment, Android, tablet, offline, German.*
