@@ -86,30 +86,23 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### 0. Nutzerin, Umfeld, Zielsetzung (Grundlage für alles Weitere)
 
-- Auslösemodus: Touch-Down, Loslassen oder Verweildauer? Arbeitsannahme: einstellbar, Standard Touch-Down
-  mit Sperrzeit. Im Prototyp ausprobieren, danach Tests mit der Person.
+- Bedienung, Sprachausgabe, Klingel und Notfall: Entwurf in [ADR 0012](docs/adr/0012-bedienung-und-sprachausgabe.md)
+  (Status `Vorgeschlagen`). Auslösemodus, Haltedauer und Lautstärken werden im Prototyp mit der Person getestet.
 - Freie Sätze: Eine **Buchstabentafel** ist vorerst nicht Teil der App, bleibt aber als spätere Option im Blick.
   Bei 6–8 Kacheln pro Seite ginge das nur mehrstufig (erst Buchstabengruppe, dann Buchstabe) bzw. mit Wortvorschlägen.
-- Klingel: mittellaut und angenehm, nicht schrill (Ton selbst erzeugt oder GPL-kompatibel). Offen: Wer muss sie hören?
-- Notfall: Erwartet jemand von „Notfall“ eine echte Alarmierung? Sonst klar kommunizieren, dass keine erfolgt.
-- Sprachausgabe: Wird nur der fertige Satz gesprochen oder auch jeder Zwischenschritt? Im Prototyp ausprobieren.
 
 ### A. UX und Menüführung
 
 - Hauptkategorien und Vokabular: Erstbefüllung, Kernvokabular, Personen.
-- Schnellzugriff: dauerhaft sichtbar oder aufklappbar? Welche Buttons gehören dazu?
-- Verlauf und „Nochmal sagen“: Verhalten im Alltag.
-- Feste Kachelpositionen (motorisches Gedächtnis) oder responsives Umfließen? Feste Ausrichtung?
-- Blättern statt Scrollen (seitenweise, feste Raster).
-- Auslösemodus: Touch-Down, Loslassen oder Verweildauer, jeweils mit Sperrzeit. Einstellbar?
+- Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
+  Entwurf in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Vorgeschlagen`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
-- Farben, Kontraste, Schriftgrößen, Blendwirkung; akustisches oder haptisches Feedback.
-- Schutz des Admin-Zugangs gegen versehentliches Auslösen.
+- Farben, Kontraste, Schriftgrößen, Blendwirkung (nach dem Prototyp).
 
 ### B. Technik
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
-  Offen bleibt, ob nur das Ergebnis vorgelesen wird oder auch jeder Zwischenschritt.
+  Teilschritte werden gesprochen und sind abschaltbar (ADR 0012, Entwurf).
 - Robustheit: atomares Speichern, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.
 
 ## Nächste Schritte
