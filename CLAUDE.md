@@ -73,6 +73,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **YAML-Schema:** verschachtelter Baum aus Kacheln mit `schema`-Version, Farben als Hex, Reihenfolge von oben links
   nach unten rechts ([ADR 0009](docs/adr/0009-yaml-schema.md)). Konfigurierbar sind nur die Hauptkonversationspfade.
   Schnellzugriff, Klingel, Notfall, Admin-Menü und App-Einstellungen sind fest in der App und nicht in der YAML.
+- **Update:** Manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
+  Installation über den System-Dialog. Ein Release-Schlüssel, nie im Repository, zweifach gesichert, Releases lokal
+  gebaut und signiert ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 
@@ -108,15 +111,13 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
   Offen bleibt, ob nur das Ergebnis vorgelesen wird oder auch jeder Zwischenschritt.
-- GitHub-Update: öffentliches Repo oder separates Release-Repo, `latest.json`, Prüfung nur im Admin-Modus,
-  Signierschlüssel (Verwaltung und Backup).
 - Robustheit: atomares Speichern, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.
 
 ## Nächste Schritte
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. ADRs zu Tech-Stack, Datenmodell und Update-Mechanismus.
+3. ADRs zu Persistenz und Robustheit.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
