@@ -105,7 +105,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS auf dem Zielgerät: Qualität der deutschen Offline-Stimme. Wird nur das Ergebnis vorgelesen oder auch jeder Zwischenschritt?
 - YAML-Schema: Entwurf liegt als [ADR 0009](docs/adr/0009-yaml-schema.md) vor (Status `Vorgeschlagen`).
-  Offen darin: Farbpalette, Liste der Aktionen, Inhalt des Schnellzugriffs, Einstellungen im Detail.
+  Konfigurierbar sind nur die Hauptkonversationspfade. Schnellzugriff, Klingel, Notfall, Admin-Menü und
+  App-Einstellungen sind fest in der App und nicht in der YAML.
 - GitHub-Update: öffentliches Repo oder separates Release-Repo, `latest.json`, Prüfung nur im Admin-Modus,
   Signierschlüssel (Verwaltung und Backup).
 - Robustheit: atomares Speichern, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.

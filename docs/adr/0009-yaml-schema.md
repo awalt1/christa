@@ -1,4 +1,4 @@
-# 0009: YAML-Schema für Inhalt und Einstellungen
+# 0009: YAML-Schema für die Konversationspfade
 
 - **Status:** Vorgeschlagen
 - **Datum:** 2026-12-06
@@ -10,6 +10,10 @@ ADR 0006 legt das ZIP-Paket mit `inhalt.yaml` fest, ADR 0004 das Inhaltsmodell (
 ADR 0007 das Kachelmotiv. Offen ist die genaue Form der YAML: Struktur, Pflichtfelder, Versionierung und der Umgang
 mit Fehlern. Die Datei wird von Bezugspersonen auch von Hand am PC bearbeitet, sie soll also gut lesbar sein.
 Die App darf wegen einer fehlerhaften Datei nie unbenutzbar werden (Leitprinzip: Verlässlichkeit vor Funktionsumfang).
+
+Konfigurierbar sind **nur die Hauptkonversationspfade**. Die besonderen Funktionen der App (Kopfleiste,
+Schnellzugriff mit Klingel, Notfall, Ja/Nein/Moment, Verlauf, Admin-Menü) legen wir selbst fest und liefern sie
+fest mit der App aus. Sie stehen nicht in der YAML.
 
 ## Betrachtete Optionen
 
@@ -25,30 +29,15 @@ Wir nutzen einen **verschachtelten Baum (Option 1)**. Schlüssel sind deutsch un
 die Datei ist UTF-8 und verwendet nur einfaches YAML (keine Anker, Verweise oder Tags).
 
 ```yaml
-schema: 1                      # Schema-Version, ganze Zahl
+schema: 1                          # Schema-Version, ganze Zahl
 exportiert: 2026-12-06T10:00:00Z   # nur zur Information
-app_version: 0.1.0             # nur zur Information
+app_version: 0.1.0                 # nur zur Information
 
-einstellungen:
-  ausrichtung: quer            # quer | hoch (ADR 0005)
-  ausloesung: beruehren        # beruehren | loslassen | verweilen
-  sperrzeit_ms: 600
-
-schnellzugriff:                # dauerhaft erreichbare Kacheln
-  - id: ja
-    text: Ja
-    emoji: "👍"
-    satz: Ja.
-  - id: klingel
-    text: Klingel
-    emoji: "🔔"
-    aktion: klingel
-
-kacheln:                       # oberste Ebene (Startseite)
+kacheln:                           # oberste Ebene (Startseite)
   - id: trinken
     text: Ich möchte
     emoji: "🥤"
-    farbe: blau
+    farbe: "#1E88E5"
     kinder:
       - id: trinken-tee
         text: etwas trinken
@@ -57,10 +46,13 @@ kacheln:                       # oberste Ebene (Startseite)
           - id: trinken-tee-zitrone
             text: einen Tee mit Zitrone
             emoji: "🍵🍋"
-      - leer: true             # reserviert einen Platz im Raster
   - id: spazieren
     text: Ich möchte spazieren gehen
     bild: bilder/spazieren.jpg
+  - id: danke
+    text: Danke
+    emoji: "🙏"
+    satz: Vielen Dank.
 ```
 
 **Kachel**
@@ -71,17 +63,21 @@ kacheln:                       # oberste Ebene (Startseite)
 | `text` | ja | Satzbaustein: wird auf der Kachel angezeigt und gesprochen |
 | `bild` oder `emoji` | ja (im Editor) | Motiv nach ADR 0007; `bild` ist ein relativer Pfad im Paket (ADR 0006) |
 | `kinder` | nein | Unterkacheln; die Kachel öffnet dann die nächste Ebene |
-| `satz` | nein | Vollständiger Satz, der beim Antippen sofort gesprochen wird (ADR 0004), z. B. „Ja.“ |
-| `aktion` | nein | Feste, von der App bekannte Aktion statt Sprechen, zunächst nur `klingel` |
-| `farbe` | nein | Name aus einer festen Palette der App (kein freier Farbwert), damit der Kontrast gesichert bleibt |
-| `leer: true` | nein | Platzhalter für einen freien Platz im Raster, sonst keine weiteren Felder |
+| `satz` | nein | Vollständiger Satz, der beim Antippen sofort gesprochen wird (ADR 0004), z. B. „Vielen Dank.“ |
+| `farbe` | nein | Kachelfarbe als Hex-Wert `#RRGGBB`, in Anführungszeichen (sonst gilt `#` in YAML als Kommentar) |
 
-- Eine Kachel ohne `kinder`, `satz` und `aktion` ist ein Ende des Pfads: Gesprochen wird der Satz aus den
+- Eine Kachel ohne `kinder` und `satz` ist ein Ende des Pfads: Gesprochen wird der Satz aus den
   `text`-Werten entlang des Pfads (ADR 0004).
-- Die Reihenfolge in der Liste ist die Reihenfolge im Raster. Seiten ergeben sich aus Raster und Reihenfolge,
-  sie stehen nicht in der Datei.
-- `schnellzugriff` hat dieselbe Kachelform, aber keine `kinder`.
+- **Reihenfolge und Raster:** Die Kacheln erscheinen in der Reihenfolge der Liste, von oben links nach unten rechts,
+  Zeile für Zeile. Wie viele Zeilen und Spalten eine Seite hat, ergibt sich in der App aus Ausrichtung,
+  Bildschirm und Kachelgröße (die Kacheln können größer oder kleiner eingestellt werden, ADR 0005).
+  Weder Raster noch Seiten stehen in der Datei. Es gibt keine leeren Plätze.
 - Ein Inhalt ohne Kacheln ist gültig (leere App), damit ein Neuanfang möglich ist.
+
+**Nicht in der Datei (präzisiert ADR 0006):** Einstellungen der App (Ausrichtung, Auslösung, Sperrzeit,
+Kachelgröße, Sprachausgabe), Schnellzugriff, Klingel, Notfall, Zugangsschutz des Admin-Modus und alles, was nur für
+das einzelne Gerät gilt. Das Paket enthält ausschließlich die Konversationspfade und deren Bilder.
+Ein Block `einstellungen` lässt sich später ergänzen, ohne die Schema-Version zu erhöhen (siehe unten).
 
 **Schema-Version**
 
@@ -96,26 +92,20 @@ kacheln:                       # oberste Ebene (Startseite)
 - *Warnung, Import läuft weiter:*
   - `id` fehlt oder ist doppelt: die App vergibt eine neue Kennung. So lassen sich auch handgeschriebene Dateien importieren.
   - `text` fehlt: die Kachel bekommt einen leeren Text und wird markiert.
-  - `kinder` und `satz` oder `aktion` gleichzeitig: `kinder` gilt, der Rest wird ignoriert.
-  - Unbekannte Schlüssel, unbekannte `farbe`, unbekannte `aktion`, unbekannter Wert in `einstellungen`:
-    ignoriert, es gilt der Standardwert.
+  - `kinder` und `satz` gleichzeitig: `kinder` gilt, `satz` wird ignoriert.
+  - `farbe` ist kein gültiger Hex-Wert: es gilt die Standardfarbe.
+  - Unbekannte Schlüssel: ignoriert.
   - Motiv fehlt oder ist nicht darstellbar (ADR 0006, 0007, 0008): Platzhalter.
-
-**Einstellungen**
-
-- Der Block `einstellungen` ist optional, jeder Wert hat einen Standard. Er enthält nur Werte, die auf dem Tablet
-  und am PC sinnvoll übernommen werden. Die genaue Liste und die Standardwerte folgen mit den UX-Entscheidungen
-  (Auslösemodus, Kachelgröße, Sprachausgabe).
-- **Nicht im Paket:** Zugangsschutz des Admin-Modus und alles, was nur für das einzelne Gerät gilt.
 
 ## Konsequenzen
 
 - Positiv: lesbare, von Hand pflegbare Datei. Fehlerhafte Dateien führen zu Warnungen statt zum Abbruch.
-  Stabile IDs ermöglichen später Zusammenführen und Verlaufsfunktionen.
+  Stabile IDs ermöglichen später Zusammenführen. Das Paket bleibt klein und enthält nur Inhalte.
+  Raster, Kachelgröße und Ausrichtung lassen sich ändern, ohne die Datei anzufassen.
 - Negativ / in Kauf genommen: Bei sehr tiefen Bäumen wird die Einrückung unübersichtlich.
   Jede Kachel mit Pfad-Sätzen muss grammatisch zu ihren Eltern passen (Pflege durch Bezugspersonen).
+  Einstellungen müssen auf jedem Gerät einzeln gesetzt werden.
 - Folgearbeiten:
-  - Palette der Farben und Liste der Aktionen festlegen (zusammen mit den UX-Punkten Farben/Kontrast, Klingel, Notfall).
-  - Inhalt des Schnellzugriffs klären (dauerhaft sichtbar oder aufklappbar, welche Buttons).
+  - Textfarbe automatisch nach Helligkeit der Kachelfarbe wählen (hell/dunkel), damit jede Hex-Farbe lesbar bleibt.
   - YAML-Bibliothek für Kotlin Multiplatform wählen (z. B. auf Basis von kotlinx.serialization) und Lizenz prüfen.
   - Beispiel-Paket mit erfundenen, generischen Daten ins Repository legen und als Testdatei nutzen.

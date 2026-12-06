@@ -6,7 +6,7 @@
 
 ## Kontext
 
-Die Inhalte (Kacheln, Einstellungen) sollen sich zwischen Tablet und PC austauschen lassen: auf dem PC bearbeiten,
+Die Inhalte (Kacheln, ohne App-Einstellungen, siehe ADR 0009) sollen sich zwischen Tablet und PC austauschen lassen: auf dem PC bearbeiten,
 auf dem Tablet übernehmen und umgekehrt. Jede Kachel hat ein Bild, die YAML allein reicht also nicht.
 Auf Android liefert das Storage Access Framework keine echten Ordnerpfade, einzelne Dateien lassen sich dagegen
 einfach per Datei-Dialog, USB oder Cloud übertragen. Die App darf die Person nie blockieren und keine Daten verlieren.
@@ -25,7 +25,7 @@ Wir nutzen **ein ZIP-Paket (Option 2)** als einziges Austauschformat, auf Androi
 
 ```
 paket.zip
-  inhalt.yaml          # Schema-Version, Einstellungen, Kacheln
+  inhalt.yaml          # Schema-Version, Kacheln (keine App-Einstellungen, siehe ADR 0009)
   bilder/
     <beliebige Unterordner>/
       <name>.jpg|.png
