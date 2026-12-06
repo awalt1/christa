@@ -42,7 +42,7 @@
 | **Thema** | öffnet die nächste Ebene, wird nicht gesprochen (`speak: false`, ADR 0015) | *Essen & Trinken* |
 | **Aussage** | Ende des Pfads, der Text ist ein ganzer Satz | „Ich habe Durst.“ |
 | **Satzanfang** | öffnet Ergänzungen, der Text ist der Anfang des Satzes | „Ich habe Schmerzen“ → „im Rücken.“ |
-| **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch.“ |
+| **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch, bitte.“ |
 | **Abweichende Beschriftung** | `label` zeigt eine Kurzform, `text` spricht den vollen Baustein (ADR 0017) | „Kaffee …“ spricht „eine Tasse Kaffee“ |
 | **Ganzer Satz** (`sentence`) | gesprochen wird nur dieser Satz, der Pfad davor entfällt | „Pfefferminz“ unter „Tee …“ spricht „Einen Pfefferminztee, bitte.“ |
 | **Joker** | offenes Ende, Gegenüber fragt nach | „etwas anderes.“, „hier, ich zeige es dir.“ |
@@ -51,16 +51,29 @@
 **Sprachregeln für Bausteine**
 
 - Jede Kachel hat ein `label` (Anzeige) und einen `text` (Sprache), ADR 0017. Im Baum unten steht der gesprochene
-  `text`. Das `label` ist gleich, außer wo `Label → „Text“` notiert ist. Weitere Kurzformen für Labels legen wir beim
-  Anlegen des Pakets fest.
+  `text`. Das `label` ist gleich, außer wo `Label → „Text“` notiert ist, und ohne das „bitte“ der Wünsche
+  (siehe Höflichkeit unten). Weitere Kurzformen für Labels legen wir beim Anlegen des Pakets fest.
 - Die App fügt die `text`-Bausteine mit einem Leerzeichen zusammen und schreibt den ersten Buchstaben groß.
   **Jede erreichbare Kombination muss ein korrekter Satz sein**, ohne weitere Hilfe der App.
 - Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge tragen im `text` kein Satzzeichen.
   Kacheln mit Unterkacheln zeigt die App automatisch mit „…“ an (ADR 0018). Im `label` steht es nicht.
 - Ergänzungen beginnen klein, außer bei Nomen.
-- Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer.“
-  („Kaffee wie immer.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
-- Einzelne Wünsche, die für sich stehen, enden mit „, bitte.“: „Ein Glas Wasser, bitte.“
+- Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer, bitte.“
+  („Kaffee wie immer, bitte.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
+- **Höflichkeit:** Jeder Wunsch an das Gegenüber enthält **genau einmal „bitte“**, und zwar nur im gesprochenen
+  `text`. Das `label` bleibt kurz: Die Kachel zeigt „mit Milch“, gesprochen wird „Kaffee mit Milch, bitte.“
+  - Steht „bitte“ schon im Satzanfang („Bitte gib mir …“, „Kannst du mir bitte …“, „Zeig mir bitte …“), wiederholt
+    die Ergänzung es nicht.
+  - Sonst endet die letzte Kachel auf „, bitte.“. Steht der ganze Satz auf einer Kachel, steht „bitte“ dort, wo es
+    natürlich klingt („Ein Glas Wasser, bitte.“, „Grüß Oma bitte von mir.“).
+  - Wünsche sind Bitten, etwas zu geben, zu bringen, zu holen, zu machen oder zu verstellen, und Bitten um Hilfe.
+    Das gilt auch in der Form „Ich möchte …“, „Ich hätte gern …“ und „Ich brauche …“. Sie stehen vor allem in
+    *Hilfe & Pflege*, *Essen & Trinken* und *Freizeit*.
+  - **Ohne „bitte“** bleiben: Aussagen über sich und Gefühle (*Befinden & Gefühle*), Schmerzen und Beschwerden,
+    alles Dringende („Ich muss auf die Toilette.“, „den Notarzt!“, der Bereich *Toilette*), Fragen, Grüße, Meinungen,
+    Einladungen und Gesprächsanstöße („Setz dich zu mir.“, „Erzähl mal!“), Grenzen und Selbstbestimmung
+    („Ich möchte allein sein.“, „Ich möchte das selbst machen.“) sowie Sätze, in denen „bitte“ unnatürlich klingt
+    („Ich habe Lust auf Kuchen.“).
 - Beschriftungen sind kurz: Richtwert höchstens etwa 25 Zeichen beziehungsweise zwei Zeilen. Ist der gesprochene Text
   länger, bekommt die Kachel ein kürzeres `label`.
 - Personen stehen nie fest im Baum, sondern als Platzhalter: `{name}` (Nominativ), `{dative}` (Dativ), `{accusative}` (Akkusativ).
@@ -150,7 +163,7 @@ Acht Themen, ausschließlich Themenkacheln. Reihenfolge von oben links nach unte
 - Warum Themen und nicht Satzanfänge („Ich möchte …“, „Ich habe …“) auf der Startseite: siehe ADR 0015.
 
 **Beispiel für einen Ablauf:** Die Person tippt *Essen & Trinken* (nichts wird gesprochen, die Kopfleiste zeigt das
-Thema zur Orientierung), dann „Kaffee“ (gesprochen: „Kaffee“), dann „mit Milch.“ (gesprochen: „Kaffee mit Milch.“).
+Thema zur Orientierung), dann „Kaffee“ (gesprochen: „Kaffee“), dann „mit Milch“ (gesprochen: „Kaffee mit Milch, bitte.“).
 Danach kehrt die App zur Startseite zurück.
 
 ## 5. Die Themen im Detail
@@ -240,19 +253,19 @@ Hilfe & Pflege [T]
    🥵 Mir ist zu warm.
    🛋️ Liegen & Sitzen [T]
       Ich möchte …
-         aufstehen.
-         mich hinsetzen.
-         mich hinlegen.
-         aufrecht sitzen.
-         ins Bett.
-         in den Sessel.
-         an den Tisch.
-         mich etwas bewegen.
+         aufstehen, bitte.
+         mich hinsetzen, bitte.
+         mich hinlegen, bitte.
+         aufrecht sitzen, bitte.
+         ins Bett, bitte.
+         in den Sessel, bitte.
+         an den Tisch, bitte.
+         mich etwas bewegen, bitte.
          -- Seite 2 --
-         in den Rollstuhl.
-         ans Fenster.
-         ein paar Schritte gehen.
-         die Beine hochlegen.
+         in den Rollstuhl, bitte.
+         ans Fenster, bitte.
+         ein paar Schritte gehen, bitte.
+         die Beine hochlegen, bitte.
       Ich sitze unbequem.
       Ich liege unbequem.
       Etwas drückt.
@@ -334,14 +347,14 @@ Hilfe & Pflege [T]
       Mir ist etwas heruntergefallen.
    🧼 Körperpflege [T]
       Ich möchte …
-         mich waschen.
-         duschen.
-         baden.
-         mir die Zähne putzen.
-         mich frisch machen.
-         mich umziehen.
-         mich eincremen.
-         mich rasieren.
+         mich waschen, bitte.
+         duschen, bitte.
+         baden, bitte.
+         mir die Zähne putzen, bitte.
+         mich frisch machen, bitte.
+         mich umziehen, bitte.
+         mich eincremen, bitte.
+         mich rasieren, bitte.
       Kannst du mir bitte …
          die Nase putzen?
          den Mund abwischen?
@@ -380,12 +393,12 @@ Hilfe & Pflege [T]
       So ist es gut.
    -- Seite 2 --
    Ich hätte gern …
-      eine Decke.
-      eine Jacke.
-      warme Socken.
-      eine Wärmflasche.
-      einen Schal.
-      etwas Leichteres zum Anziehen.
+      eine Decke, bitte.
+      eine Jacke, bitte.
+      warme Socken, bitte.
+      eine Wärmflasche, bitte.
+      einen Schal, bitte.
+      etwas Leichteres zum Anziehen, bitte.
    Bitte hol …
       {accusative}.                      [nur Menschen]
       jemanden.
@@ -523,20 +536,20 @@ Essen & Trinken [T]
    💧 Ein Glas Wasser, bitte.
    ☕ Kaffee …
       bitte.
-      wie immer.
-      mit Milch.
-      mit Milch und Zucker.
-      mit Zucker.
-      schwarz.
-      koffeinfrei.
-      nur eine halbe Tasse.
+      wie immer, bitte.
+      mit Milch, bitte.
+      mit Milch und Zucker, bitte.
+      mit Zucker, bitte.
+      schwarz, bitte.
+      koffeinfrei, bitte.
+      nur eine halbe Tasse, bitte.
    🍵 Tee …
       bitte.
-      wie immer.
-      mit Zitrone.
-      mit Honig.
-      mit Zucker.
-      mit Milch.
+      wie immer, bitte.
+      mit Zitrone, bitte.
+      mit Honig, bitte.
+      mit Zucker, bitte.
+      mit Milch, bitte.
       Pfefferminz ⇒ „Einen Pfefferminztee, bitte.“
       Kamille ⇒ „Einen Kamillentee, bitte.“
       -- Seite 2 --
@@ -561,7 +574,7 @@ Essen & Trinken [T]
       Etwas Warmes zu trinken, bitte.
       Etwas Kaltes zu trinken, bitte.
       Bitte nachschenken.
-      Ich möchte etwas anderes trinken.
+      Ich möchte etwas anderes trinken, bitte.
    😋 Ich habe Lust auf …
       ein Brot.
       eine Suppe.
@@ -600,14 +613,14 @@ Essen & Trinken [T]
       Bitte hilf mir beim Essen.
       -- Seite 2 --
       Ich brauche …
-         einen Löffel.
-         eine Gabel.
-         ein Messer.
-         eine Serviette.
-         einen Strohhalm.
-         einen anderen Becher.
-         Salz.
-         Zucker.
+         einen Löffel, bitte.
+         eine Gabel, bitte.
+         ein Messer, bitte.
+         eine Serviette, bitte.
+         einen Strohhalm, bitte.
+         einen anderen Becher, bitte.
+         Salz, bitte.
+         Zucker, bitte.
       Es ist kalt geworden.
       Es ist zu salzig.
       Es ist zu scharf.
@@ -618,20 +631,20 @@ Essen & Trinken [T]
    -- Seite 2 --
    🥐 Frühstück & Brot [T]
       Ein Brot …
-         wie immer.
-         mit Butter.
-         mit Käse.
-         mit Wurst.
-         mit Marmelade.
-         mit Honig.
-         mit Frischkäse.
-         mit Schinken.
+         wie immer, bitte.
+         mit Butter, bitte.
+         mit Käse, bitte.
+         mit Wurst, bitte.
+         mit Marmelade, bitte.
+         mit Honig, bitte.
+         mit Frischkäse, bitte.
+         mit Schinken, bitte.
          -- Seite 2 --
-         mit Quark.
-         mit Tomate.
-         mit Ei.
-         mit Nussnougatcreme.
-         ohne Rinde.
+         mit Quark, bitte.
+         mit Tomate, bitte.
+         mit Ei, bitte.
+         mit Nussnougatcreme, bitte.
+         ohne Rinde, bitte.
       Ein Brötchen …              (gleiche Ergänzungen wie „Ein Brot“)
       Ein Ei …
          weich gekocht, bitte.
@@ -961,22 +974,22 @@ Familie & Menschen [T]
       Wie geht es {dative}?
       Wann kommt {name}?
       Bitte ruf {accusative} an.          [nur Menschen]
-      Grüß {accusative} von mir.
+      Grüß {accusative} bitte von mir.
       Ich vermisse {accusative}.
       Hat {name} angerufen?         [nur Menschen]
       Erzähl mir von {dative}.
       Bitte hol {accusative}.             [nur Menschen]
       -- Seite 2 --
       Wo ist {name}?
-      Ich möchte {accusative} sehen.
+      Ich möchte {accusative} sehen, bitte.
       Ich freue mich auf {accusative}.
-      Zeig mir Fotos von {dative}.
-      Ich möchte mit {dative} telefonieren.     [nur Menschen]
-      Ich möchte mit {dative} spazieren gehen.
-      Sag {dative} danke von mir.     [nur Menschen]
+      Zeig mir bitte Fotos von {dative}.
+      Ich möchte mit {dative} telefonieren, bitte.     [nur Menschen]
+      Ich möchte mit {dative} spazieren gehen, bitte.
+      Sag {dative} bitte danke von mir.     [nur Menschen]
       Wann war {name} zuletzt hier? [nur Menschen]
       -- Seite 3 --
-      Ich möchte {accusative} streicheln. [nur Tiere]
+      Ich möchte {accusative} streicheln, bitte. [nur Tiere]
       Hat {name} schon Futter bekommen?       [nur Tiere]
       Bring {accusative} bitte zu mir.    [nur Tiere]
    💬 Wie geht es …
@@ -1047,13 +1060,13 @@ Familie & Menschen [T]
    ❤️ Ich hab dich lieb.
    -- Seite 2 --
    Ich möchte mit …
-      dir allein reden.
-      {dative} telefonieren.         [nur Menschen]
-      der Familie telefonieren.
-      den Kindern telefonieren.
-      den Enkeln telefonieren.
-      der Familie videotelefonieren.
-      jemandem reden.
+      dir allein reden, bitte.
+      {dative} telefonieren, bitte.         [nur Menschen]
+      der Familie telefonieren, bitte.
+      den Kindern telefonieren, bitte.
+      den Enkeln telefonieren, bitte.
+      der Familie videotelefonieren, bitte.
+      jemandem reden, bitte.
    Wann kommst du wieder?
    Ich vermisse …                 (wie in 5.5, mit {accusative}.)
    Ist Post gekommen?
@@ -1070,47 +1083,47 @@ Jede Freizeitart ist ein eigenes Thema mit Wunsch, Bedienung und Kommentar. Daru
 ```
 Freizeit [T]
    📺 Fernsehen [T]
-      Ich möchte fernsehen.
+      Ich möchte fernsehen, bitte.
       Den Fernseher …
          an, bitte.
          aus, bitte.
          lauter, bitte.
          leiser, bitte.
       Ich möchte …
-         die Nachrichten sehen.
-         einen Film sehen.
-         einen Krimi sehen.
-         eine Quizsendung sehen.
-         Sport sehen.
-         eine Tiersendung sehen.
-         eine Musiksendung sehen.
-         etwas Lustiges sehen.
+         die Nachrichten sehen, bitte.
+         einen Film sehen, bitte.
+         einen Krimi sehen, bitte.
+         eine Quizsendung sehen, bitte.
+         Sport sehen, bitte.
+         eine Tiersendung sehen, bitte.
+         eine Musiksendung sehen, bitte.
+         etwas Lustiges sehen, bitte.
          -- Seite 2 --
-         den Wetterbericht sehen.
-         eine Serie sehen.
-         eine Dokumentation sehen.
-         eine Kochsendung sehen.
-         eine Reisesendung sehen.
-         einen Gottesdienst sehen.
-         das zu Ende sehen.
-         etwas anderes sehen.
+         den Wetterbericht sehen, bitte.
+         eine Serie sehen, bitte.
+         eine Dokumentation sehen, bitte.
+         eine Kochsendung sehen, bitte.
+         eine Reisesendung sehen, bitte.
+         einen Gottesdienst sehen, bitte.
+         das zu Ende sehen, bitte.
+         etwas anderes sehen, bitte.
       Was kommt heute?
       Bitte ein anderes Programm.
       Bitte die Untertitel an.
       Das gefällt mir.
       Das gefällt mir nicht.
    🎵 Musik & Radio [T]
-      Ich möchte Musik hören.
-      Ich möchte Radio hören.
+      Ich möchte Musik hören, bitte.
+      Ich möchte Radio hören, bitte.
       Ich möchte …
-         Schlager hören.
-         Volksmusik hören.
-         klassische Musik hören.
-         alte Lieder hören.
-         Oldies hören.
-         Kirchenlieder hören.
-         ein Hörbuch hören.
-         Nachrichten hören.
+         Schlager hören, bitte.
+         Volksmusik hören, bitte.
+         klassische Musik hören, bitte.
+         alte Lieder hören, bitte.
+         Oldies hören, bitte.
+         Kirchenlieder hören, bitte.
+         ein Hörbuch hören, bitte.
+         Nachrichten hören, bitte.
       Die Musik …
          lauter, bitte.
          leiser, bitte.
@@ -1128,62 +1141,62 @@ Freizeit [T]
          die Nachricht vor.
          das Rätsel vor.
       Ich möchte …
-         die Zeitung lesen.
-         ein Buch lesen.
-         eine Zeitschrift lesen.
-         ein Rätsel lösen.
+         die Zeitung lesen, bitte.
+         ein Buch lesen, bitte.
+         eine Zeitschrift lesen, bitte.
+         ein Rätsel lösen, bitte.
       Bitte blättere um.
       Bitte gib mir meine Brille.
       Die Schrift ist zu klein.
       Ist Post gekommen?
    🌳 Nach draußen [T]
-      Ich möchte nach draußen.
+      Ich möchte nach draußen, bitte.
       Ich möchte …
-         spazieren gehen.
-         in den Garten.
-         auf den Balkon.
-         in die Sonne.
-         in den Schatten.
-         ins Café.
-         einkaufen.
-         eine Ausfahrt machen.
+         spazieren gehen, bitte.
+         in den Garten, bitte.
+         auf den Balkon, bitte.
+         in die Sonne, bitte.
+         in den Schatten, bitte.
+         ins Café, bitte.
+         einkaufen, bitte.
+         eine Ausfahrt machen, bitte.
          -- Seite 2 --
-         in den Park.
-         ans Wasser.
-         in die Kirche.
-         auf den Friedhof.
-         zum Friseur.
-         Freunde besuchen.
-         Eis essen gehen.
-         wieder hinein.
+         in den Park, bitte.
+         ans Wasser, bitte.
+         in die Kirche, bitte.
+         auf den Friedhof, bitte.
+         zum Friseur, bitte.
+         Freunde besuchen, bitte.
+         Eis essen gehen, bitte.
+         wieder hinein, bitte.
       Wie ist das Wetter?
       Ich brauche …
-         eine Jacke.
-         einen Hut.
-         eine Sonnenbrille.
-         eine Decke für die Beine.
-         Sonnencreme.
-         einen Schirm.
+         eine Jacke, bitte.
+         einen Hut, bitte.
+         eine Sonnenbrille, bitte.
+         eine Decke für die Beine, bitte.
+         Sonnencreme, bitte.
+         einen Schirm, bitte.
       Die Sonne blendet.
       Es ist zu kalt draußen.
       Es ist zu warm draußen.
       Ich möchte mit …
-         dir spazieren gehen.
-         {dative} spazieren gehen.
-         jemandem spazieren gehen.
+         dir spazieren gehen, bitte.
+         {dative} spazieren gehen, bitte.
+         jemandem spazieren gehen, bitte.
    🎲 Spiele [T]
       Spielst du mit mir?
       Ich möchte …
-         Karten spielen.
-         ein Brettspiel spielen.
-         Memory spielen.
-         ein Rätsel machen.
-         ein Quiz machen.
-         würfeln.
-         puzzeln.
-         malen.
+         Karten spielen, bitte.
+         ein Brettspiel spielen, bitte.
+         Memory spielen, bitte.
+         ein Rätsel machen, bitte.
+         ein Quiz machen, bitte.
+         würfeln, bitte.
+         puzzeln, bitte.
+         malen, bitte.
          -- Seite 2 --
-         mit {dative} spielen.
+         mit {dative} spielen, bitte.
       Du bist dran.
       Ich bin dran.
       Ich habe gewonnen!
@@ -1191,8 +1204,8 @@ Freizeit [T]
       Ich möchte aufhören.
       Gut gespielt!
    📷 Fotos & Erinnerungen [T]
-      Ich möchte Fotos anschauen.
-      Zeig mir …
+      Ich möchte Fotos anschauen, bitte.
+      Zeig mir bitte …
          Fotos von {dative}.
          Fotos von der Familie.
          Fotos von früher.
@@ -1208,11 +1221,11 @@ Freizeit [T]
       -- Seite 2 --
       Früher war das anders.
    📞 Telefon [T]
-      Ich möchte telefonieren.
+      Ich möchte telefonieren, bitte.
       Bitte ruf …
          {accusative} an.                [nur Menschen]
          jemanden für mich an.
-      Ich möchte einen Videoanruf machen.
+      Ich möchte einen Videoanruf machen, bitte.
       Wer hat angerufen?
       Bitte lies mir die Nachricht vor.
       Bitte schreib eine Antwort.
@@ -1231,12 +1244,12 @@ Freizeit [T]
       Ich möchte meine Ruhe.
    Hobbys [T]
       Ich möchte …
-         stricken.
-         Blumen gießen.
-         beim Kochen helfen.
-         backen.
-         etwas basteln.
-         Vögel beobachten.
+         stricken, bitte.
+         Blumen gießen, bitte.
+         beim Kochen helfen, bitte.
+         backen, bitte.
+         etwas basteln, bitte.
+         Vögel beobachten, bitte.
 ```
 
 ### 5.9 Personen im Standardpaket
@@ -1292,7 +1305,7 @@ people:
 | Ich muss auf die Toilette. | Hilfe & Pflege › … | 2 |
 | Mir ist kalt. | Hilfe & Pflege › … | 2 |
 | Wie geht es dir? | Gespräch & Fragen › … | 2 |
-| Kaffee mit Milch. | Essen & Trinken › Kaffee › mit Milch. | 3 |
+| Kaffee mit Milch, bitte. | Essen & Trinken › Kaffee › mit Milch, bitte. | 3 |
 | Einen Pfefferminztee, bitte. | Essen & Trinken › Tee › Pfefferminz | 3 |
 | Ich habe Schmerzen im Rücken. | Schmerzen & Beschwerden › Ich habe Schmerzen › im Rücken. | 3 |
 | Mir geht es schlecht. | Befinden & Gefühle › Mir geht es › schlecht. | 3 |
@@ -1302,12 +1315,12 @@ people:
 | Wie geht es den Kindern? | Familie & Menschen › ▼ › Wie geht es › ▼ › den Kindern? | 5 (mit zwölf Personen) |
 | Bitte gib mir meine Brille. | Hilfe & Pflege › Bitte gib mir › meine Brille. | 3 |
 | Das Licht aus, bitte. | Hilfe & Pflege › Zimmer & Licht › Das Licht aus, bitte. | 3 |
-| Ich möchte fernsehen. | Freizeit › Fernsehen › Ich möchte fernsehen. | 3 |
+| Ich möchte fernsehen, bitte. | Freizeit › Fernsehen › Ich möchte fernsehen, bitte. | 3 |
 | Ich habe Schmerzen im Bein links. | Schmerzen › Ich habe Schmerzen › im Bein › links. | 4 |
-| Ich möchte die Nachrichten sehen. | Freizeit › Fernsehen › Ich möchte › die Nachrichten sehen. | 4 |
+| Ich möchte die Nachrichten sehen, bitte. | Freizeit › Fernsehen › Ich möchte › die Nachrichten sehen, bitte. | 4 |
 | Die Schmerzen sind bei sechs von zehn. | Schmerzen › Die Schmerzen sind › bei › sechs von zehn. | 4 |
 | Können Sie mir bitte helfen? | Gespräch & Fragen › ▼ › Mit Fremden › … | 4 |
-| Ein Brot mit Käse. | Essen & Trinken › ▼ › Frühstück & Brot › Ein Brot › mit Käse. | 5 |
+| Ein Brot mit Käse, bitte. | Essen & Trinken › ▼ › Frühstück & Brot › Ein Brot › mit Käse, bitte. | 5 |
 
 Über den **Verlauf** im Panel lässt sich jeder schon gesprochene Satz mit zwei Klicks wiederholen.
 
@@ -1321,12 +1334,12 @@ Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwölf Kürzel berei
 nachzutragen sind. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
 
 - als Kachel mit Foto vorn in *Familie & Menschen*, die die Personenseite öffnet,
-- in „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß … von mir“, „Erzähl mir von …“,
+- in „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß … bitte von mir“, „Erzähl mir von …“,
   „Ich möchte mit … telefonieren“ (*Familie & Menschen*),
 - in „Ich vermisse …“ und „Ich freue mich auf …“ (*Befinden & Gefühle*),
 - in „Wann kommt …“ und „Wo ist …“ (*Gespräch & Fragen*),
 - in „Bitte hol …“ (*Hilfe & Pflege*),
-- in „Zeig mir Fotos von …“, „Ich möchte mit … spazieren gehen“, „mit … spielen“ und „Bitte ruf … an“ (*Freizeit*).
+- in „Zeig mir bitte Fotos von …“, „Ich möchte mit … spazieren gehen“, „mit … spielen“ und „Bitte ruf … an“ (*Freizeit*).
 
 | Name | Dativ `{dative}` | Akkusativ `{accusative}` | Art | Hinweis |
 |---|---|---|---|---|
@@ -1339,10 +1352,10 @@ um einen Platz verlängert.
 **Weitere Muster**
 
 - *Lieblingsgetränk:* unter „Kaffee …“ oder „Tee …“ eine Ergänzung vorn einfügen (z. B. eine bestimmte Sorte).
-  „wie immer.“ bleibt als Abkürzung.
+  „wie immer, bitte.“ bleibt als Abkürzung.
 - *Sendungen, Lieder, Hörbücher:* unter „Ich möchte …“ in *Fernsehen* bzw. *Musik & Radio* vorn einfügen,
-  z. B. „<Sendung> sehen.“
-- *Orte:* unter *Nach draußen* › „Ich möchte …“, z. B. „zu <Ort>.“
+  z. B. „<Sendung> sehen, bitte.“
+- *Orte:* unter *Nach draußen* › „Ich möchte …“, z. B. „zu <Ort>, bitte.“
 - *Gegenstände:* unter „Bitte gib mir …“ und „Wo ist …“.
 - *Weitere Sätze über Personen:* einmal auf der Personenseite (`{name}` unter *Familie & Menschen*) ergänzen. Sie gelten
   dann für alle Personen.
@@ -1367,10 +1380,10 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
 
 1. ~~**Markierung „führt weiter“**~~ Entschieden: Die App zeigt an jeder Kachel mit Unterkacheln automatisch „…“
    ([ADR 0018](adr/0018-weiterfuehrende-kacheln-auslassungspunkte.md)).
-2. **Höflichkeit:** Ergänzungen in Ketten sind kurz („Kaffee mit Milch.“), Einzelwünsche enden auf „, bitte.“.
-   Ist das so recht, oder soll fast alles auf „bitte“ enden?
+2. ~~**Höflichkeit**~~ Entschieden: Jeder Wunsch enthält genau einmal „bitte“, nur im gesprochenen `text`
+   (Sprachregeln in Abschnitt 2).
 3. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?
-   Das beeinflusst, wie natürlich sich „Kaffee …“ → „mit Milch.“ anhört.
+   Das beeinflusst, wie natürlich sich „Kaffee …“ → „mit Milch, bitte.“ anhört.
 4. **Rückkehr zur Startseite:** Nach jedem Satz geht es zurück zur Startseite (ADR 0012). Bei Spielen oder längeren
    Gesprächen kostet das Klicks („Du bist dran.“ immer wieder). Mögliche spätere Option: in der Ebene bleiben. Der
    Verlauf mildert es vorerst.
