@@ -68,6 +68,10 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Entwicklung am PC); iOS später ([ADR 0003](docs/adr/0003-kotlin-multiplatform-compose.md)).
 - **App-ID und Paketname:** `io.github.awalt1.christa`, unveränderlich für die gesamte Lebensdauer der App
   ([ADR 0021](docs/adr/0021-app-id.md)).
+- **Bibliotheken:** wenige Abhängigkeiten, Eingebautes zuerst: kaml mit kotlinx.serialization für YAML,
+  `java.util.zip` und `java.nio.file`, keine Navigationsbibliothek, Lifecycle/ViewModel von JetBrains.
+  Jede neue Abhängigkeit braucht einen Grund und eine GPL-3.0-kompatible Lizenz
+  ([ADR 0023](docs/adr/0023-bibliotheken.md)).
 - **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
   ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
 - **Ausrichtung:** Quadratische Kacheln. Vorerst fest im Querformat. Hochformat als manuelle Admin-Einstellung
