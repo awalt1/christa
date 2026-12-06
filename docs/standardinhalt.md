@@ -56,8 +56,7 @@
 - Die App fügt die `text`-Bausteine mit einem Leerzeichen zusammen und schreibt den ersten Buchstaben groß.
   **Jede erreichbare Kombination muss ein korrekter Satz sein**, ohne weitere Hilfe der App.
 - Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge tragen im `text` kein Satzzeichen.
-  Ob Kacheln, die weiterführen, ein „…“ im `label` bekommen, klärt offene Frage 1. In diesem Dokument steht „…“ als
-  Notation für solche Kacheln.
+  Kacheln mit Unterkacheln zeigt die App automatisch mit „…“ an (ADR 0018). Im `label` steht es nicht.
 - Ergänzungen beginnen klein, außer bei Nomen.
 - Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer.“
   („Kaffee wie immer.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
@@ -160,7 +159,7 @@ Danach kehrt die App zur Startseite zurück.
 
 ```
 Name [T]            Themenkachel (speak: false): öffnet die nächste Ebene, wird nicht gesprochen
-Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" steht hier als Notation, siehe offene Frage 1)
+Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" zeigt die App automatisch, ADR 0018)
 Aussage.            Ende des Pfads: der Satz aus allen Bausteinen wird gesprochen
 Label → „Text“      Kachel zeigt „Label“, gesprochen wird „Text“ (label und text verschieden)
 Label ⇒ „Satz.“     gesprochen wird nur dieser ganze Satz, der Pfad davor entfällt (Feld sentence)
@@ -1366,9 +1365,8 @@ Themenkacheln, `sentence` auf tieferen Ebenen ([ADR 0015](adr/0015-kacheln-ohne-
 ([ADR 0016](adr/0016-personen-und-platzhalter.md)) sind entschieden, ebenso getrennte Felder für Anzeige und
 Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind noch:
 
-1. **Markierung „führt weiter“:** Wie erkennt die Person, ob eine Kachel einen Satz beendet oder eine Ebene öffnet?
-   Seit ADR 0017 kann ein „…“ im `label` stehen, ohne gesprochen zu werden. Offen ist, ob es von Hand ins `label`
-   geschrieben wird oder ob die App es automatisch anzeigt.
+1. ~~**Markierung „führt weiter“**~~ Entschieden: Die App zeigt an jeder Kachel mit Unterkacheln automatisch „…“
+   ([ADR 0018](adr/0018-weiterfuehrende-kacheln-auslassungspunkte.md)).
 2. **Höflichkeit:** Ergänzungen in Ketten sind kurz („Kaffee mit Milch.“), Einzelwünsche enden auf „, bitte.“.
    Ist das so recht, oder soll fast alles auf „bitte“ enden?
 3. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?

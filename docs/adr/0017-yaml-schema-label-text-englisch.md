@@ -4,6 +4,8 @@
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 - **Ersetzt:** [ADR 0009](0009-yaml-schema.md)
+- **Hinweis:** Das „…“ an weiterführenden Kacheln setzt die App automatisch, es steht nicht im `label`
+  ([ADR 0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md)). Das Beispiel unten ist entsprechend angepasst.
 
 ## Kontext
 
@@ -73,7 +75,7 @@ tiles:                             # oberste Ebene (Startseite)
         text: Ich habe Durst.              # gesprochen: „Ich habe Durst.“
         emoji: "🥤"
       - id: coffee
-        label: Kaffee …
+        label: Kaffee                      # angezeigt: „Kaffee …“ (ADR 0018)
         text: eine Tasse Kaffee
         emoji: "☕"
         children:
@@ -82,7 +84,7 @@ tiles:                             # oberste Ebene (Startseite)
             text: mit Milch.               # gesprochen: „Eine Tasse Kaffee mit Milch.“
             emoji: "🥛"
       - id: tea
-        label: Tee …
+        label: Tee
         text: Tee
         emoji: "🍵"
         children:

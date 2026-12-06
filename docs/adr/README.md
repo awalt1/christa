@@ -64,3 +64,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0015](0015-kacheln-ohne-sprachausgabe.md) | Kacheln ohne Sprachausgabe (`sprechen: false`) | Akzeptiert |
 | [0016](0016-personen-und-platzhalter.md) | Personen zentral verwalten, Platzhalter in Kacheln | Akzeptiert |
 | [0017](0017-yaml-schema-label-text-englisch.md) | YAML-Schema, Fassung 2: `label` und `text`, englische Schlüssel | Akzeptiert |
+| [0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md) | Weiterführende Kacheln zeigen automatisch „…“ | Akzeptiert |

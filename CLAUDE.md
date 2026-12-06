@@ -87,7 +87,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   bleibt der Satz sichtbar. Autostart ist zurückgestellt ([ADR 0014](docs/adr/0014-robustheit.md)).
 - **Kacheln ohne Sprachausgabe:** Das Feld `speak: false` lässt eine Kachel eine Ebene öffnen, ohne dass sie
   gesprochen wird oder zum Satz gehört (Themenkacheln). `sentence` ersetzt auf jeder Ebene den Pfadsatz
-  ([ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md)).
+  ([ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md)). Jede Kachel mit Unterkacheln zeigt automatisch „…“
+  hinter ihrem `label`, es steht nicht in der YAML ([ADR 0018](docs/adr/0018-weiterfuehrende-kacheln-auslassungspunkte.md)).
 - **Personen:** Personen und Tiere werden einmal im Optionsmenü angelegt (`people`) und mit dem Inhalt exportiert.
   Kacheln mit `{name}`/`{dative}`/`{accusative}` erscheinen einmal je Person, darunter gilt die gewählte Person
   (Personenseite). Es werden immer alle Personen gezeigt, `only: humans`/`only: animals` filtert. Das Standardpaket
