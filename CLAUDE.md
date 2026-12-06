@@ -46,19 +46,25 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Kein Backend, kein Server, kein Play Store, kein Developer Account.**
 - **Sprachausgabe:** Android-eigenes TextToSpeech mit deutschem Offline-Sprachpaket.
 - **Entwicklung unter Windows**, ohne macOS oder Xcode. Kenntnisse in Kotlin und Java sind vorhanden.
+  Zuerst am PC entwickeln und emulieren (Desktop-Target, Android-Emulator), die Prüfung auf dem Gerät folgt am Ende.
 - **Sprache:** Die App, die Doku (CLAUDE.md, ADRs, `docs/`) und die Kommunikation sind Deutsch.
   Nur die `README.md` ist **Englisch**, damit das Projekt international auffindbar ist.
 - **Kachelgröße:** Ausgelegt auf etwa **6–8 Kacheln pro Seite** auf dem 10"-Display. Kleine Bedienelemente
   wie eine Handy-Tastatur sind nicht nutzbar.
 - **Aufstellung:** Das Tablet liegt im Alltag auf dem Tisch. Daraus folgen: Blendwirkung beachten und keine
-  automatische Drehung des Bildschirms.
+  automatische Drehung des Bildschirms (die Ausrichtung ist eine manuelle Einstellung, siehe ADR 0005).
+- **Rechteinhaber:** `awalt1` (GitHub-Account), Hinweis `Copyright (C) 2026 awalt1`.
 - **Öffentliches GitHub-Repository unter GPL-3.0** ([ADR 0002](docs/adr/0002-lizenz-gpl-3.md)), Releases
   ebenfalls öffentlich. Jede Abhängigkeit und jedes Asset (Icons, Bilder, Töne) muss GPL-3.0-kompatibel sein.
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 
-- **Tech-Stack:** Kotlin + Compose. Offen ist, ob Kotlin Multiplatform mit Compose Multiplatform oder reines
-  Android mit Jetpack Compose (siehe offene Punkte).
+- **Tech-Stack:** Kotlin Multiplatform mit Compose Multiplatform, Ziele Android und Desktop (JVM, für schnelle
+  Entwicklung am PC); iOS später ([ADR 0003](docs/adr/0003-kotlin-multiplatform-compose.md)).
+- **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
+  ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
+- **Ausrichtung:** Quadratische Kacheln. Hoch-/Querformat ist eine manuelle Admin-Einstellung, keine Auto-Drehung
+  ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
 - **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank.
 
 ## Offene Punkte
@@ -67,17 +73,16 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### 0. Nutzerin, Umfeld, Zielsetzung (Grundlage für alles Weitere)
 
-- **Rechteinhaber** für die Copyright-Hinweise festlegen. Der Projektname `christa` bleibt.
-  Die Auffindbarkeit läuft über README, Repo-Beschreibung und GitHub-Topics.
-- Auslösemodus: Touch-Down, Loslassen oder Verweildauer? Am besten am Gerät ausprobieren.
-- Freie Sätze: Wird eine **Buchstabentafel** gebraucht? Bei 6–8 Kacheln pro Seite ginge das nur mehrstufig
-  (erst Buchstabengruppe, dann Buchstabe) bzw. mit Wortvorschlägen.
-- Ausrichtung: Hoch- oder Querformat (fest)?
-- Klingel und Notfall: Wer muss die Klingel hören? Erwartet jemand von „Notfall“ eine echte Alarmierung?
+- Auslösemodus: Touch-Down, Loslassen oder Verweildauer? Arbeitsannahme: einstellbar, Standard Touch-Down
+  mit Sperrzeit. Im Prototyp ausprobieren, danach Tests mit der Person.
+- Freie Sätze: Eine **Buchstabentafel** ist vorerst nicht Teil der App, bleibt aber als spätere Option im Blick.
+  Bei 6–8 Kacheln pro Seite ginge das nur mehrstufig (erst Buchstabengruppe, dann Buchstabe) bzw. mit Wortvorschlägen.
+- Klingel: mittellaut und angenehm, nicht schrill (Ton selbst erzeugt oder GPL-kompatibel). Offen: Wer muss sie hören?
+- Notfall: Erwartet jemand von „Notfall“ eine echte Alarmierung? Sonst klar kommunizieren, dass keine erfolgt.
+- Sprachausgabe: Wird nur der fertige Satz gesprochen oder auch jeder Zwischenschritt? Im Prototyp ausprobieren.
 
 ### A. UX und Menüführung
 
-- Inhalt der Kacheln: vollständige Sätze oder Satzbausteine („Kombiniere & Komplettiere“, Grammatik)?
 - Hauptkategorien und Vokabular: Erstbefüllung, Kernvokabular, Personen.
 - Schnellzugriff: dauerhaft sichtbar oder aufklappbar? Welche Buttons gehören dazu?
 - Verlauf und „Nochmal sagen“: Verhalten im Alltag.
@@ -90,7 +95,6 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### B. Technik
 
-- **KMP + Compose Multiplatform oder reines Android + Jetpack Compose** (ADR).
 - TTS auf dem Zielgerät: Qualität der deutschen Offline-Stimme. Wird nur das Ergebnis vorgelesen oder auch jeder Zwischenschritt?
 - Datenmodell und YAML-Schema (stabile IDs, Ebenen, Kacheln, Farben, Bildreferenzen, Einstellungen, Schema-Version).
 - Abgleich zwischen Änderungen auf dem Tablet und am PC: Wer ist führend, wird ersetzt oder zusammengeführt?

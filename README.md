@@ -25,7 +25,8 @@ Every complete sentence is reachable within 2–3 taps.
 
 - Android 10 (API 29) and later, optimized for 10" tablets. The reference device is a Lenovo Yoga Smart Tab (YT-X705F).
 - Speech output uses Android's built-in text-to-speech engine with an offline German voice.
-- Planned tech stack: Kotlin and Jetpack Compose (to be confirmed in an ADR).
+- Planned tech stack: Kotlin Multiplatform with Compose Multiplatform (Android and Desktop targets, iOS possible later;
+  proposed in an ADR).
 
 ## Documentation
 
