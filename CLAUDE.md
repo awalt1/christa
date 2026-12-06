@@ -103,7 +103,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### B. Technik
 
-- TTS auf dem Zielgerät: Qualität der deutschen Offline-Stimme. Wird nur das Ergebnis vorgelesen oder auch jeder Zwischenschritt?
+- TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
+  Offen bleibt, ob nur das Ergebnis vorgelesen wird oder auch jeder Zwischenschritt.
 - YAML-Schema: Entwurf liegt als [ADR 0009](docs/adr/0009-yaml-schema.md) vor (Status `Vorgeschlagen`).
   Konfigurierbar sind nur die Hauptkonversationspfade. Schnellzugriff, Klingel, Notfall, Admin-Menü und
   App-Einstellungen sind fest in der App und nicht in der YAML.
@@ -114,10 +115,12 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 ## Nächste Schritte
 
 1. Offene Punkte aus Abschnitt 0 klären.
-2. Gerät prüfen: USB-Debugging, deutsche Offline-TTS, Bedienungshilfen, Bildschirm fixieren.
-3. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-4. ADRs zu Tech-Stack, Datenmodell und Update-Mechanismus.
-5. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
+2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
+3. ADRs zu Tech-Stack, Datenmodell und Update-Mechanismus.
+4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
+
+Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
+nicht nötig (Installation per APK genügt), Bedienungshilfen sind vorerst kein Thema.
 
 ## Architekturentscheidungen (ADRs)
 
