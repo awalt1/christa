@@ -1382,8 +1382,8 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
    ([ADR 0018](adr/0018-weiterfuehrende-kacheln-auslassungspunkte.md)).
 2. ~~**Höflichkeit**~~ Entschieden: Jeder Wunsch enthält genau einmal „bitte“, nur im gesprochenen `text`
    (Sprachregeln in Abschnitt 2).
-3. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?
-   Das beeinflusst, wie natürlich sich „Kaffee …“ → „mit Milch, bitte.“ anhört.
+3. ~~**Ganzer Satz am Ende**~~ Entschieden: Am Pfadende wird der ganze Satz statt des letzten Bausteins gesprochen
+   ([ADR 0019](adr/0019-ganzer-satz-am-pfadende.md)).
 4. **Rückkehr zur Startseite:** Nach jedem Satz geht es zurück zur Startseite (ADR 0012). Bei Spielen oder längeren
    Gesprächen kostet das Klicks („Du bist dran.“ immer wieder). Mögliche spätere Option: in der Ebene bleiben. Der
    Verlauf mildert es vorerst.

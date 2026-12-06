@@ -119,7 +119,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 ### B. Technik
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
-  Teilschritte werden gesprochen und sind abschaltbar (ADR 0012).
+  Teilschritte werden gesprochen und sind abschaltbar (ADR 0012). Am Pfadende wird der ganze Satz gesprochen
+  statt des letzten Bausteins ([ADR 0019](docs/adr/0019-ganzer-satz-am-pfadende.md)).
 
 ## Nächste Schritte
 

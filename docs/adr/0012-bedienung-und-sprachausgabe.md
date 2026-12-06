@@ -71,3 +71,4 @@ Das Layout selbst steht in ADR 0013.
   - Auslösemodus, Sperrzeit, Haltedauer und die Größe der Klickflächen im Prototyp mit der Person testen.
   - Gong und Notfallsignal erzeugen und mit Lautstärke im Nachbarzimmer prüfen.
   - Ob bei Teilschritten am Pfadende der ganze Satz zusätzlich gesprochen wird, im Prototyp ausprobieren.
+    (Entschieden in [ADR 0019](0019-ganzer-satz-am-pfadende.md): der ganze Satz statt des letzten Bausteins.)
