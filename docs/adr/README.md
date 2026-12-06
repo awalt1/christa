@@ -66,3 +66,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0017](0017-yaml-schema-label-text-englisch.md) | YAML-Schema, Fassung 2: `label` und `text`, englische Schlüssel | Akzeptiert |
 | [0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md) | Weiterführende Kacheln zeigen automatisch „…“ | Akzeptiert |
 | [0019](0019-ganzer-satz-am-pfadende.md) | Am Pfadende wird der ganze Satz gesprochen | Akzeptiert |
+| [0020](0020-helle-kacheln-farbiger-rand.md) | Helle Kacheln mit farbigem Rand | Akzeptiert |

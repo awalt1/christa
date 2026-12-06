@@ -158,8 +158,8 @@ Acht Themen, ausschließlich Themenkacheln. Reihenfolge von oben links nach unte
 | 8 | Freizeit | 📺 | Türkis | Fernsehen, Musik, Lesen, draußen, Spiele, Fotos |
 
 - Bei 3×2 liegen *Familie & Menschen* und *Freizeit* auf Seite 2. Die Reihenfolge lässt sich im Admin-Modus ändern.
-- Unterkacheln tragen die Farbe ihres Themas (im Paket ausdrücklich gesetzt). Die endgültigen Farbwerte legt das
-  ADR zu Farben und Kontrast nach dem Prototyp fest.
+- Unterkacheln tragen die Farbe ihres Themas (im Paket ausdrücklich gesetzt). Die Farbe erscheint als Rand oder
+  Streifen auf einer hellen Kachel (ADR 0020). Die endgültigen Farbwerte werden im Prototyp festgelegt.
 - Warum Themen und nicht Satzanfänge („Ich möchte …“, „Ich habe …“) auf der Startseite: siehe ADR 0015.
 
 **Beispiel für einen Ablauf:** Die Person tippt *Essen & Trinken* (nichts wird gesprochen, die Kopfleiste zeigt das
@@ -1395,4 +1395,5 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
 7. ~~**Editor-Komfort**~~ Entschieden: Gleiche Ergänzungslisten stehen im Paket als vollständige Kopien, ohne Verweise
    (ADR 0017). Notationen wie „(gleiche Ergänzungen wie …)“ oder „(dto.)“ in diesem Dokument bedeuten also Kopien.
    Eine Funktion „Kachel duplizieren“ im Editor gibt es vorerst nicht, sie bleibt eine mögliche spätere Erweiterung.
-8. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
+8. ~~**Farben**~~ Entschieden: helle, neutrale Kacheln, die Themenfarbe erscheint als Rand oder Streifen
+   ([ADR 0020](adr/0020-helle-kacheln-farbiger-rand.md)). Die Farbwerte sind weiter Platzhalter bis zum Prototyp.

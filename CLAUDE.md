@@ -110,11 +110,13 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 - Hauptkategorien und Vokabular: Entwurf in [`docs/standardinhalt.md`](docs/standardinhalt.md)
   (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Grundlage sind
   [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) und [ADR 0016](docs/adr/0016-personen-und-platzhalter.md)
-  (beide `Akzeptiert`). Noch offen: die Punkte in Abschnitt 9 des Entwurfs.
+  (beide `Akzeptiert`). Die offenen Fragen des Entwurfs (Abschnitt 9) sind entschieden, als Nächstes wird das
+  Paket als YAML angelegt.
 - Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
   Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
-- Farben, Kontraste, Schriftgrößen, Blendwirkung (nach dem Prototyp).
+- Farben: helle Kacheln mit farbigem Rand oder Streifen ([ADR 0020](docs/adr/0020-helle-kacheln-farbiger-rand.md)).
+  Farbwerte, Kontraste, Schriftgrößen und Blendwirkung nach dem Prototyp.
 
 ### B. Technik
 
@@ -126,8 +128,7 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. Standardinhalt: offene Fragen im Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) klären,
-   danach als Paket (YAML) anlegen.
+3. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
