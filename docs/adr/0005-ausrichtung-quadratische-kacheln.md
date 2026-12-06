@@ -1,6 +1,6 @@
 # 0005: Quadratische Kacheln, Ausrichtung als Einstellung
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

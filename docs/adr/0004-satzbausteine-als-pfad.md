@@ -1,6 +1,6 @@
 # 0004: Sätze entstehen aus Satzbausteinen entlang eines Pfads
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

@@ -1,6 +1,6 @@
 # 0003: Kotlin Multiplatform mit Compose Multiplatform
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

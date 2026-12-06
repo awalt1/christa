@@ -57,14 +57,15 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Öffentliches GitHub-Repository unter GPL-3.0** ([ADR 0002](docs/adr/0002-lizenz-gpl-3.md)), Releases
   ebenfalls öffentlich. Jede Abhängigkeit und jedes Asset (Icons, Bilder, Töne) muss GPL-3.0-kompatibel sein.
 
-## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
-
 - **Tech-Stack:** Kotlin Multiplatform mit Compose Multiplatform, Ziele Android und Desktop (JVM, für schnelle
   Entwicklung am PC); iOS später ([ADR 0003](docs/adr/0003-kotlin-multiplatform-compose.md)).
 - **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
   ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
 - **Ausrichtung:** Quadratische Kacheln. Hoch-/Querformat ist eine manuelle Admin-Einstellung, keine Auto-Drehung
   ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
+
+## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
+
 - **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank.
 
 ## Offene Punkte
