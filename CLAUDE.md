@@ -96,7 +96,9 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### A. UX und Menüführung
 
-- Hauptkategorien und Vokabular: Erstbefüllung, Kernvokabular, Personen.
+- Hauptkategorien und Vokabular: Entwurf in [`docs/standardinhalt.md`](docs/standardinhalt.md)
+  (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Dafür nötig:
+  [ADR 0015](docs/adr/0015-themenkacheln.md) (Themenkacheln ohne Satzbaustein, Status `Vorgeschlagen`).
 - Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
   Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
@@ -111,7 +113,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. Standardinhalt (Kategorien, Kernvokabular, Sätze) gemeinsam erarbeiten.
+3. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) abstimmen, ADR 0015 entscheiden,
+   danach als Paket (YAML) anlegen.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
