@@ -1388,8 +1388,8 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
    Startseite. Denselben Satz wiederholt „Nochmal sagen“ mit einem Klick, frühere Sätze holt der Verlauf mit zwei.
    Mögliche spätere Erweiterung, falls der Alltag es zeigt: ein Feld (etwa `stay: true`) an einzelnen Themen wie
    *Spiele* oder *Beim Essen*, nach dem die App dort in der Ebene bleibt.
-5. **Umfang:** Der Entwurf hat rund 950 Kacheln (Themen, Satzanfänge und Aussagen zusammen). Ist das zu viel für den
-   Erststart, oder genau richtig, weil die Bezugspersonen eher löschen als neu anlegen?
+5. ~~**Umfang**~~ Entschieden: Der Standard bleibt umfangreich (rund 950 Kacheln). Löschen ist im Admin-Modus
+   leichter als Anlegen. Häufiges steht vorn, höchstens drei Seiten pro Ebene.
 6. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
    die Rangfolge für die ersten sechs Plätze?
 7. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
