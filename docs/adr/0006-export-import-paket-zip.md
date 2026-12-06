@@ -3,6 +3,8 @@
 - **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
+- **Hinweis:** Die Datei- und Ordnernamen sind englisch ([ADR 0022](0022-englische-datei-und-ordnernamen.md)),
+  z. B. `content.yaml` statt `inhalt.yaml` und `images/` statt `bilder/`.
 
 ## Kontext
 

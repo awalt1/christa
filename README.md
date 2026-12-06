@@ -6,7 +6,8 @@ christa helps people who can no longer speak reliably, and who have limited fine
 The user picks a statement from a shallow grid of large picture-and-text tiles, and the tablet speaks it aloud.
 As a rule, a complete sentence is reachable within 2–3 taps (more in rare, special cases).
 
-> **Status: concept and planning phase.** There is no code yet. See [Documentation](#documentation) for the current state.
+> **Status: early development.** The concept is settled in the architecture decision records; the app itself is being
+> built now and is not usable yet. See [Documentation](#documentation) for the current state.
 
 ## Goals
 

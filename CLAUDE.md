@@ -4,8 +4,11 @@ Leitfaden für Claude Code (und andere Mitwirkende) in diesem Repository.
 
 ## Projektstatus
 
-**Phase: Konzept & Planung.** Es gibt noch keinen Code, und es wird auch noch keiner geschrieben.
-Zuerst werden die offenen Punkte unten geklärt und als ADRs festgehalten.
+**Phase: Umsetzung.** Die Grundsatzentscheidungen stehen in den ADRs. Es gibt **keinen separaten Klick-Prototyp**:
+Die App wird direkt gebaut, im Android-Emulator unter Windows ausprobiert und ist selbst der Prototyp.
+Wo ADRs „im Prototyp prüfen“ sagen, ist diese App gemeint (erst im Emulator, später auf dem Tablet mit der Person).
+Werte, die dort geprüft werden sollen (Maße, Sperrzeit, Haltedauer, Farben), werden als Einstellung oder zentrale
+Konstante gebaut, damit sie sich leicht nachjustieren lassen.
 
 Die Ursprungsfassung der Projektidee liegt in [`docs/projektbeschreibung.md`](docs/projektbeschreibung.md).
 
@@ -50,7 +53,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Zuerst am PC entwickeln und emulieren (Desktop-Target, Android-Emulator), die Prüfung auf dem Gerät folgt am Ende.
 - **Sprache:** Die App, die Doku (CLAUDE.md, ADRs, `docs/`) und die Kommunikation sind Deutsch.
   Nur die `README.md` ist **Englisch**, damit das Projekt international auffindbar ist. Die **Schlüssel in YAML-Dateien**
-  sind ebenfalls englisch, die Inhalte (Beschriftungen, Sätze, Namen) deutsch (ADR 0017).
+  sind ebenfalls englisch, die Inhalte (Beschriftungen, Sätze, Namen) deutsch (ADR 0017). Auch alle festen Datei- und
+  Ordnernamen der App sind englisch (`content.yaml`, `images/`, `settings.yaml`, `history.yaml`,
+  [ADR 0022](docs/adr/0022-englische-datei-und-ordnernamen.md)).
 - **Kachelgröße:** Ausgelegt auf etwa **6–8 Kacheln pro Seite** auf dem 10"-Display. Kleine Bedienelemente
   wie eine Handy-Tastatur sind nicht nutzbar.
 - **Aufstellung:** Das Tablet liegt im Alltag auf dem Tisch. Daraus folgen: Blendwirkung beachten und keine
@@ -61,13 +66,15 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 
 - **Tech-Stack:** Kotlin Multiplatform mit Compose Multiplatform, Ziele Android und Desktop (JVM, für schnelle
   Entwicklung am PC); iOS später ([ADR 0003](docs/adr/0003-kotlin-multiplatform-compose.md)).
+- **App-ID und Paketname:** `io.github.awalt1.christa`, unveränderlich für die gesamte Lebensdauer der App
+  ([ADR 0021](docs/adr/0021-app-id.md)).
 - **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
   ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
 - **Ausrichtung:** Quadratische Kacheln. Vorerst fest im Querformat. Hochformat als manuelle Admin-Einstellung
   ist für später vorgesehen, keine Auto-Drehung ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
 
-- **Austausch:** ZIP-Paket mit `inhalt.yaml` und `bilder/` (relative Pfade, JPEG/PNG), Import ersetzt den Stand atomar,
-  kein automatisches Backup ([ADR 0006](docs/adr/0006-export-import-paket-zip.md)).
+- **Austausch:** ZIP-Paket mit `content.yaml` und `images/` (relative Pfade, JPEG/PNG), Import ersetzt den Stand atomar,
+  kein automatisches Backup ([ADR 0006](docs/adr/0006-export-import-paket-zip.md), Namen nach ADR 0022).
 - **Kachelmotiv:** pro Kachel entweder ein Bild oder ein bis drei Emojis ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
   Emojis werden mit mitgelieferten OpenMoji-Grafiken gezeichnet, CC BY-SA 4.0, Namensnennung nötig
   ([ADR 0008](docs/adr/0008-openmoji-als-emoji-grafiken.md)).
@@ -126,10 +133,13 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ## Nächste Schritte
 
-1. Offene Punkte aus Abschnitt 0 klären.
-2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
-4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
+1. Signaturschlüssel erzeugen und zweifach sichern ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
+   Er liegt außerhalb des Repositorys, Gradle liest ihn über die benutzereigene `gradle.properties`.
+2. Projektgerüst anlegen (Kotlin Multiplatform, Android und Desktop), App im Emulator starten.
+3. Kern bauen: Datenmodell, YAML einlesen und prüfen, Kachelraster, Pfad und Satz, Sprachausgabe.
+   Dazu ein kleines, erfundenes Testpaket.
+4. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
+5. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
 nicht nötig (Installation per APK genügt), Bedienungshilfen sind vorerst kein Thema.

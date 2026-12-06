@@ -67,3 +67,5 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md) | Weiterführende Kacheln zeigen automatisch „…“ | Akzeptiert |
 | [0019](0019-ganzer-satz-am-pfadende.md) | Am Pfadende wird der ganze Satz gesprochen | Akzeptiert |
 | [0020](0020-helle-kacheln-farbiger-rand.md) | Helle Kacheln mit farbigem Rand | Akzeptiert |
+| [0021](0021-app-id.md) | App-ID `io.github.awalt1.christa` | Akzeptiert |
+| [0022](0022-englische-datei-und-ordnernamen.md) | Englische Datei- und Ordnernamen | Akzeptiert |

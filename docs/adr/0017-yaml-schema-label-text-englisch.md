@@ -4,6 +4,8 @@
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 - **Ersetzt:** [ADR 0009](0009-yaml-schema.md)
+- **Hinweis:** Die Datei- und Ordnernamen sind inzwischen ebenfalls englisch
+  ([ADR 0022](0022-englische-datei-und-ordnernamen.md)), z. B. `image: images/oma.jpg`.
 - **Hinweis:** Das „…“ an weiterführenden Kacheln setzt die App automatisch, es steht nicht im `label`
   ([ADR 0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md)). Das Beispiel unten ist entsprechend angepasst.
 
@@ -208,3 +210,4 @@ Da es noch keine App-Version gibt, ist diese Fassung **Schema 1**.
   - Im Standardinhalt die Beschriftungen festlegen, wo sie vom gesprochenen Text abweichen.
   - ADR 0007, 0015 und 0016 verweisen für die Feldnamen auf dieses ADR.
   - Klären, ob Datei- und Ordnernamen (`inhalt.yaml`, `bilder/`, Dateien im App-Speicher) ebenfalls englisch werden.
+    (Entschieden in [ADR 0022](0022-englische-datei-und-ordnernamen.md): ja, englisch.)
