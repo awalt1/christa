@@ -1,6 +1,6 @@
 # 0015: Kacheln ohne Sprachausgabe (`sprechen: false`)
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

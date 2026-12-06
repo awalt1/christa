@@ -4,9 +4,9 @@
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
 > vorbereitet (5.9). Persönliches ergänzen Bezugspersonen
 > im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
-> mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), Status `Vorgeschlagen`).
+> mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)).
 > Personen werden zentral im Optionsmenü angelegt und über Platzhalter eingesetzt
-> ([ADR 0016](adr/0016-personen-und-platzhalter.md), Status `Vorgeschlagen`).
+> ([ADR 0016](adr/0016-personen-und-platzhalter.md)).
 
 ## 1. Leitlinien
 
@@ -52,7 +52,7 @@
 - Die App fügt die Bausteine mit einem Leerzeichen zusammen. **Jede erreichbare Kombination muss ein korrekter Satz
   sein**, ohne weitere Hilfe der App.
 - Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge stehen ohne Satzzeichen und ohne „…“ im Text.
-  Dass eine Kachel weiterführt, zeigt die App (offene Frage 3). In diesem Dokument steht „…“ nur als Notation.
+  Dass eine Kachel weiterführt, zeigt die App (offene Frage 1). In diesem Dokument steht „…“ nur als Notation.
 - Ergänzungen beginnen klein, außer bei Nomen.
 - Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer.“
   („Kaffee wie immer.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
@@ -1355,24 +1355,22 @@ um einen Platz verlängert.
 
 ## 9. Offene Fragen
 
-1. **Themenkacheln:** Die Gliederung braucht Kacheln, deren Text nicht zum Satz gehört
-   (`sprechen: false`, [ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), `Vorgeschlagen`). Ohne sie müsste die
-   Startseite aus Satzanfängen bestehen, oder jede Aussage unter einem Thema bräuchte einen eigenen `satz`.
-2. **`satz` auf tieferen Ebenen:** Der Entwurf geht davon aus, dass eine Kachel mit `satz` genau diesen Satz spricht,
-   unabhängig vom Pfad („Pfefferminz“ unter „Tee …“). ADR 0015 hält das als Klarstellung fest.
-3. **Markierung „führt weiter“:** Wie erkennt die Person, ob eine Kachel einen Satz beendet oder eine Ebene öffnet?
+Themenkacheln, `satz` auf tieferen Ebenen ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)) und Personen
+([ADR 0016](adr/0016-personen-und-platzhalter.md)) sind entschieden. Offen sind noch:
+
+1. **Markierung „führt weiter“:** Wie erkennt die Person, ob eine Kachel einen Satz beendet oder eine Ebene öffnet?
    Vorschlag: eine kleine, einheitliche Markierung an Themen- und Satzanfangskacheln. Klärt der Prototyp.
-4. **Höflichkeit:** Ergänzungen in Ketten sind kurz („Kaffee mit Milch.“), Einzelwünsche enden auf „, bitte.“.
+2. **Höflichkeit:** Ergänzungen in Ketten sind kurz („Kaffee mit Milch.“), Einzelwünsche enden auf „, bitte.“.
    Ist das so recht, oder soll fast alles auf „bitte“ enden?
-5. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?
+3. **Ganzer Satz am Ende:** Wird nach den Teilschritten der ganze Satz noch einmal gesprochen (ADR 0012, Folgearbeit)?
    Das beeinflusst, wie natürlich sich „Kaffee …“ → „mit Milch.“ anhört.
-6. **Rückkehr zur Startseite:** Nach jedem Satz geht es zurück zur Startseite (ADR 0012). Bei Spielen oder längeren
+4. **Rückkehr zur Startseite:** Nach jedem Satz geht es zurück zur Startseite (ADR 0012). Bei Spielen oder längeren
    Gesprächen kostet das Klicks („Du bist dran.“ immer wieder). Mögliche spätere Option: in der Ebene bleiben. Der
    Verlauf mildert es vorerst.
-7. **Umfang:** Der Entwurf hat rund 950 Kacheln (Themen, Satzanfänge und Aussagen zusammen). Ist das zu viel für den Erststart, oder genau richtig, weil die
-   Bezugspersonen eher löschen als neu anlegen?
-8. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
+5. **Umfang:** Der Entwurf hat rund 950 Kacheln (Themen, Satzanfänge und Aussagen zusammen). Ist das zu viel für den
+   Erststart, oder genau richtig, weil die Bezugspersonen eher löschen als neu anlegen?
+6. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
    die Rangfolge für die ersten sechs Plätze?
-9. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
+7. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
    „Ein Brötchen“) würden die Pflege stark erleichtern.
-10. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
+8. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.

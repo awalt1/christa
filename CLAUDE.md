@@ -82,6 +82,13 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Robustheit:** YAML wird beim Einlesen geprüft, nur Geprüftes wird gespeichert. Unlesbare Dateien werden beiseitegelegt
   und mit Standardwerten ersetzt. Bei Absturz startet die App neu, das Display bleibt an, bei Ausfall der Sprachausgabe
   bleibt der Satz sichtbar. Autostart ist zurückgestellt ([ADR 0014](docs/adr/0014-robustheit.md)).
+- **Kacheln ohne Sprachausgabe:** Das Feld `sprechen: false` lässt eine Kachel eine Ebene öffnen, ohne dass ihr Text
+  gesprochen wird oder zum Satz gehört (Themenkacheln). `satz` ersetzt auf jeder Ebene den Pfadsatz
+  ([ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md)).
+- **Personen:** Personen und Tiere werden einmal im Optionsmenü angelegt und mit dem Inhalt exportiert. Kacheln mit
+  `{wer}`/`{wem}`/`{wen}` erscheinen einmal je Person, darunter gilt die gewählte Person (Personenseite). Es werden
+  immer alle Personen gezeigt, `nur: menschen`/`nur: tiere` filtert. Das Standardpaket enthält nur Kürzel als
+  Platzhalter ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md)).
 
 ## Offene Punkte
 
@@ -97,11 +104,9 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 ### A. UX und Menüführung
 
 - Hauptkategorien und Vokabular: Entwurf in [`docs/standardinhalt.md`](docs/standardinhalt.md)
-  (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Dafür nötig:
-  [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) (Feld `sprechen: false` für Themenkacheln und andere
-  Kacheln, die nicht gesprochen werden, Status `Vorgeschlagen`) und
-  [ADR 0016](docs/adr/0016-personen-und-platzhalter.md) (Personen einmal im Optionsmenü anlegen, Platzhalter
-  `{wer}`/`{wem}`/`{wen}` in Kacheln, Status `Vorgeschlagen`).
+  (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Grundlage sind
+  [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) und [ADR 0016](docs/adr/0016-personen-und-platzhalter.md)
+  (beide `Akzeptiert`). Noch offen: die Punkte in Abschnitt 9 des Entwurfs.
 - Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
   Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
@@ -116,7 +121,7 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) abstimmen, ADRs 0015 und 0016 entscheiden,
+3. Standardinhalt: offene Fragen im Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) klären,
    danach als Paket (YAML) anlegen.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
