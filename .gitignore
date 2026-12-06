@@ -4,3 +4,18 @@ CLAUDE.local.md
 
 # Persönliche Inhalte, Exporte und Backups der App-Konfiguration
 /private/
+
+# Signaturschlüssel nie einchecken (ADR 0010)
+*.jks
+*.keystore
+
+# Gradle und Build-Ergebnisse
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# IDE (Android Studio legt die Einstellungen beim Öffnen selbst an)
+/.idea/
+*.iml
+captures/

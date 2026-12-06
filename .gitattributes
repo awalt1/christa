@@ -1,0 +1,4 @@
+# Startskripte mit den Zeilenenden, die ihr Betriebssystem erwartet
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

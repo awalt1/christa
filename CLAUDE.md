@@ -135,15 +135,30 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
   Teilschritte werden gesprochen und sind abschaltbar (ADR 0012). Am Pfadende wird der ganze Satz gesprochen
   statt des letzten Bausteins ([ADR 0019](docs/adr/0019-ganzer-satz-am-pfadende.md)).
 
+## Projektaufbau und Bauen
+
+Drei Gradle-Module (AGP 9 verlangt, dass die Android-App ein eigenes Modul neben dem Multiplatform-Code ist):
+
+- `shared/`: gemeinsamer Code für Android und Desktop (`commonMain`), plattformspezifisch in `androidMain` und
+  `desktopMain`. Hier entsteht fast alles: Datenmodell, Pfad und Satz, YAML, Oberfläche.
+- `androidApp/`: Start-Activity, Manifest, App-ID und Signatur.
+- `desktopApp/`: Fenster für die Entwicklung am PC (1280 × 800 dp, entspricht dem Zieltablet im Querformat).
+
+Versionen stehen zentral in `gradle/libs.versions.toml`. Der Signaturschlüssel liegt außerhalb des Repositorys,
+Gradle liest ihn aus `~/.gradle/gradle.properties` (`christa.signing.*`). Fehlt er, bricht der Android-Build ab (ADR 0010).
+
+Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Android\Android Studio\jbr`):
+
+- Desktop starten: `gradlew :desktopApp:run`
+- Im Emulator installieren: `gradlew :androidApp:installDebug` (Emulator „New_Lenovo“, Android 10, 1200 × 1920)
+- Alles bauen: `gradlew :desktopApp:build :androidApp:assembleDebug`
+
 ## Nächste Schritte
 
-1. Signaturschlüssel erzeugen und zweifach sichern ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
-   Er liegt außerhalb des Repositorys, Gradle liest ihn über die benutzereigene `gradle.properties`.
-2. Projektgerüst anlegen (Kotlin Multiplatform, Android und Desktop), App im Emulator starten.
-3. Kern bauen: Datenmodell, YAML einlesen und prüfen, Kachelraster, Pfad und Satz, Sprachausgabe.
+1. Kern bauen: Datenmodell, YAML einlesen und prüfen, Kachelraster, Pfad und Satz, Sprachausgabe.
    Dazu ein kleines, erfundenes Testpaket.
-4. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
-5. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
+2. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
+3. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
 nicht nötig (Installation per APK genügt), Bedienungshilfen sind vorerst kein Thema.
