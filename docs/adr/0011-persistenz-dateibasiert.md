@@ -1,6 +1,6 @@
 # 0011: Persistenz: Dateien im App-Speicher, keine Datenbank
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

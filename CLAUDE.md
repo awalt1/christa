@@ -76,11 +76,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Update:** Manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
   Installation über den System-Dialog. Nur ein Schlüssel für alles (auch Debug), nie im Repository, zweifach gesichert, Releases lokal
   gebaut und signiert ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
-
-## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
-
-- **Persistenz:** Dateibasiert (YAML im App-Speicher), keine Datenbank; Verlauf bleibt lokal erhalten, umfangreicher Standardinhalt wird mitgeliefert. Entwurf liegt als
-  [ADR 0011](docs/adr/0011-persistenz-dateibasiert.md) vor (Status `Vorgeschlagen`).
+- **Persistenz:** Dateien im privaten App-Speicher, alles YAML, keine Datenbank, keine Cloud-Sicherung. Der Verlauf
+  bleibt lokal über Neustarts erhalten. Beim Erststart wird ein umfangreicher, generischer Standardinhalt aus den
+  Assets eingespielt ([ADR 0011](docs/adr/0011-persistenz-dateibasiert.md)).
 
 ## Offene Punkte
 
@@ -118,7 +116,7 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 1. Offene Punkte aus Abschnitt 0 klären.
 2. Papier- oder Klick-Prototyp des Layouts mit der Person testen.
-3. ADRs zu Persistenz und Robustheit.
+3. ADR zur Robustheit (beschädigte Daten, Absturz, Autostart, Bildschirm-Timeout) und Standardinhalt gemeinsam erarbeiten.
 4. Danach: technischer Durchstich (Proof of Concept) auf dem Tablet.
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
