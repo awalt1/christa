@@ -40,7 +40,9 @@ Wir nutzen **Option 3**.
 - Gespeichert wird die Liste in `inhalt.yaml` im Block `personen`, die Fotos liegen in `bilder/`. Personen gehören damit
   zum Inhalt und wandern mit Export und Import ([ADR 0006](0006-export-import-paket-zip.md)). Das ergänzt
   [ADR 0009](0009-yaml-schema.md): Das Paket enthält die Konversationspfade **und die darin verwendeten Personen**.
-- Im mitgelieferten Standardpaket ist die Liste **leer** (öffentliches Repository, keine Namen).
+- Das mitgelieferte Standardpaket enthält **zwölf Platzhalter-Einträge mit Kürzeln** (zehn Menschen, zwei Tiere),
+  ohne Fotos (Liste in [`docs/standardinhalt.md`](../standardinhalt.md), Abschnitt 5.9). Bezugspersonen ersetzen sie im
+  Optionsmenü durch Namen und Fotos oder löschen sie. Echte Namen und Fotos stehen nie im Repository.
 
 ```yaml
 personen:
@@ -66,6 +68,8 @@ personen:
 
 - Ein Eintrag steht immer für **eine** Person oder **ein** Tier (Einzahl), damit Verbformen stimmen („Wann kommt …?“).
   Gruppen wie „die Kinder“ bleiben normale Kacheln.
+- Es werden **immer alle Personen** gezeigt (gefiltert nur nach Mensch oder Tier, siehe `nur`). Eine Auswahl je Liste
+  oder je Person gibt es nicht.
 - Die **Reihenfolge der Liste gilt überall**. Die wichtigsten Personen stehen zuerst.
 - Editor: Zum Anlegen genügen Name und Foto. Die Fälle stehen einklappbar unter „Grammatik“ und sind mit dem Namen
   vorbelegt. Eine **Vorschau** zeigt Beispielsätze („Wie geht es …?“, „Bitte ruf … an.“, „Wann kommt …?“), damit
@@ -141,13 +145,12 @@ Funktion würde Platzhalter wörtlich anzeigen.
 
 - Positiv: Eine Person wird einmal angelegt und erscheint überall. Neue oder entfernte Personen wirken sofort an allen
   Stellen. Personenseiten mit Foto entstehen ohne Mehraufwand. Das Satzangebot für Personen wird an einer Stelle
-  gepflegt. Der Standardinhalt bleibt generisch und enthält trotzdem alle Stellen, an denen Personen vorkommen.
+  gepflegt. Der Standardinhalt enthält nur Kürzel statt Namen und trotzdem alle Stellen, an denen Personen vorkommen.
 - Negativ / in Kauf genommen: neuer Mechanismus in App, Editor und Prüfung. Korrekte Sätze hängen an korrekten Fällen
-  (gemildert durch Vorbelegung und Vorschau). Viele Personen verlängern jede Liste mit Musterkachel um weitere Seiten;
-  gesteuert wird das über die Reihenfolge der Personen und die Position der Musterkachel. Genitiv und Mehrzahl werden
-  nicht unterstützt.
+  (gemildert durch Vorbelegung und Vorschau). Da immer alle Personen erscheinen, verlängert jede Person jede Liste
+  mit Musterkachel um einen Platz. Bei zwölf Personen sind das eineinhalb Seiten mehr (4×2). Gesteuert wird das über
+  die Reihenfolge der Personen und die Position der Musterkachel. Genitiv und Mehrzahl werden nicht unterstützt.
 - Folgearbeiten:
   - Bereich „Personen“ im Optionsmenü mit Vorschau entwerfen.
-  - Aussprachehilfe für Namen, die die Sprachausgabe falsch ausspricht (optionales Feld, bei Bedarf eigenes ADR).
   - Beispielpaket mit erfundenen Personen als Testdatei (Platzhalter, Filter, leere Liste, falsche Platzhalter).
-  - Prüfen, ob weitere Filter nötig sind (z. B. nur Familie), sobald echte Personenlisten vorliegen.
+- Zurückgestellt: eine Aussprachehilfe für Namen, die die Sprachausgabe falsch ausspricht.

@@ -1,7 +1,8 @@
 # Standardinhalt: Struktur und Vokabular
 
 > **Status: Entwurf zur Abstimmung.** Grundlage für das mitgelieferte Standardpaket ([ADR 0011](adr/0011-persistenz-dateibasiert.md)).
-> Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Persönliches ergänzen Bezugspersonen
+> Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
+> vorbereitet (5.9). Persönliches ergänzen Bezugspersonen
 > im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
 > mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), Status `Vorgeschlagen`).
 > Personen werden zentral im Optionsmenü angelegt und über Platzhalter eingesetzt
@@ -30,8 +31,9 @@
 8. **Generisch und erweiterbar.** Der Standard deckt den Alltag ab. Lieblingsgetränke, Sendungen und Orte kommen im
    Admin-Modus dazu und stehen dann vorn in ihrer Ebene.
 9. **Personen nur einmal anlegen.** Familie, Freunde und Haustiere werden im Optionsmenü einmal angelegt (ADR 0016).
-   Der Standard enthält an allen passenden Stellen Platzhalter, dort erscheinen die Personen automatisch mit Foto.
-   Ohne Personen bleiben diese Stellen unsichtbar.
+   Der Standard enthält an allen passenden Stellen Platzhalter, dort erscheinen **immer alle** Personen automatisch
+   mit Foto. Das Standardpaket bringt zwölf Platzhalter-Personen mit Kürzeln mit (5.9). Ohne Personen bleiben diese
+   Stellen unsichtbar.
 
 ## 2. Kachelarten und Sprachregeln
 
@@ -156,8 +158,8 @@ Kurz → „Satz.“      Beschriftung „Kurz“, gesprochen wird der ganze Sat
 -- Seite 2 --       ab hier nächste Seite (bei 4×2, also 8 Kacheln pro Seite)
 ```
 
-Seitenumbrüche sind **ohne Personen** gezählt. Jede angelegte Person verschiebt die Kacheln hinter ihrem Platzhalter
-um einen Platz.
+Seitenumbrüche sind **ohne Personen** gezählt. Jede Person verschiebt die Kacheln hinter ihrem Platzhalter um einen
+Platz. Mit den zwölf Standardpersonen (5.9) kommen an jedem Platzhalter 12 Kacheln dazu, bei [nur Menschen] 10.
 
 Emojis sind Vorschläge für die ersten beiden Ebenen und werden beim Anlegen gegen OpenMoji geprüft
 ([ADR 0008](adr/0008-openmoji-als-emoji-grafiken.md)). Tiefere Ebenen bekommen ihre Motive erst im Paket.
@@ -1224,6 +1226,49 @@ Freizeit [T]
          Vögel beobachten.
 ```
 
+### 5.9 Personen im Standardpaket
+
+Das Standardpaket enthält zwölf Platzhalter-Personen mit **Kürzeln statt Namen** und ohne Fotos (ADR 0016).
+Bezugspersonen ersetzen sie im Optionsmenü durch Namen und Fotos, ergänzen weitere oder löschen sie. Kürzel bleiben
+wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `wem` oder `wen`.
+
+| Nr. | Kürzel | `id` | Art | Motiv (bis ein Foto da ist) |
+|---|---|---|---|---|
+| 1 | An | `an` | Mensch | 👤 |
+| 2 | Sa | `sa` | Mensch | 👤 |
+| 3 | In | `in` | Mensch | 👤 |
+| 4 | Mi | `mi` | Mensch | 👤 |
+| 5 | Ad | `ad` | Mensch | 👤 |
+| 6 | Ke | `ke` | Mensch | 👤 |
+| 7 | Se | `se` | Mensch | 👤 |
+| 8 | Mc | `mc` | Mensch | 👤 |
+| 9 | Em | `em` | Mensch | 👤 |
+| 10 | He | `he` | Mensch | 👤 |
+| 11 | Fr | `fr` | Tier (`tier: true`) | 🐾 |
+| 12 | Sa | `sa-tier` | Tier (`tier: true`) | 🐾 |
+
+```yaml
+personen:
+  - id: an
+    name: An
+    emoji: "👤"
+  # … weitere Menschen wie oben …
+  - id: fr
+    name: Fr
+    tier: true
+    emoji: "🐾"
+  - id: sa-tier
+    name: Sa
+    tier: true
+    emoji: "🐾"
+```
+
+- Die Reihenfolge ist die der Tabelle. Sie gilt in allen Listen und lässt sich im Optionsmenü ändern.
+- „Sa“ kommt zweimal vor, einmal als Mensch und einmal als Tier. Die Einträge unterscheiden sich durch `id` und Motiv.
+  In Listen mit [nur Menschen] oder [nur Tiere] erscheint jeweils nur einer davon, in den übrigen beide.
+- Mit zwölf Personen beginnt *Familie & Menschen* mit zwölf Fotokacheln (eineinhalb Seiten bei 4×2). Die festen
+  Kacheln wie „Wie geht es …“ folgen dahinter.
+
 ## 6. Klickbilanz
 
 | Aussage | Weg | Klicks |
@@ -1259,7 +1304,8 @@ Der Standard bleibt generisch. Diese Muster zeigen, wie Bezugspersonen ihn pers�
 Platzhalter in spitzen Klammern.
 
 **Personen (Optionsmenü › Personen, ADR 0016).** Jede Person und jedes Haustier wird einmal angelegt: Name, Foto, bei
-Bedarf die Fälle, Mensch oder Tier. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
+Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwölf Kürzel bereit (5.9), bei denen nur Name und Foto
+nachzutragen sind. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
 
 - als Kachel mit Foto vorn in *Familie & Menschen*, die die Personenseite öffnet,
 - in „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß … von mir“, „Erzähl mir von …“,
@@ -1291,8 +1337,8 @@ um einen Platz verlängert.
 
 ## 8. Bewusst nicht im Standardinhalt
 
-- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Die Personenliste im Standardpaket ist
-  leer, nur die Platzhalter sind vorbereitet.
+- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Das Standardpaket enthält nur Kürzel
+  als Platzhalter (5.9).
 - Konkrete Diagnosen, Medikamentennamen, Hilfsmittel einer bestimmten Person.
 - Aussagen mit großer Tragweite (Krankenhaus, Behandlungswünsche, Verfügungen). Sie gehören, wenn gewünscht,
   in die persönliche Konfiguration und werden mit der Person selbst formuliert.
@@ -1323,8 +1369,8 @@ um einen Platz verlängert.
 9. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
    „Ein Brötchen“) würden die Pflege stark erleichtern.
 10. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
-11. **Personen** ([ADR 0016](adr/0016-personen-und-platzhalter.md), `Vorgeschlagen`):
-    - Wo stehen die Personen in den Listen: vor den Gruppen (wie im Entwurf) oder dahinter?
-    - Wie viele Personen sind realistisch? Ab etwa acht Personen braucht jede Liste mit Platzhalter eine Seite mehr.
-      Dann wären Filter wie „nur Familie“ oder eine Auswahl „in Listen anzeigen“ je Person sinnvoll.
-    - Spricht die Sprachausgabe alle Namen richtig aus, oder braucht es ein Feld für die Aussprache?
+11. **Personen in Listen vor oder hinter den festen Kacheln?** In Listen wie „Wie geht es …“ stehen zwei Sorten
+    Kacheln: die Personen aus dem Optionsmenü („An?“, „Sa?“ …) und feste Kacheln, die immer da sind („dir?“,
+    „der Familie?“, „den Kindern?“, „den Nachbarn?“ …). Mit zwölf Personen entscheidet die Reihenfolge, was auf Seite 1
+    steht. Der Entwurf setzt „dir?“ an den Anfang, danach die Personen, danach die übrigen festen Kacheln.
+    Mit zwölf Personen stellt sich auch die Frage, welche festen Kacheln für Gruppen noch gebraucht werden.
