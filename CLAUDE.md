@@ -24,8 +24,9 @@ Die Ursprungsfassung der Projektidee liegt in [`docs/projektbeschreibung.md`](do
 
 Eine Android-App für **Unterstützte Kommunikation (AAC)** für eine ältere Person, die geistig vollständig fit ist,
 sich aber motorisch stark eingeschränkt und sprachlich nur begrenzt äußern kann.
-Die Person wählt über große Kacheln (Bild + Text) in einer flachen Hierarchie (höchstens 2–3 Ebenen) eine Aussage aus.
-Das Tablet spricht sie dann per Sprachausgabe vor. Ziel: Jede vollständige Aussage ist nach spätestens 2–3 Klicks erreicht.
+Die Person wählt über große Kacheln (Bild + Text) in einer flachen Hierarchie (in der Regel 2–3 Ebenen) eine Aussage aus.
+Das Tablet spricht sie dann per Sprachausgabe vor. Ziel: Eine vollständige Aussage ist in der Regel nach 2–3 Klicks
+erreicht. In besonderen Fällen dürfen es auch mehr sein, häufige Aussagen bleiben aber immer schnell erreichbar.
 
 Kernelemente des Erstentwurfs (noch zu prüfen):
 

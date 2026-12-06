@@ -4,7 +4,7 @@
 
 christa helps people who can no longer speak reliably, and who have limited fine motor control, to communicate quickly and with dignity.
 The user picks a statement from a shallow grid of large picture-and-text tiles, and the tablet speaks it aloud.
-Every complete sentence is reachable within 2–3 taps.
+As a rule, a complete sentence is reachable within 2–3 taps (more in rare, special cases).
 
 > **Status: concept and planning phase.** There is no code yet. See [Documentation](#documentation) for the current state.
 
@@ -12,7 +12,7 @@ Every complete sentence is reachable within 2–3 taps.
 
 - **Built for limited motor control:** large, configurable tiles (about 6–8 per page), activation tuned against
   tremor and accidental double taps, and explicit page buttons instead of swipe scrolling.
-- **Fast to a full sentence:** a flat hierarchy of at most 2–3 levels. Yes/No, "one moment" and an attention signal
+- **Fast to a full sentence:** a flat hierarchy, as a rule 2–3 levels deep. Yes/No, "one moment" and an attention signal
   (bell) are always within reach.
 - **100 % offline:** content, images, settings and speech output stay on the device. No backend, no account, no tracking.
 - **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet,
