@@ -1,6 +1,6 @@
 # 0013: Bildschirmaufbau im Querformat
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 
@@ -49,8 +49,8 @@ Wir nutzen **Option 2**. Der Bildschirm hat drei Zonen:
   Eingeklappt bleibt nur ein schmaler Streifen (etwa 0,8 cm).
 - Standard beim ersten Start: ausgeklappt.
 - Die Buttons sind **fest in der App**, nicht in der YAML (ADR 0009).
-- Der **Verlauf** zeigt die letzten etwa 10 gesprochenen Sätze, Antippen spricht erneut. Er wird nicht dauerhaft
-  gespeichert und nicht exportiert, weil er persönliche Aussagen enthält.
+- Der **Verlauf** öffnet die Liste der zuletzt gesprochenen Sätze. Länge, Speicherung und Datenschutz
+  regelt ADR 0011.
 
 **Kachelfläche und Blättern**
 

@@ -86,8 +86,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### 0. Nutzerin, Umfeld, Zielsetzung (Grundlage für alles Weitere)
 
-- Bedienung, Sprachausgabe, Klingel und Notfall: Entwurf in [ADR 0012](docs/adr/0012-bedienung-und-sprachausgabe.md)
-  (Status `Vorgeschlagen`). Auslösemodus, Haltedauer und Lautstärken werden im Prototyp mit der Person getestet.
+- Bedienung, Sprachausgabe, Klingel und Notfall: entschieden in [ADR 0012](docs/adr/0012-bedienung-und-sprachausgabe.md)
+  (Status `Akzeptiert`). Auslösemodus, Haltedauer und Lautstärken werden im Prototyp mit der Person getestet.
 - Freie Sätze: Eine **Buchstabentafel** ist vorerst nicht Teil der App, bleibt aber als spätere Option im Blick.
   Bei 6–8 Kacheln pro Seite ginge das nur mehrstufig (erst Buchstabengruppe, dann Buchstabe) bzw. mit Wortvorschlägen.
 
@@ -95,16 +95,16 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - Hauptkategorien und Vokabular: Erstbefüllung, Kernvokabular, Personen.
 - Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
-  Entwurf in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Vorgeschlagen`).
+  Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
 - Farben, Kontraste, Schriftgrößen, Blendwirkung (nach dem Prototyp).
 
 ### B. Technik
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
-  Teilschritte werden gesprochen und sind abschaltbar (ADR 0012, Entwurf).
+  Teilschritte werden gesprochen und sind abschaltbar (ADR 0012).
 - Robustheit (beschädigte Daten, Absturz, Autostart als Start-App, Display, Lautstärke, Sprachausgabe-Ausfall):
-  Entwurf in [ADR 0014](docs/adr/0014-robustheit.md) (Status `Vorgeschlagen`).
+  Entwurf in [ADR 0014](docs/adr/0014-robustheit.md) (Status `Akzeptiert`).
 
 ## Nächste Schritte
 

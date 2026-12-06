@@ -58,6 +58,6 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Akzeptiert |
 | [0010](0010-update-ueber-github-releases.md) | Update per APK über GitHub Releases | Akzeptiert |
 | [0011](0011-persistenz-dateibasiert.md) | Persistenz: Dateien im App-Speicher, keine Datenbank | Akzeptiert |
-| [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Vorgeschlagen |
-| [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Vorgeschlagen |
+| [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Akzeptiert |
+| [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Akzeptiert |
 | [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz, Autostart und Bildschirm | Vorgeschlagen |

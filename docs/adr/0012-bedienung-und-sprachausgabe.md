@@ -1,6 +1,6 @@
 # 0012: Bedienung, Sprachausgabe und Signale
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 
