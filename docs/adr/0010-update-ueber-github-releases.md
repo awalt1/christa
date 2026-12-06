@@ -63,16 +63,18 @@ Release-Repository.
 
 **Signierung und Releases**
 
-- Es gibt **einen** Release-Schlüssel (Keystore), der einmalig erzeugt wird und für die gesamte Lebensdauer der App
+- Es gibt **einen** Schlüssel (Keystore), der einmalig erzeugt wird und für die gesamte Lebensdauer der App
   gilt. Er wird **nie** ins Repository eingecheckt (auch nicht verschlüsselt).
 - Der Schlüssel und sein Passwort werden an **mindestens zwei getrennten Orten** gesichert (z. B. Passwortmanager
   und Offline-Medium). Ein Verlust bedeutet: Neuinstallation der App und Datenübernahme per Export/Import.
 - Release-APKs werden **zunächst lokal** auf dem Entwicklungsrechner gebaut und signiert und per `gh release create`
   mit Tag `vX.Y.Z` veröffentlicht. Eine CI-Pipeline mit Schlüssel als Secret ist nicht vorgesehen.
 - `versionCode` steigt bei jedem Release streng monoton; `versionName` entspricht dem Tag.
-- Debug-Builds sind mit einem anderen Schlüssel signiert und lassen sich nicht über ein Release-APK aktualisieren
-  (und umgekehrt). Die erste Release-Installation auf dem Tablet ist daher eine frische Installation. Inhalte
-  kommen per Export/Import dazu.
+- Es gibt **nur diesen einen Schlüssel, von Anfang bis Ende**, auch für Debug-Builds und Testinstallationen
+  (kein separater Debug-Schlüssel). Dadurch lässt sich jede Installation auf dem Tablet jederzeit durch jede
+  spätere Version ersetzen, ohne Deinstallation und ohne Datenverlust. Der Schlüssel muss deshalb schon ab der
+  ersten Installation auf dem Entwicklungsrechner vorhanden und in den Gradle-Builds für alle Varianten
+  hinterlegt sein. Für Entwicklung und Release gilt derselbe Keystore.
 - Das Update gibt es nur für Android. Die Desktop-Variante (Entwicklungswerkzeug) wird nicht aktualisiert.
 
 ## Konsequenzen

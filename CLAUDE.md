@@ -74,7 +74,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   nach unten rechts ([ADR 0009](docs/adr/0009-yaml-schema.md)). Konfigurierbar sind nur die Hauptkonversationspfade.
   Schnellzugriff, Klingel, Notfall, Admin-Menü und App-Einstellungen sind fest in der App und nicht in der YAML.
 - **Update:** Manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
-  Installation über den System-Dialog. Ein Release-Schlüssel, nie im Repository, zweifach gesichert, Releases lokal
+  Installation über den System-Dialog. Nur ein Schlüssel für alles (auch Debug), nie im Repository, zweifach gesichert, Releases lokal
   gebaut und signiert ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
