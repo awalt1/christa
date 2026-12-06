@@ -37,6 +37,8 @@ The project documentation is written in German:
 
 ## License
 
+Copyright (C) 2026 awalt1
+
 christa is free software, licensed under the [GNU General Public License v3.0](LICENSE).
 
 ---

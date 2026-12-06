@@ -32,3 +32,5 @@ Das Projekt steht unter der **GNU General Public License v3.0** (Datei [`LICENSE
   Unproblematisch sind z. B. Apache-2.0, MIT, BSD, LGPL und CC0. Inkompatibel sind z. B. proprietäre Lizenzen
   und Assets mit „Non-Commercial“-Klauseln.
 - Folgearbeiten: Den Rechteinhaber für Copyright-Hinweise (README, ggf. Dateiköpfe) festlegen, sobald der Projektname steht.
+  *Klarstellung (2026-12-06):* Rechteinhaber ist allein der GitHub-Account `awalt1`.
+  Hinweis: `Copyright (C) 2026 awalt1`.
