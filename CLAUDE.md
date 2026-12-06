@@ -98,7 +98,8 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - Hauptkategorien und Vokabular: Entwurf in [`docs/standardinhalt.md`](docs/standardinhalt.md)
   (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Dafür nötig:
-  [ADR 0015](docs/adr/0015-themenkacheln.md) (Themenkacheln ohne Satzbaustein, Status `Vorgeschlagen`).
+  [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) (Feld `sprechen: false` für Themenkacheln und andere
+  Kacheln, die nicht gesprochen werden, Status `Vorgeschlagen`).
 - Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
   Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.

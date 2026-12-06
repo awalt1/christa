@@ -2,8 +2,8 @@
 
 > **Status: Entwurf zur Abstimmung.** Grundlage für das mitgelieferte Standardpaket ([ADR 0011](adr/0011-persistenz-dateibasiert.md)).
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Persönliches ergänzen Bezugspersonen
-> im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus
-> ([ADR 0015](adr/0015-themenkacheln.md), Status `Vorgeschlagen`).
+> im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
+> mit dem Feld `sprechen: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), Status `Vorgeschlagen`).
 
 ## 1. Leitlinien
 
@@ -32,7 +32,7 @@
 
 | Art | Wirkung | Beispiel |
 |---|---|---|
-| **Thema** | öffnet die nächste Ebene, gehört nicht zum Satz (ADR 0015) | *Essen & Trinken* |
+| **Thema** | öffnet die nächste Ebene, wird nicht gesprochen (`sprechen: false`, ADR 0015) | *Essen & Trinken* |
 | **Aussage** | Ende des Pfads, der Text ist ein ganzer Satz | „Ich habe Durst.“ |
 | **Satzanfang** | öffnet Ergänzungen, der Text ist der Anfang des Satzes | „Ich habe Schmerzen“ → „im Rücken.“ |
 | **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch.“ |
@@ -1230,8 +1230,8 @@ Hilfreich wäre im Editor eine Funktion „Vorlage Person anlegen“, die das Mu
 ## 9. Offene Fragen
 
 1. **Themenkacheln:** Die Gliederung braucht Kacheln, deren Text nicht zum Satz gehört
-   ([ADR 0015](adr/0015-themenkacheln.md), `Vorgeschlagen`). Ohne sie müsste die Startseite aus Satzanfängen bestehen,
-   oder jede Aussage unter einem Thema bräuchte einen eigenen `satz`.
+   (`sprechen: false`, [ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md), `Vorgeschlagen`). Ohne sie müsste die
+   Startseite aus Satzanfängen bestehen, oder jede Aussage unter einem Thema bräuchte einen eigenen `satz`.
 2. **`satz` auf tieferen Ebenen:** Der Entwurf geht davon aus, dass eine Kachel mit `satz` genau diesen Satz spricht,
    unabhängig vom Pfad („Pfefferminz“ unter „Tee …“). ADR 0015 hält das als Klarstellung fest.
 3. **Markierung „führt weiter“:** Wie erkennt die Person, ob eine Kachel einen Satz beendet oder eine Ebene öffnet?
