@@ -52,3 +52,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0003](0003-kotlin-multiplatform-compose.md) | Kotlin Multiplatform mit Compose Multiplatform | Akzeptiert |
 | [0004](0004-satzbausteine-als-pfad.md) | Sätze entstehen aus Satzbausteinen entlang eines Pfads | Akzeptiert |
 | [0005](0005-ausrichtung-quadratische-kacheln.md) | Quadratische Kacheln, Ausrichtung als Einstellung | Akzeptiert |
+| [0006](0006-export-import-paket-zip.md) | Export/Import als ZIP-Paket aus YAML und Bildern | Vorgeschlagen |

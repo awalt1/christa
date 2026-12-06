@@ -36,7 +36,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Motorische Ergonomie:** Kachelgröße einstellbar, Auslösung beim Berühren (Touch-Down) mit anschließender
   Sperrzeit gegen Doppelauslösung, große Blätter-Buttons statt Wischen.
 - **Personalisierung:** Ein Admin-Modus direkt auf dem Gerät zum Anlegen und Bearbeiten von Kacheln,
-  dazu YAML-Export und -Import für den Abgleich (mit Validierung und Backup).
+  dazu Export und Import als ZIP-Paket aus YAML und Bildern für den Abgleich (mit Validierung, Import ersetzt den Stand).
 - **Distribution:** APK direkt aufs Gerät, optional Update-Prüfung gegen GitHub Releases.
 
 ## Rahmenbedingungen (gesetzt)
@@ -68,6 +68,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 
 - **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank.
+- **Austausch:** ZIP-Paket mit `inhalt.yaml` und `bilder/` (relative Pfade, JPEG/PNG), Import ersetzt den Stand atomar,
+  kein automatisches Backup ([ADR 0006](docs/adr/0006-export-import-paket-zip.md)).
 
 ## Offene Punkte
 
@@ -99,12 +101,9 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS auf dem Zielgerät: Qualität der deutschen Offline-Stimme. Wird nur das Ergebnis vorgelesen oder auch jeder Zwischenschritt?
 - Datenmodell und YAML-Schema (stabile IDs, Ebenen, Kacheln, Farben, Bildreferenzen, Einstellungen, Schema-Version).
-- Abgleich zwischen Änderungen auf dem Tablet und am PC: Wer ist führend, wird ersetzt oder zusammengeführt?
-- Transportweg für YAML und Bilder (Export-Paket z. B. als ZIP, Storage Access Framework, USB).
-- Bild-Handling: Skalierung beim Import, Ablage, Referenzierung.
 - GitHub-Update: öffentliches Repo oder separates Release-Repo, `latest.json`, Prüfung nur im Admin-Modus,
   Signierschlüssel (Verwaltung und Backup).
-- Robustheit: atomares Speichern, Backups, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.
+- Robustheit: atomares Speichern, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.
 
 ## Nächste Schritte
 
