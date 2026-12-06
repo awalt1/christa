@@ -3,6 +3,7 @@
 - **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
+- **Änderung (2026-12-06):** Die Klingel nutzt die Gerätelautstärke, nur der Notfall hebt sie an.
 
 ## Kontext
 
@@ -44,12 +45,14 @@ Das Layout selbst steht in ADR 0013.
 **Klingel und Notfall**
 
 - **Klingel:** ein angenehmer Gong, im Nachbarzimmer zu hören, aber nicht übermäßig laut.
+  Er spielt mit der **eingestellten Lautstärke des Geräts**, die App verändert sie nicht.
   Der Ton wird selbst erzeugt oder stammt aus einer GPL-kompatiblen Quelle.
 - **Notfall:** ein deutlich lautes, gut hörbares Signal, dazu wird ein fester Satz gesprochen.
   Es erfolgt **keine Alarmierung**. Das wird in den Optionen und in der Dokumentation klar benannt.
   Ein weiteres Antippen beendet das Signal.
-- **Mindestlautstärke:** Klingel (mittel) und Notfall (hoch) spielen unabhängig von der eingestellten
-  Lautstärke. Die App hebt sie dafür kurz an und setzt sie danach zurück.
+- **Mindestlautstärke nur beim Notfall:** Das Notfallsignal spielt unabhängig von der eingestellten Lautstärke
+  (hoch). Die App hebt sie dafür kurz an und setzt sie danach zurück (auch nach einem Absturz, siehe ADR 0014).
+  Für die Klingel gibt es keine Anhebung.
 
 **Zugang zu den Optionen**
 
@@ -60,10 +63,10 @@ Das Layout selbst steht in ADR 0013.
 
 ## Konsequenzen
 
-- Positiv: Fehlbedienung ist harmlos, Signale sind auch bei stumm gestelltem Tablet hörbar,
+- Positiv: Fehlbedienung ist harmlos, das Notfallsignal ist auch bei stumm gestelltem Tablet hörbar,
   die Sprachausgabe lässt sich an die Vorlieben anpassen.
-- Negativ / in Kauf genommen: Das Anheben der Lautstärke greift in die Systemeinstellung ein und muss zuverlässig
-  zurückgesetzt werden (auch nach Absturz). Teilschritte können als „geschwätzig“ empfunden werden, daher die Option.
+- Negativ / in Kauf genommen: Die Klingel ist bei stumm gestelltem Tablet nicht zu hören. Das Anheben der Lautstärke
+  beim Notfall greift in die Systemeinstellung ein und muss zuverlässig zurückgesetzt werden (auch nach Absturz). Teilschritte können als „geschwätzig“ empfunden werden, daher die Option.
 - Folgearbeiten:
   - Auslösemodus, Sperrzeit, Haltedauer und die Größe der Klickflächen im Prototyp mit der Person testen.
   - Gong und Notfallsignal erzeugen und mit Lautstärke im Nachbarzimmer prüfen.

@@ -61,7 +61,13 @@ Das kann nur durch einen Fehler oder einen defekten Datenträger passieren. Daf�
   Gegenüber lesen kann. Ein kleines, nicht blockierendes Symbol zeigt den Zustand. Es gibt keinen Dialog.
 - Klingel und Notfallsignal sind eigene Töne und funktionieren auch ohne Sprachausgabe.
 
-**7. Speicher voll oder Schreibfehler**
+**7. Lautstärke beim Notfallsignal (ADR 0012)**
+
+- Vor dem Anheben schreibt die App die ursprüngliche Lautstärke atomar in eine kleine Datei. Nach dem Signal setzt sie
+  die Lautstärke zurück und löscht die Datei (`try/finally`). Beim Start stellt sie die Lautstärke wieder her, falls die
+  Datei noch da ist (Absturz während des Signals). Die Klingel ändert die Lautstärke nicht.
+
+**8. Speicher voll oder Schreibfehler**
 
 - Der bisherige Stand bleibt durch das atomare Schreiben unverändert (ADR 0011). Die Alltagsansicht merkt davon nichts.
   Der Editor zeigt eine Meldung im Admin-Modus. Der Import prüft vorher, ob genug Platz da ist.
