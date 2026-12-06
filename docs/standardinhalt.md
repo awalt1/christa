@@ -1390,8 +1390,8 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
    *Spiele* oder *Beim Essen*, nach dem die App dort in der Ebene bleibt.
 5. ~~**Umfang**~~ Entschieden: Der Standard bleibt umfangreich (rund 950 Kacheln). Löschen ist im Admin-Modus
    leichter als Anlegen. Häufiges steht vorn, höchstens drei Seiten pro Ebene.
-6. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
-   die Rangfolge für die ersten sechs Plätze?
+6. ~~**Reihenfolge der Startseite**~~ Entschieden: Die Reihenfolge aus Abschnitt 4 bleibt vorerst. Im Klick-Prototyp
+   mit der Person prüfen, ob sie die Themen auf Anhieb findet und ob die ersten sechs Plätze stimmen.
 7. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
    „Ein Brötchen“) würden die Pflege stark erleichtern.
 8. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
