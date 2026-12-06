@@ -1,6 +1,6 @@
 # 0009: YAML-Schema für die Konversationspfade
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

@@ -70,6 +70,9 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Kachelmotiv:** pro Kachel entweder ein Bild oder ein bis drei Emojis ([ADR 0007](docs/adr/0007-kachelmotiv-bild-oder-emoji.md)).
   Emojis werden mit mitgelieferten OpenMoji-Grafiken gezeichnet, CC BY-SA 4.0, Namensnennung nötig
   ([ADR 0008](docs/adr/0008-openmoji-als-emoji-grafiken.md)).
+- **YAML-Schema:** verschachtelter Baum aus Kacheln mit `schema`-Version, Farben als Hex, Reihenfolge von oben links
+  nach unten rechts ([ADR 0009](docs/adr/0009-yaml-schema.md)). Konfigurierbar sind nur die Hauptkonversationspfade.
+  Schnellzugriff, Klingel, Notfall, Admin-Menü und App-Einstellungen sind fest in der App und nicht in der YAML.
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 
@@ -105,9 +108,6 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - TTS: Die deutsche Offline-Stimme auf dem Zielgerät ist geprüft und vorerst ausreichend.
   Offen bleibt, ob nur das Ergebnis vorgelesen wird oder auch jeder Zwischenschritt.
-- YAML-Schema: Entwurf liegt als [ADR 0009](docs/adr/0009-yaml-schema.md) vor (Status `Vorgeschlagen`).
-  Konfigurierbar sind nur die Hauptkonversationspfade. Schnellzugriff, Klingel, Notfall, Admin-Menü und
-  App-Einstellungen sind fest in der App und nicht in der YAML.
 - GitHub-Update: öffentliches Repo oder separates Release-Repo, `latest.json`, Prüfung nur im Admin-Modus,
   Signierschlüssel (Verwaltung und Backup).
 - Robustheit: atomares Speichern, Verhalten nach Absturz oder Neustart, Autostart, Bildschirm-Timeout.

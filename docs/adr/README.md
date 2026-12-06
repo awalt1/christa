@@ -55,4 +55,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0006](0006-export-import-paket-zip.md) | Export/Import als ZIP-Paket aus YAML und Bildern | Akzeptiert |
 | [0007](0007-kachelmotiv-bild-oder-emoji.md) | Kachelmotiv: Bild oder Emoji | Akzeptiert |
 | [0008](0008-openmoji-als-emoji-grafiken.md) | OpenMoji als mitgelieferte Emoji-Grafiken | Akzeptiert |
-| [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Vorgeschlagen |
+| [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Akzeptiert |
