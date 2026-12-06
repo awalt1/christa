@@ -1384,9 +1384,10 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
    (Sprachregeln in Abschnitt 2).
 3. ~~**Ganzer Satz am Ende**~~ Entschieden: Am Pfadende wird der ganze Satz statt des letzten Bausteins gesprochen
    ([ADR 0019](adr/0019-ganzer-satz-am-pfadende.md)).
-4. **Rückkehr zur Startseite:** Nach jedem Satz geht es zurück zur Startseite (ADR 0012). Bei Spielen oder längeren
-   Gesprächen kostet das Klicks („Du bist dran.“ immer wieder). Mögliche spätere Option: in der Ebene bleiben. Der
-   Verlauf mildert es vorerst.
+4. ~~**Rückkehr zur Startseite**~~ Entschieden: Es bleibt bei ADR 0012, nach jedem Satz geht es zurück zur
+   Startseite. Denselben Satz wiederholt „Nochmal sagen“ mit einem Klick, frühere Sätze holt der Verlauf mit zwei.
+   Mögliche spätere Erweiterung, falls der Alltag es zeigt: ein Feld (etwa `stay: true`) an einzelnen Themen wie
+   *Spiele* oder *Beim Essen*, nach dem die App dort in der Ebene bleibt.
 5. **Umfang:** Der Entwurf hat rund 950 Kacheln (Themen, Satzanfänge und Aussagen zusammen). Ist das zu viel für den
    Erststart, oder genau richtig, weil die Bezugspersonen eher löschen als neu anlegen?
 6. **Reihenfolge der Startseite:** Im Klick-Prototyp mit der Person prüfen: Findet sie die Themen auf Anhieb? Stimmt
