@@ -79,7 +79,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 
-- **Persistenz:** Dateibasiert (YAML/JSON im App-Speicher), keine Datenbank. Entwurf liegt als
+- **Persistenz:** Dateibasiert (YAML im App-Speicher), keine Datenbank; Verlauf bleibt lokal erhalten, umfangreicher Standardinhalt wird mitgeliefert. Entwurf liegt als
   [ADR 0011](docs/adr/0011-persistenz-dateibasiert.md) vor (Status `Vorgeschlagen`).
 
 ## Offene Punkte
