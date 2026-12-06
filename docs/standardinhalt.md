@@ -1392,6 +1392,7 @@ Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind no
    leichter als Anlegen. Häufiges steht vorn, höchstens drei Seiten pro Ebene.
 6. ~~**Reihenfolge der Startseite**~~ Entschieden: Die Reihenfolge aus Abschnitt 4 bleibt vorerst. Im Klick-Prototyp
    mit der Person prüfen, ob sie die Themen auf Anhieb findet und ob die ersten sechs Plätze stimmen.
-7. **Editor-Komfort:** Kachel duplizieren und eine Ergänzungsliste kopieren (z. B. die Beläge von „Ein Brot“ für
-   „Ein Brötchen“) würden die Pflege stark erleichtern.
+7. ~~**Editor-Komfort**~~ Entschieden: Gleiche Ergänzungslisten stehen im Paket als vollständige Kopien, ohne Verweise
+   (ADR 0017). Notationen wie „(gleiche Ergänzungen wie …)“ oder „(dto.)“ in diesem Dokument bedeuten also Kopien.
+   Eine Funktion „Kachel duplizieren“ im Editor gibt es vorerst nicht, sie bleibt eine mögliche spätere Erweiterung.
 8. **Farben:** Die Themenfarben sind Platzhalter. Kontrast und Blendwirkung legt das spätere ADR fest.
