@@ -21,6 +21,10 @@ Eine automatische Drehung würde das Layout unerwartet ändern, und das motorisc
 Wir nutzen **quadratische Kacheln** und machen die **Ausrichtung zu einer manuellen Einstellung im Admin-Modus**
 (Hoch- oder Querformat). Der Bildschirm dreht sich nicht automatisch.
 
+- **Fokus Querformat (Klarstellung 2026-12-06):** Wir konzentrieren uns zunächst auf das Querformat (Landscape).
+  Vorerst ist die App **fest im Querformat** (Fixed Landscape). Die Umschaltung auf Hochformat als Admin-Einstellung
+  ist für später vorgesehen. Das Layout wird so gebaut, dass Hochformat später nachrüstbar bleibt
+  (quadratische Kacheln, Zeilen- und Spaltenzahl nicht fest verdrahtet), es wird aber jetzt nicht umgesetzt und nicht getestet.
 - Kachelzahl pro Seite: etwa 6–8, abhängig vom Format (z. B. 4×2 quer, 2×4 hoch).
 - Die Reihenfolge der Kacheln bleibt bei Ausrichtungswechsel gleich. Nur die Anordnung im Raster ändert sich.
 

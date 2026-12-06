@@ -61,8 +61,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Entwicklung am PC); iOS später ([ADR 0003](docs/adr/0003-kotlin-multiplatform-compose.md)).
 - **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
   ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
-- **Ausrichtung:** Quadratische Kacheln. Hoch-/Querformat ist eine manuelle Admin-Einstellung, keine Auto-Drehung
-  ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
+- **Ausrichtung:** Quadratische Kacheln. Vorerst fest im Querformat. Hochformat als manuelle Admin-Einstellung
+  ist für später vorgesehen, keine Auto-Drehung ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
 
 ## Rahmenbedingungen (vorgeschlagen, ADR ausstehend)
 

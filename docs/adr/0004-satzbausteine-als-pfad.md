@@ -6,7 +6,9 @@
 
 ## Kontext
 
-Die Person soll nach spätestens 2–3 Klicks eine vollständige Aussage erreichen. Ein Kachelbaum mit fertigen Sätzen
+Die Person soll in der Regel nach 2–3 Klicks eine vollständige Aussage erreichen. Das ist ein Richtwert:
+In besonderen Fällen, zum Beispiel bei selten gebrauchten oder sehr speziellen Aussagen, dürfen es auch mehr Klicks
+sein. Häufige Aussagen sollen aber immer schnell erreichbar bleiben. Ein Kachelbaum mit fertigen Sätzen
 wird schnell sehr groß. Wortweises Zusammenklicken ist für die Zielperson zu mühsam.
 
 ## Betrachtete Optionen
@@ -15,7 +17,7 @@ wird schnell sehr groß. Wortweises Zusammenklicken ist für die Zielperson zu m
    - Vorteile: einfach, grammatisch immer korrekt. Nachteile: viele Kacheln, Wiederholungen („Ich möchte Wasser“, „Ich möchte Tee“ …).
 2. **Satzbausteine entlang eines Pfads:** jede Ebene steuert eine Wortgruppe bei, der Pfad ergibt den Satz
    (z. B. „Ich möchte“ → „etwas trinken“ → „ein Glas Wasser“).
-   - Vorteile: weniger Kacheln, passt zu 2–3 Ebenen. Nachteile: Grammatik muss in den Bausteinen stimmen.
+   - Vorteile: weniger Kacheln, passt in der Regel zu 2–3 Ebenen. Nachteile: Grammatik muss in den Bausteinen stimmen.
 3. **Freies Wort-für-Wort-Bauen:** zu langsam, abgelehnt.
 
 ## Entscheidung
