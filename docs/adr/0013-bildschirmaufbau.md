@@ -1,6 +1,6 @@
 # 0013: Bildschirmaufbau im Querformat
 
-- **Status:** Akzeptiert
+- **Status:** Akzeptiert (Blättern rechts ersetzt durch [0026](0026-blaetterleisten-mit-vorschau.md))
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 

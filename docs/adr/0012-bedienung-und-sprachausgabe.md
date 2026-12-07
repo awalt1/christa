@@ -1,6 +1,6 @@
 # 0012: Bedienung, Sprachausgabe und Signale
 
-- **Status:** Akzeptiert
+- **Status:** Akzeptiert (Abschnitt „Blättern“ ersetzt durch [0026](0026-blaetterleisten-mit-vorschau.md))
 - **Datum:** 2026-12-06
 - **Beteiligte:** AW
 - **Änderung (2026-12-06):** Die Klingel nutzt die Gerätelautstärke, nur der Notfall hebt sie an.

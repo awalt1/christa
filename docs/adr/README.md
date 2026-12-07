@@ -58,8 +58,8 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0009](0009-yaml-schema.md) | YAML-Schema für die Konversationspfade | Ersetzt durch 0017 |
 | [0010](0010-update-ueber-github-releases.md) | Update per APK über GitHub Releases | Akzeptiert |
 | [0011](0011-persistenz-dateibasiert.md) | Persistenz: Dateien im App-Speicher, keine Datenbank | Akzeptiert |
-| [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Akzeptiert |
-| [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Akzeptiert |
+| [0012](0012-bedienung-und-sprachausgabe.md) | Bedienung, Sprachausgabe und Signale | Akzeptiert, Blättern ersetzt durch 0026 |
+| [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Akzeptiert, Blättern ersetzt durch 0026 |
 | [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz und Display | Akzeptiert |
 | [0015](0015-kacheln-ohne-sprachausgabe.md) | Kacheln ohne Sprachausgabe (`sprechen: false`) | Akzeptiert |
 | [0016](0016-personen-und-platzhalter.md) | Personen zentral verwalten, Platzhalter in Kacheln | Akzeptiert |
@@ -72,3 +72,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0023](0023-bibliotheken.md) | Bibliotheken: wenige Abhängigkeiten, Eingebautes zuerst | Akzeptiert |
 | [0024](0024-bilder-laden-ohne-bibliothek.md) | Bilder laden ohne Bibliothek | Akzeptiert |
 | [0025](0025-zweisprachigkeit.md) | Zweisprachig: Deutsch und Englisch | Akzeptiert |
+| [0026](0026-blaetterleisten-mit-vorschau.md) | Blätterleisten oben und unten mit Vorschau | Akzeptiert |

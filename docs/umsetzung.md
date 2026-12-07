@@ -26,7 +26,8 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 3. Oberfläche
 
-- [x] Bildschirmaufbau: Kopfleiste, ein- und ausklappbares Panel, Kachelraster, Blättern rechts (ADR 0013)
+- [x] Bildschirmaufbau: Kopfleiste, ein- und ausklappbares Panel, Kachelraster (ADR 0013)
+- [x] Blätterleisten oben und unten mit angeschnittener Nachbarreihe, seitenweise (ADR 0026)
 - [x] Kacheln: helle Fläche, farbiger Rand, Motiv, Beschriftung mit „…“ (ADR 0018, 0020)
 - [x] Auslösung beim Berühren mit Sperrzeit, Aufleuchten, Klick-Ton (ADR 0012)
 - [x] Verlauf und „Nochmal sagen“, Rückkehr zur Startseite nach dem Satz
@@ -73,7 +74,7 @@ Die folgenden Auslegungen sind bestätigt und bleiben so:
 - **ADR 0024** (Bilder laden ohne Bibliothek) ist akzeptiert.
 - **Notfallsatz:** „Hilfe! Bitte komm sofort zu mir!“ (änderbar in den Einstellungen).
 - **Verlauf:** Ein wiederholter Satz rückt nach vorn statt doppelt zu stehen; Ja und Nein kommen nicht in den Verlauf.
-- **Blättern** nur über die Pfeile, kein Wischen (verträgt sich nicht mit der Auslösung beim Berühren).
+- **Blättern** nur über die Blätterleisten, kein Wischen (verträgt sich nicht mit der Auslösung beim Berühren).
 - **Vollbild-Hinweis:** Beim ersten Start einmal durch die einrichtende Person mit „Ok“ bestätigen.
 - **Gezippter Ordner:** Der Import akzeptiert auch ein Paket, dessen `content.yaml` in genau einem Unterordner liegt
   (kleine Erweiterung von ADR 0006).

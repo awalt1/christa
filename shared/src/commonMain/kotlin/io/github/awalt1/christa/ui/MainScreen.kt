@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,8 +18,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -31,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -49,8 +54,9 @@ import io.github.awalt1.christa.content.VisibleTile
 import io.github.awalt1.christa.platform.SpeechState
 import kotlin.math.ceil
 import kotlin.math.max
+import kotlin.math.roundToInt
 
-/** Alltagsansicht (ADR 0013): Kopfleiste, Panel links, Kachelfläche, Blättern rechts. */
+/** Alltagsansicht (ADR 0013, 0026): Kopfleiste, Panel links, Kachelfläche mit Blätterleisten oben und unten. */
 @Composable
 fun MainScreen(c: AppController) {
     Column(Modifier.fillMaxSize().background(Look.background)) {
@@ -59,10 +65,9 @@ fun MainScreen(c: AppController) {
             Panel(c)
             Spacer(Modifier.width(Look.gap))
             BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
-                val areaWidth = maxWidth - Look.pagingWidth - Look.gap
                 when (c.screen) {
-                    Screen.HISTORY -> HistoryArea(c, areaWidth, maxHeight)
-                    else -> TileArea(c, areaWidth, maxHeight)
+                    Screen.HISTORY -> HistoryArea(c, maxHeight)
+                    else -> TileArea(c, maxWidth, maxHeight)
                 }
             }
         }
@@ -263,15 +268,22 @@ private fun Chevron(pointsRight: Boolean) {
 
 // ---- Kachelfläche ----
 
-/** Raster aus quadratischen Kacheln; Zeilen ergeben sich aus der Spaltenzahl und der Höhe (ADR 0005, 0013). */
+/**
+ * Raster aus quadratischen Kacheln (ADR 0005, 0013, 0026). Die Spaltenzahl kommt aus der Einstellung, die Zeilen
+ * aus der Höhe, die nach den beiden Blätterleisten bleibt. Passt eine Zeile fast, wird sie genommen und die Kacheln
+ * werden etwas kleiner; was an Höhe übrig bleibt, bekommen die Leisten.
+ */
 private data class Grid(val cols: Int, val rows: Int, val edge: Dp) {
     val perPage: Int get() = cols * rows
+    val width: Dp get() = edge * cols + Look.gap * (cols - 1)
+    val height: Dp get() = edge * rows + Look.gap * (rows - 1)
 }
 
 private fun grid(width: Dp, height: Dp, cols: Int): Grid {
     val edgeW = (width - Look.gap * (cols - 1)) / cols
-    val rows = max(1, ((height + Look.gap) / (edgeW + Look.gap)).toInt())
-    val edge = minOf(edgeW, (height - Look.gap * (rows - 1)) / rows)
+    val tileHeight = height - (Look.pagingBarMin + Look.gap) * 2
+    val rows = max(1, ((tileHeight + Look.gap) / (edgeW + Look.gap)).roundToInt())
+    val edge = minOf(edgeW, (tileHeight - Look.gap * (rows - 1)) / rows)
     return Grid(cols, rows, edge)
 }
 
@@ -281,23 +293,39 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
     val g = grid(width, height, c.settings.columns)
     val pageCount = max(1, ceil(tiles.size / g.perPage.toDouble()).toInt())
     LaunchedEffect(pageCount) { c.clampPage(pageCount) }
-    val pageTiles = tiles.drop(c.page * g.perPage).take(g.perPage)
-    Row(Modifier.fillMaxSize()) {
-        Column(Modifier.width(width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
-            for (r in 0 until g.rows) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Look.gap)) {
-                    for (col in 0 until g.cols) {
-                        val t = pageTiles.getOrNull(r * g.cols + col)
-                        if (t == null) Spacer(Modifier.size(g.edge)) else Tile(c, t, g.edge)
+    val start = c.page * g.perPage
+    val pageTiles = tiles.drop(start).take(g.perPage)
+    // Vorschau: letzte Reihe der vorigen Seite (die immer voll ist) und erste Reihe der nächsten Seite.
+    val previous = if (c.page > 0) tiles.drop(start - g.cols).take(g.cols) else emptyList()
+    val next = tiles.drop(start + g.perPage).take(g.cols)
+    val barHeight = (height - g.height) / 2 - Look.gap
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.width(g.width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
+            PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }) {
+                PreviewRow(c, previous, g.edge, showBottom = true)
+            }
+            Box(Modifier.size(g.width, g.height)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Look.gap)) {
+                    for (r in 0 until g.rows) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(Look.gap)) {
+                            for (col in 0 until g.cols) {
+                                val t = pageTiles.getOrNull(r * g.cols + col)
+                                if (t == null) Spacer(Modifier.size(g.edge)) else Tile(c, t, g.edge)
+                            }
+                        }
                     }
                 }
+                if (tiles.isEmpty() && c.loaded) {
+                    BasicText(c.strings.noTiles, style = TextStyle(color = Look.textMuted, fontSize = 24.sp))
+                }
             }
-            if (tiles.isEmpty() && c.loaded) {
-                BasicText(c.strings.noTiles, style = TextStyle(color = Look.textMuted, fontSize = 24.sp))
+            PagingBar(
+                c, up = false, active = c.page < pageCount - 1, Modifier.fillMaxWidth().height(barHeight),
+                { c.pageDown(pageCount) }, overlay = { PageIndicator(c.page, pageCount) },
+            ) {
+                PreviewRow(c, next, g.edge, showBottom = false)
             }
         }
-        Spacer(Modifier.width(Look.gap))
-        Paging(c, pageCount, Modifier.width(Look.pagingWidth).fillMaxHeight())
     }
 }
 
@@ -314,28 +342,69 @@ private fun Tile(c: AppController, t: VisibleTile, edge: Dp) {
     )
 }
 
-/** Große Blätter-Buttons mit Seitenanzeige rechts (ADR 0012). */
+/**
+ * Blätterleiste über die ganze Breite (ADR 0026). Gibt es in ihre Richtung nichts mehr, bleibt sie leer und
+ * reagiert nicht; die Kacheln bleiben trotzdem an ihrem Platz.
+ */
 @Composable
-private fun Paging(c: AppController, pageCount: Int, modifier: Modifier, onUp: () -> Unit = { c.pageUp() }, onDown: () -> Unit = { c.pageDown(pageCount) }, page: Int = c.page) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Look.gap)) {
-        val canUp = page > 0
-        val canDown = page < pageCount - 1
-        FlatButton(c, "page-up", c.strings.pageUp, Modifier.weight(1f).fillMaxWidth(), enabled = canUp, action = onUp) {
-            Triangle(up = true, color = if (canUp) Look.text else Look.disabled)
+private fun PagingBar(
+    c: AppController,
+    up: Boolean,
+    active: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    overlay: @Composable BoxScope.() -> Unit = {},
+    preview: @Composable () -> Unit = {},
+) {
+    Box(modifier) {
+        if (active) {
+            val label = if (up) c.strings.pageUp else c.strings.pageDown
+            FlatButton(c, if (up) "page-up" else "page-down", label, Modifier.fillMaxSize(), action = onClick) {
+                preview()
+                Box(
+                    Modifier.size(64.dp).clip(CircleShape).background(Look.surface)
+                        .border(2.dp, Look.buttonBorder, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Triangle(up = up, color = Look.text)
+                }
+            }
         }
-        BasicText(
-            "${page + 1} / $pageCount",
-            style = TextStyle(color = Look.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
-        )
-        FlatButton(c, "page-down", c.strings.pageDown, Modifier.weight(1f).fillMaxWidth(), enabled = canDown, action = onDown) {
-            Triangle(up = false, color = if (canDown) Look.text else Look.disabled)
+        overlay()
+    }
+}
+
+/** Angeschnittene, blasse Kachelreihe in einer Blätterleiste; sie ist kein eigenes Ziel, die Leiste blättert. */
+@Composable
+private fun PreviewRow(c: AppController, tiles: List<VisibleTile>, edge: Dp, showBottom: Boolean) {
+    Box(Modifier.fillMaxSize(), contentAlignment = if (showBottom) Alignment.BottomStart else Alignment.TopStart) {
+        Row(
+            Modifier.wrapContentHeight(if (showBottom) Alignment.Bottom else Alignment.Top, unbounded = true)
+                .requiredHeight(edge).alpha(Look.previewAlpha),
+            horizontalArrangement = Arrangement.spacedBy(Look.gap),
+        ) {
+            for (t in tiles) {
+                TileCard(t.displayLabel, t.motif, tileColor(t.tile.color), c.services.images, null, Modifier.size(edge))
+            }
         }
     }
 }
 
+/** Seitenanzeige („2 / 3“), klein am rechten Ende der unteren Leiste; nur bei mehr als einer Seite. */
+@Composable
+private fun BoxScope.PageIndicator(page: Int, pageCount: Int) {
+    if (pageCount <= 1) return
+    BasicText(
+        "${page + 1} / $pageCount",
+        Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).clip(RoundedCornerShape(8.dp))
+            .background(Look.surface).padding(horizontal = 10.dp, vertical = 4.dp),
+        style = TextStyle(color = Look.textMuted, fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+    )
+}
+
 @Composable
 private fun Triangle(up: Boolean, color: Color) {
-    Canvas(Modifier.size(56.dp)) {
+    Canvas(Modifier.size(44.dp)) {
         val w = size.width
         val h = size.height
         val p = Path().apply {
@@ -353,15 +422,17 @@ private fun Triangle(up: Boolean, color: Color) {
 // ---- Verlauf ----
 
 @Composable
-private fun HistoryArea(c: AppController, width: Dp, height: Dp) {
+private fun HistoryArea(c: AppController, height: Dp) {
     val rowHeight = 92.dp
-    val perPage = max(1, ((height + Look.gap) / (rowHeight + Look.gap)).toInt())
+    val listHeight = height - (Look.pagingBarMin + Look.gap) * 2
+    val perPage = max(1, ((listHeight + Look.gap) / (rowHeight + Look.gap)).toInt())
     val entries = c.history.entries
     val pageCount = max(1, ceil(entries.size / perPage.toDouble()).toInt())
     var page by remember(entries) { mutableStateOf(0) }
     if (page > pageCount - 1) page = pageCount - 1
-    Row(Modifier.fillMaxSize()) {
-        Column(Modifier.width(width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
+        PagingBar(c, up = true, active = page > 0, Modifier.fillMaxWidth().height(Look.pagingBarMin), { if (page > 0) page-- })
+        Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
             if (entries.isEmpty()) {
                 BasicText(c.strings.historyEmpty, style = TextStyle(color = Look.textMuted, fontSize = 26.sp))
             }
@@ -380,11 +451,9 @@ private fun HistoryArea(c: AppController, width: Dp, height: Dp) {
                 }
             }
         }
-        Spacer(Modifier.width(Look.gap))
-        Paging(
-            c, pageCount, Modifier.width(Look.pagingWidth).fillMaxHeight(),
-            onUp = { if (page > 0) page-- }, onDown = { if (page < pageCount - 1) page++ }, page = page,
+        PagingBar(
+            c, up = false, active = page < pageCount - 1, Modifier.fillMaxWidth().height(Look.pagingBarMin),
+            { if (page < pageCount - 1) page++ }, overlay = { PageIndicator(page, pageCount) },
         )
     }
 }
-

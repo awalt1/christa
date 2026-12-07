@@ -126,8 +126,9 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
   [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) und [ADR 0016](docs/adr/0016-personen-und-platzhalter.md)
   (beide `Akzeptiert`). Die offenen Fragen des Entwurfs (Abschnitt 9) sind entschieden, als Nächstes wird das
   Paket als YAML angelegt.
-- Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, Blättern rechts):
-  Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`).
+- Bildschirmaufbau (Kopfleiste, ausklappbares Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein):
+  Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`). Blättern über Leisten oben und
+  unten mit angeschnittener Nachbarreihe ([ADR 0026](docs/adr/0026-blaetterleisten-mit-vorschau.md)).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.
 - Farben: helle Kacheln mit farbigem Rand oder Streifen ([ADR 0020](docs/adr/0020-helle-kacheln-farbiger-rand.md)).
   Farbwerte, Kontraste, Schriftgrößen und Blendwirkung nach dem Prototyp.
