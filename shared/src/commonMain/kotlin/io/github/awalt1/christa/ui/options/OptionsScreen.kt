@@ -32,6 +32,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -155,6 +156,13 @@ private fun SettingsSection(c: AppController) {
             OutlinedButton(onClick = { c.services.speech.speak(str.speechTestSentence, s.speechRate) }) { Text(str.testSpeech) }
             if (c.services.speech.canOpenSettings) {
                 OutlinedButton(onClick = { c.services.speech.openSettings() }) { Text(str.voiceSettings) }
+            }
+        }
+        if (c.services.speech.canOpenSettings) {
+            val uriHandler = LocalUriHandler.current
+            Text(str.betterVoiceInfo, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { runCatching { uriHandler.openUri(Strings.SHERPA_TTS_URL) } }) {
+                Text(str.betterVoiceLink)
             }
         }
         SliderRow(

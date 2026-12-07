@@ -88,6 +88,12 @@ object StringsDe : Strings {
     override val applySentence = "Satz übernehmen"
     override val testSpeech = "Sprachausgabe testen"
     override val voiceSettings = "Stimme ändern …"
+    override val betterVoiceInfo =
+        "Natürlichere Offline-Stimmen bietet zum Beispiel die kostenlose Open-Source-App SherpaTTS. " +
+            "Nach der Installation dort eine deutsche Stimme laden und sie über „Stimme ändern …“ auswählen. " +
+            "SherpaTTS ist ein Angebot Dritter und gehört nicht zu dieser App. Installation und Nutzung erfolgen " +
+            "auf eigene Verantwortung, für fremde Apps und Inhalte übernehmen wir keine Haftung."
+    override val betterVoiceLink = "SherpaTTS bei F-Droid öffnen (Internet nötig)"
     override val testBell = "Klingel testen"
 
     override val contentIntro =

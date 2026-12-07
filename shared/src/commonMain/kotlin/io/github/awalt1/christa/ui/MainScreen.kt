@@ -276,7 +276,7 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
     // Pfeil in der Farbe des Themas: die nächste Kachel im Pfad mit eigener Farbe, auf der Startseite neutral.
     val accent = c.path.steps.lastOrNull { it.tile.color != null }?.let { tileColor(it.tile.color) } ?: Look.pagingNeutral
     Row(Modifier.fillMaxSize()) {
-      Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
+      Box(Modifier.width(g.width).fillMaxHeight()) {
         Column(Modifier.width(g.width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
             PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }, accent) {
                 PreviewRow(c, previous, g.edge, showBottom = true)
@@ -304,8 +304,8 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
             }
         }
       }
-      // Seitenpunkte am rechten Rand, auf Höhe der Kacheln: Die Blätter-Buttons schalten durch sie hindurch.
-      Box(Modifier.width(Look.pageDotsWidth).fillMaxHeight(), contentAlignment = Alignment.Center) {
+      // Seitenpunkte mittig im ganzen freien Rand rechts neben den Kacheln: Die Blätter-Buttons schalten durch sie hindurch.
+      Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
           PageDots(c.page, pageCount, accent)
       }
     }
@@ -418,7 +418,7 @@ private fun PageDots(page: Int, pageCount: Int, color: Color) {
         }
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         for (i in 0 until pageCount) {
             val m = Modifier.size(Look.pageDot).clip(CircleShape)
             Box(if (i == page) m.background(color) else m.border(2.dp, color, CircleShape))

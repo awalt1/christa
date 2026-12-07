@@ -90,6 +90,12 @@ object StringsEn : Strings {
     override val applySentence = "Apply sentence"
     override val testSpeech = "Test speech output"
     override val voiceSettings = "Change voice …"
+    override val betterVoiceInfo =
+        "More natural offline voices are available, for example, from the free open-source app SherpaTTS. " +
+            "After installing it, download a voice there and select it via “Change voice …”. " +
+            "SherpaTTS is a third-party offering and not part of this app. You install and use it at your own " +
+            "risk; we accept no liability for third-party apps or content."
+    override val betterVoiceLink = "Open SherpaTTS on F-Droid (internet required)"
     override val testBell = "Test bell"
 
     override val contentIntro =

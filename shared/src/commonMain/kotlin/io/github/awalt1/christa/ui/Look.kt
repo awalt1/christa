@@ -20,8 +20,8 @@ object Look {
     const val previewFarAlpha = 0f     // … und am Bildschirmrand (Verlauf, ADR 0026)
     val pagingButtonHeight = 60.dp     // Blätter-Button (Pille mit Pfeil) in der Leiste
     val pagingButtonWidth = 180.dp
-    val pageDotsWidth = 24.dp          // Spalte für die Seitenpunkte am rechten Rand
-    val pageDot = 12.dp
+    val pageDotsWidth = 24.dp          // Spalte für die Seitenpunkte am rechten Rand (mindestens; sie bekommt den ganzen Rest)
+    val pageDot = 16.dp
     const val maxPageDots = 12         // darüber stehen Seite und Seitenzahl übereinander statt Punkten
     val gap = 12.dp
 
