@@ -170,7 +170,6 @@ private fun SettingsSection(c: AppController) {
     val str = c.strings
     fun set(n: Settings) = c.updateSettings(n)
     val scope = rememberCoroutineScope()
-    var askDefaultContent by remember { mutableStateOf(false) }
     var languageMessage by remember { mutableStateOf<String?>(null) }
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(str.language, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
@@ -180,9 +179,14 @@ private fun SettingsSection(c: AppController) {
                 Button(
                     onClick = {
                         if (!selected) {
-                            c.setLanguage(language)
                             languageMessage = null
-                            askDefaultContent = true
+                            scope.launch {
+                                try {
+                                    c.switchLanguage(language)
+                                } catch (e: Exception) {
+                                    languageMessage = c.strings.error(e.message ?: e::class.simpleName.orEmpty())
+                                }
+                            }
                         }
                     },
                     modifier = Modifier.height(56.dp),
@@ -249,28 +253,6 @@ private fun SettingsSection(c: AppController) {
             }) { Text(str.applySentence) }
             OutlinedButton(onClick = { c.services.sounds.bell() }) { Text(str.testBell) }
         }
-    }
-    if (askDefaultContent) {
-        val language = s.effectiveLanguage
-        AlertDialog(
-            onDismissRequest = { askDefaultContent = false },
-            title = { Text(str.languageContentTitle) },
-            text = { Text(str.languageContentText(language)) },
-            confirmButton = {
-                Button(onClick = {
-                    askDefaultContent = false
-                    scope.launch {
-                        languageMessage = try {
-                            c.replaceContent(c.services.storage.restoreDefaultContent(language))
-                            str.restored
-                        } catch (e: Exception) {
-                            str.error(e.message ?: e::class.simpleName.orEmpty())
-                        }
-                    }
-                }) { Text(str.languageContentLoad) }
-            },
-            dismissButton = { TextButton(onClick = { askDefaultContent = false }) { Text(str.languageContentKeep) } },
-        )
     }
 }
 

@@ -74,6 +74,23 @@ class StorageTest {
     }
 
     @Test
+    fun eachLanguageKeepsItsOwnContent() {
+        val st = FileAppStorage(dir, { TEST_YAML }, CoroutineScope(Dispatchers.Unconfined))
+        val de = st.load().content
+        val edited = de.copy(people = de.people.drop(1))
+        runBlocking {
+            st.saveContent(edited)
+            // Erster Wechsel nach EN: noch kein eigener Stand, also Standardinhalt.
+            val en = st.switchContentLanguage(Language.DE, Language.EN)
+            assertEquals(de.people.size, en.people.size)
+            // Zurück nach DE: die Änderung ist wieder da.
+            assertEquals(1, st.switchContentLanguage(Language.EN, Language.DE).people.size)
+        }
+        // Neustart in DE liefert denselben Stand.
+        assertEquals(1, FileAppStorage(dir, { TEST_YAML }, CoroutineScope(Dispatchers.Unconfined)).load().content.people.size)
+    }
+
+    @Test
     fun languageAndEmergencySentenceInSettings() {
         dir.createDirectories()
         // Vor ADR 0025 stand immer der deutsche Standardsatz in der Datei: Er folgt künftig der Sprache.

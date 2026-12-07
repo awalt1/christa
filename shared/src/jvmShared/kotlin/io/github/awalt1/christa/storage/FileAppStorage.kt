@@ -35,6 +35,8 @@ object DataLayout {
     const val CONTENT_NEW = "content.new"
     const val CONTENT_OLD = "content.old"
     const val CONTENT_BROKEN = "content.broken"
+    /** Beiseitegelegter Stand einer nicht aktiven Sprache: `content.<code>` (ADR 0030). */
+    const val CONTENT_LANG_PREFIX = "content."
     const val CONTENT_YAML = "content.yaml"
     const val IMAGES = "images"
     const val SETTINGS = "settings.yaml"
@@ -81,6 +83,8 @@ class FileAppStorage(
         val settings = readOrSetAside(settingsFile, SettingsCodec::parse) ?: Settings()
         val language = settings.effectiveLanguage
         var warnings: List<Issue> = emptyList()
+        // Abbruch mitten im Sprachwechsel: Der Stand der eingestellten Sprache liegt noch beiseite (ADR 0030).
+        if (!contentDir.exists() && stash(language).isDirectory()) runCatching { AtomicFiles.move(stash(language), contentDir) }
         val firstStart = !contentDir.exists()
         val content: Content = if (firstStart) {
             installDefaultSafely(language)
@@ -182,6 +186,28 @@ class FileAppStorage(
         val content = parseDefault(language)
         installContent(content, imageSource = null)
         content
+    }
+
+    private fun stash(language: Language): Path = dataDir.resolve(DataLayout.CONTENT_LANG_PREFIX + language.code)
+
+    override suspend fun switchContentLanguage(from: Language, to: Language): Content = withContext(Dispatchers.IO) {
+        if (from == to) return@withContext readContent(to).let { (it as? ParseResult.Ok)?.content ?: Content.EMPTY }
+        // Aktuellen Stand für `from` beiseitelegen (ein älterer Stand dort ist überholt).
+        if (contentDir.exists()) {
+            AtomicFiles.deleteRecursively(stash(from))
+            AtomicFiles.move(contentDir, stash(from))
+        }
+        val saved = stash(to)
+        if (saved.isDirectory()) {
+            AtomicFiles.move(saved, contentDir)
+            (readContent(to) as? ParseResult.Ok)?.let { return@withContext it.content }
+            // Unlesbar: beiseitelegen und mit Standardinhalt beginnen (ADR 0014).
+            runCatching {
+                AtomicFiles.deleteRecursively(contentBroken)
+                AtomicFiles.move(contentDir, contentBroken)
+            }
+        }
+        installDefaultSafely(to)
     }
 
     override suspend fun importImage(bytes: ByteArray, baseName: String): String? = withContext(Dispatchers.IO) {

@@ -65,15 +65,9 @@ object StringsDe : Strings {
 
     override val language = "Sprache"
     override val languageHint =
-        "Sprache der Bedienung und der Sprachausgabe. Beim Wechsel wird gefragt, ob auch der Standardinhalt in der " +
-            "neuen Sprache geladen werden soll."
-    override val languageContentTitle = "Standardinhalt auf Deutsch laden?"
-    override fun languageContentText(language: Language) =
-        "Die Bedienung ist jetzt auf ${language.nativeName}. Sollen auch die Kacheln durch den mitgelieferten " +
-            "Standardinhalt in dieser Sprache ersetzt werden? Eigene Kacheln und Personen gehen dabei verloren, " +
-            "vorher exportieren, wenn sie erhalten bleiben sollen."
-    override val languageContentLoad = "Standardinhalt laden"
-    override val languageContentKeep = "Kacheln behalten"
+        "Sprache der Bedienung und der Sprachausgabe. Jede Sprache hat ihren eigenen Inhalt mit eigenen Änderungen, " +
+            "beim Wechsel wird der jeweilige Stand geladen. Zurück zum Standard geht nur mit „Standardinhalt " +
+            "wiederherstellen“, und das betrifft nur die aktuelle Sprache."
     override val partialStepsTitle = "Teilschritte sprechen"
     override val partialStepsHint =
         "Beim Antippen einer weiterführenden Kachel ihren Baustein sprechen. Am Ende wird immer der ganze Satz gesprochen."
@@ -127,8 +121,9 @@ object StringsDe : Strings {
     override val restoreButton = "Standardinhalt wiederherstellen …"
     override val restoreTitle = "Standardinhalt wiederherstellen?"
     override fun restoreText(language: Language) =
-        "Der aktuelle Inhalt (Kacheln und Personen) wird durch den mitgelieferten Standardinhalt in der Sprache " +
-            "„${language.nativeName}“ ersetzt. Vorher exportieren, wenn er erhalten bleiben soll."
+        "Der aktuelle Inhalt (Kacheln und Personen) in der Sprache „${language.nativeName}“ wird durch den " +
+            "mitgelieferten Standardinhalt ersetzt. Der Inhalt der anderen Sprache bleibt unverändert. " +
+            "Vorher exportieren, wenn er erhalten bleiben soll."
     override val restored = "Standardinhalt wiederhergestellt."
     override fun imported(tiles: Int, people: Int) = "Importiert: $tiles Kacheln, $people Personen."
     override val importConfirmTitle = "Paket importieren?"

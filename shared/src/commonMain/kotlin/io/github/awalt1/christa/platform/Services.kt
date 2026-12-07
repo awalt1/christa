@@ -55,6 +55,12 @@ interface AppStorage {
     /** Ersetzt den Inhalt durch den mitgelieferten Standardinhalt in [language] (Admin-Bereich, Sprachwahl beim Erststart). */
     suspend fun restoreDefaultContent(language: Language): Content
 
+    /**
+     * Wechselt den Inhaltsstand von [from] zu [to] (ADR 0030): Der aktuelle Stand wird für [from] beiseitegelegt,
+     * der gespeicherte Stand von [to] wird geladen, gibt es noch keinen, der Standardinhalt von [to].
+     */
+    suspend fun switchContentLanguage(from: Language, to: Language): Content
+
     /** Neues Bild für eine Kachel oder Person übernehmen (verkleinert); liefert den relativen Pfad in `images/`. */
     suspend fun importImage(bytes: ByteArray, baseName: String): String?
 

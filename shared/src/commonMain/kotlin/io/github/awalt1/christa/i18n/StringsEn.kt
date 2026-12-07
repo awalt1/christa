@@ -68,14 +68,9 @@ object StringsEn : Strings {
 
     override val language = "Language"
     override val languageHint =
-        "Language of the menus and the speech output. When switching, you are asked whether to load the default " +
-            "content in the new language as well."
-    override val languageContentTitle = "Load English default content?"
-    override fun languageContentText(language: Language) =
-        "The menus are now in ${language.nativeName}. Should the tiles also be replaced by the built-in default " +
-            "content in this language? Your own tiles and people will be lost, so export first if you want to keep them."
-    override val languageContentLoad = "Load default content"
-    override val languageContentKeep = "Keep tiles"
+        "Language of the menus and the speech output. Each language has its own content with its own changes, " +
+            "switching loads the respective one. Going back to the defaults only works with \"Restore default " +
+            "content\", and only for the current language."
     override val partialStepsTitle = "Speak partial steps"
     override val partialStepsHint =
         "When a tile that opens a new level is tapped, speak its phrase. At the end, the whole sentence is always spoken."
@@ -129,8 +124,8 @@ object StringsEn : Strings {
     override val restoreButton = "Restore default content …"
     override val restoreTitle = "Restore default content?"
     override fun restoreText(language: Language) =
-        "The current content (tiles and people) will be replaced by the built-in default content in " +
-            "${language.nativeName}. Export first if you want to keep it."
+        "The current ${language.nativeName} content (tiles and people) will be replaced by the built-in default " +
+            "content. The content of the other language is not touched. Export first if you want to keep it."
     override val restored = "Default content restored."
     override fun imported(tiles: Int, people: Int) = "Imported: $tiles tiles, $people people."
     override val importConfirmTitle = "Import package?"

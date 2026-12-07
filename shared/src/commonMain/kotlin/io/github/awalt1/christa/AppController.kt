@@ -147,6 +147,18 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
         }
     }
 
+    /**
+     * Sprachwechsel in den Optionen (ADR 0030): Jede Sprache hat ihren eigenen gespeicherten Inhaltsstand.
+     * Zuerst wird der Stand getauscht, erst dann die Einstellung gespeichert; schlägt der Tausch fehl, bleibt alles wie es war.
+     */
+    suspend fun switchLanguage(language: Language) {
+        val from = settings.effectiveLanguage
+        if (language == from) return
+        val c = services.storage.switchContentLanguage(from, language)
+        setLanguage(language)
+        applyContent(c)
+    }
+
     /** Sprache der Bedienung und der Sprachausgabe ändern; der Inhalt bleibt unverändert (ADR 0025). */
     fun setLanguage(language: Language) {
         val changed = language != settings.effectiveLanguage
