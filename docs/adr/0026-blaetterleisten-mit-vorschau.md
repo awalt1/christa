@@ -7,8 +7,9 @@
 - **Änderung (2026-12-07):** Die Vorschau ist grau und blendet zum Bildschirmrand hin aus (Verlauf). Der Blätter-Button hat
   die Farbe des Themas, auf der Startseite neutral. So lenken bunte Motive nicht vom Pfeil ab.
   Die Leiste hat keinen eigenen Rahmen mehr: Die Vorschau liegt auf dem Hintergrund und läuft zum Bildschirmrand hin
-  ganz aus. Der Blätter-Button ist eine farbige Pille mit Pfeil und Seitenpunkten (● ○), die Seitenanzeige „2 / 3“
-  entfällt (ab sieben Seiten steht sie in der Pille). Getippt werden darf weiterhin auf die ganze Leiste.
+  ganz aus. Der Blätter-Button ist eine farbige Pille mit Pfeil. Die Seitenanzeige „2 / 3“ wird zu senkrechten
+  Seitenpunkten am rechten Rand neben den Kacheln (ab 13 Seiten Seite und Seitenzahl übereinander). Getippt werden
+  darf weiterhin auf die ganze Leiste.
 
 ## Kontext
 
