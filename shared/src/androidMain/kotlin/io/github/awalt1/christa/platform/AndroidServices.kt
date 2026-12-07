@@ -35,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -128,8 +129,15 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     @Volatile
     private var voiceKey: String? = null
 
-    /** Engine der aktuellen Verbindung, `null` = Standard-Engine des Systems. */
-    private var connectedEngine: String? = null
+    /** Engine der gewählten Stimme, `null` = Standard-Engine des Systems. */
+    private var chosenEngine: String? = null
+
+    /**
+     * Rückfallkette (ADR 0014): erst die gewählte Engine, dann die Standard-Engine des Systems, zuletzt Google.
+     * Scheitert eine Stufe (Start, Sprache oder Sprechen), wird die nächste verbunden. `null` = Systemstandard.
+     */
+    private var chain: List<String?> = listOf(null)
+    private var step = 0
 
     /** Text, der während des Verbindens angefordert wurde; wird gesprochen, sobald die Stimme bereit ist. */
     private var pending: Pair<String, Float>? = null
@@ -148,26 +156,50 @@ class AndroidSpeech(private val ctx: Context) : Speech {
 
     /** Verbindet mit der Engine der gewählten Stimme, ohne Wahl mit der Standard-Engine des Systems. */
     private fun connect() {
+        chosenEngine = VoiceOption.parse(voiceKey)?.first
+        chain = listOf(chosenEngine, null, GOOGLE_TTS).distinct()
+        step = 0
+        connectStep()
+    }
+
+    /** Verbindet die aktuelle Stufe der Rückfallkette. */
+    private fun connectStep() {
         runCatching { tts?.shutdown() }
+        tts = null
         ready = false
         _state.value = SpeechState.INITIALIZING
-        val engine = VoiceOption.parse(voiceKey)?.first
-        connectedEngine = engine
         val generation = ++connection
         tts = runCatching {
             TextToSpeech(ctx, { status ->
                 // Eine ältere Verbindung, die inzwischen ersetzt wurde, meldet sich nicht mehr.
                 if (generation != connection) return@TextToSpeech
                 if (status != TextToSpeech.SUCCESS) {
-                    _state.value = SpeechState.UNAVAILABLE
+                    fallBack()
                     return@TextToSpeech
                 }
                 ready = true
                 applyLanguage()
-            }, engine)
-        }.getOrElse {
+            }, chain[step])
+        }.getOrNull()
+        if (tts == null) {
+            fallBack()
+            return
+        }
+        // Meldet sich die Engine nicht rechtzeitig, ebenfalls zur nächsten Stufe.
+        scope.launch {
+            delay(PROBE_TIMEOUT_MS)
+            if (generation == connection && !ready) fallBack()
+        }
+    }
+
+    /** Nächste Stufe der Rückfallkette; erst wenn keine mehr bleibt, gilt die Sprachausgabe als ausgefallen. */
+    private fun fallBack() {
+        if (step + 1 < chain.size) {
+            step++
+            connectStep()
+        } else {
+            ready = false
             _state.value = SpeechState.UNAVAILABLE
-            null
         }
     }
 
@@ -192,7 +224,7 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     }
 
     override fun setLanguage(language: Language, voice: String?) {
-        val engineChanged = VoiceOption.parse(voice)?.first != connectedEngine
+        val engineChanged = VoiceOption.parse(voice)?.first != chosenEngine
         this.language = language
         this.voiceKey = voice
         if (engineChanged) connect() else if (ready) applyLanguage()
@@ -209,11 +241,15 @@ class AndroidSpeech(private val ctx: Context) : Speech {
             r != null && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
         }
         if (locale == null) {
-            _state.value = SpeechState.UNAVAILABLE
+            // Diese Engine kann die Sprache nicht: nächste Stufe der Rückfallkette.
+            fallBack()
             return
         }
+        // Die gewählte Stimme gilt nur auf ihrer eigenen Engine, auf einer Rückfallstufe die Standardstimme.
         val name = VoiceOption.parse(voiceKey)?.second
-        if (name != null) offlineVoices(t, locale).firstOrNull { it.name == name }?.let { v -> runCatching { t.voice = v } }
+        if (name != null && step == 0) {
+            offlineVoices(t, locale).firstOrNull { it.name == name }?.let { v -> runCatching { t.voice = v } }
+        }
         _state.value = SpeechState.READY
         pending?.let { (text, rate) ->
             pending = null
@@ -293,17 +329,21 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     }
 
     override fun speak(text: String, rate: Float) {
-        val t = tts ?: return
         if (_state.value == SpeechState.INITIALIZING) {
             pending = text to rate
             return
         }
+        val t = tts ?: return
         if (_state.value != SpeechState.READY) return
-        runCatching {
+        val ok = runCatching {
             t.setSpeechRate(rate)
-            val r = t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "christa-${System.nanoTime()}")
-            if (r == TextToSpeech.ERROR) _state.value = SpeechState.UNAVAILABLE
-        }.onFailure { _state.value = SpeechState.UNAVAILABLE }
+            t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "christa-${System.nanoTime()}") != TextToSpeech.ERROR
+        }.getOrDefault(false)
+        if (!ok) {
+            // Diese Engine versagt beim Sprechen: Satz merken und mit der nächsten Stufe nachholen.
+            pending = text to rate
+            fallBack()
+        }
     }
 
     override fun stop() {
@@ -323,6 +363,9 @@ class AndroidSpeech(private val ctx: Context) : Speech {
 
         /** Höchstens so lange auf eine Engine warten; neuronale Stimmen laden beim Start ihr Modell. */
         const val PROBE_TIMEOUT_MS = 15_000L
+
+        /** Letzte Stufe der Rückfallkette, auf zertifizierten Geräten in der Regel vorinstalliert. */
+        const val GOOGLE_TTS = "com.google.android.tts"
     }
 }
 
