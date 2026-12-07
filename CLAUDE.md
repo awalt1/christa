@@ -152,6 +152,8 @@ Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Androi
 - Desktop starten: `gradlew :desktopApp:run`
 - Im Emulator installieren: `gradlew :androidApp:installDebug` (Emulator „New_Lenovo“, Android 10, 1200 × 1920)
 - Alles bauen: `gradlew :desktopApp:build :androidApp:assembleDebug`
+- Release veröffentlichen: `powershell -ExecutionPolicy Bypass -File tools\release.ps1` (vorher `versionName` und
+  `versionCode` in `androidApp/build.gradle.kts` erhöhen; `-DryRun` baut nur)
 
 ## Nächste Schritte
 
