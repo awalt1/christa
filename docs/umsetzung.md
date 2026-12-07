@@ -67,17 +67,12 @@ Die folgenden Auslegungen sind bestätigt und bleiben so:
 - **Verlauf:** Ein wiederholter Satz rückt nach vorn statt doppelt zu stehen; Ja und Nein kommen nicht in den Verlauf.
 - **Blättern** nur über die Pfeile, kein Wischen (verträgt sich nicht mit der Auslösung beim Berühren).
 - **Vollbild-Hinweis:** Beim ersten Start einmal durch die einrichtende Person mit „Ok“ bestätigen.
-
-## Noch zu bestätigen
-
-Kleinere Auslegungen aus der Umsetzung, die noch nicht ausdrücklich bestätigt sind:
-
-1. **Paket als gezippter Ordner:** Der Import akzeptiert zusätzlich ein Paket, dessen `content.yaml` in genau einem
-   Unterordner liegt (so entsteht es, wenn man am PC einen Ordner zippt). Kleine Erweiterung von ADR 0006.
-2. **Sprachausgabe am PC:** Die Desktop-Fassung spricht über die Windows-Stimme (SAPI), nur zum Entwickeln.
-3. **Kachel-Editor:** Neue Kacheln bekommen ihre id aus der Beschriftung. Beim Anlegen übernimmt der gesprochene Text
-   die Beschriftung, bis man ihn ändert. Rot steht nicht in der Farbauswahl (bleibt dem Notfall vorbehalten).
-4. **Emoji-Auswahl:** Hauttöne und Einzelbestandteile sind ausgeblendet, damit die Auswahl übersichtlich bleibt.
+- **Gezippter Ordner:** Der Import akzeptiert auch ein Paket, dessen `content.yaml` in genau einem Unterordner liegt
+  (kleine Erweiterung von ADR 0006).
+- **Sprachausgabe am PC** über die Windows-Stimme (SAPI), nur zum Entwickeln.
+- **Kachel-Editor:** id aus der Beschriftung; der gesprochene Text folgt beim Anlegen der Beschriftung, bis man ihn
+  ändert; Rot steht nicht in der Farbauswahl (bleibt dem Notfall vorbehalten).
+- **Emoji-Auswahl** ohne Hauttöne und Einzelbestandteile.
 
 ## Hinweise
 

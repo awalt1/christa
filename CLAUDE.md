@@ -156,11 +156,10 @@ Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Androi
 ## Nächste Schritte
 
 Kern, Standardinhalt, Oberfläche, Optionen und Android-Anbindung sind gebaut, der Stand steht in
-[`docs/umsetzung.md`](docs/umsetzung.md) samt offenen Fragen.
+[`docs/umsetzung.md`](docs/umsetzung.md) samt den getroffenen Entscheidungen.
 
-1. Die letzten kleinen Auslegungen in `docs/umsetzung.md` („Noch zu bestätigen“) durchsehen.
-2. Erstes Release `v0.1.0` bauen, signieren und veröffentlichen (Release-Skript), damit das Update getestet werden kann.
-3. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
+1. Erstes Release `v0.1.0` bauen, signieren und veröffentlichen (Release-Skript), damit das Update getestet werden kann.
+2. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
 nicht nötig (Installation per APK genügt), Bedienungshilfen sind vorerst kein Thema.
