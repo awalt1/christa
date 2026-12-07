@@ -5,6 +5,7 @@ import io.github.awalt1.christa.content.ContentParser
 import io.github.awalt1.christa.content.ContentWriter
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.ParseResult
+import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.platform.AppStorage
 import io.github.awalt1.christa.platform.LoadedState
 import io.github.awalt1.christa.settings.History
@@ -43,11 +44,11 @@ object DataLayout {
  * Dateien im privaten App-Speicher (ADR 0011). Gemeinsam für Android und Desktop.
  *
  * @param dataDir Datenordner der Plattform (Android `filesDir`, Desktop Benutzerordner).
- * @param defaultContentYaml liefert den mitgelieferten Standardinhalt (ADR 0011).
+ * @param defaultContentYaml liefert den mitgelieferten Standardinhalt je Sprache (ADR 0011, 0025).
  */
 class FileAppStorage(
     val dataDir: Path,
-    private val defaultContentYaml: () -> String,
+    private val defaultContentYaml: (Language) -> String,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1)),
 ) : AppStorage {
     val contentDir: Path = dataDir.resolve(DataLayout.CONTENT)
@@ -70,11 +71,15 @@ class FileAppStorage(
         runCatching { AtomicFiles.recover(contentDir, contentNew, contentOld) }
         runCatching { AtomicFiles.deleteRecursively(dataDir.resolve(DataLayout.IMPORT_TMP)) }
 
+        // Einstellungen zuerst: Ihre Sprache bestimmt, welcher Standardinhalt eingespielt wird (ADR 0025).
+        val settings = readOrSetAside(settingsFile, SettingsCodec::parse) ?: Settings()
+        val language = settings.effectiveLanguage
         var warnings: List<Issue> = emptyList()
-        val content: Content = if (!contentDir.exists()) {
-            installDefaultSafely()
+        val firstStart = !contentDir.exists()
+        val content: Content = if (firstStart) {
+            installDefaultSafely(language)
         } else {
-            when (val r = readContent()) {
+            when (val r = readContent(language)) {
                 is ParseResult.Ok -> r.content.also { warnings = r.warnings }
                 else -> {
                     // Unlesbarer Stand: beiseitelegen und neu beginnen (ADR 0014).
@@ -82,11 +87,10 @@ class FileAppStorage(
                         AtomicFiles.deleteRecursively(contentBroken)
                         AtomicFiles.move(contentDir, contentBroken)
                     }
-                    installDefaultSafely()
+                    installDefaultSafely(language)
                 }
             }
         }
-        val settings = readOrSetAside(settingsFile, SettingsCodec::parse) ?: Settings()
         val history = readOrSetAside(historyFile, HistoryCodec::parse) ?: History()
         return LoadedState(
             content = content,
@@ -94,12 +98,13 @@ class FileAppStorage(
             history = history,
             brokenContentKept = contentBroken.exists(),
             warnings = warnings,
+            firstStart = firstStart,
         )
     }
 
-    private fun readContent(): ParseResult? = try {
+    private fun readContent(language: Language): ParseResult? = try {
         val file = contentDir.resolve(DataLayout.CONTENT_YAML)
-        if (!file.isRegularFile()) null else ContentParser.parse(file.readText())
+        if (!file.isRegularFile()) null else ContentParser.parse(file.readText(), language.strings)
     } catch (_: Exception) {
         null
     }
@@ -115,12 +120,12 @@ class FileAppStorage(
         }
     }
 
-    private fun parseDefault(): Content =
-        (ContentParser.parse(defaultContentYaml()) as? ParseResult.Ok)?.content ?: Content.EMPTY
+    private fun parseDefault(language: Language): Content =
+        (ContentParser.parse(defaultContentYaml(language), language.strings) as? ParseResult.Ok)?.content ?: Content.EMPTY
 
     /** Erststart oder Wiederherstellung: Standardinhalt über denselben Weg wie ein Import einspielen (ADR 0011). */
-    private fun installDefaultSafely(): Content {
-        val content = runCatching { parseDefault() }.getOrDefault(Content.EMPTY)
+    private fun installDefaultSafely(language: Language): Content {
+        val content = runCatching { parseDefault(language) }.getOrDefault(Content.EMPTY)
         runCatching { installContent(content, imageSource = null) }
         return content
     }
@@ -157,8 +162,8 @@ class FileAppStorage(
         AtomicFiles.writeText(contentDir.resolve(DataLayout.CONTENT_YAML), ContentWriter.write(content))
     }
 
-    override suspend fun restoreDefaultContent(): Content = withContext(Dispatchers.IO) {
-        val content = parseDefault()
+    override suspend fun restoreDefaultContent(language: Language): Content = withContext(Dispatchers.IO) {
+        val content = parseDefault(language)
         installContent(content, imageSource = null)
         content
     }

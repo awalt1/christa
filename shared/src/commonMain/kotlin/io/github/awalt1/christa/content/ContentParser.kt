@@ -6,10 +6,12 @@ import com.charleskorn.kaml.YamlMap
 import com.charleskorn.kaml.YamlNode
 import com.charleskorn.kaml.YamlNull
 import com.charleskorn.kaml.YamlScalar
+import io.github.awalt1.christa.i18n.Strings
+import io.github.awalt1.christa.i18n.StringsDe
 
-/** Ein Hinweis aus der Prüfung, mit Zeile in der YAML, falls bekannt. */
+/** Ein Hinweis aus der Prüfung, mit Zeile in der YAML, falls bekannt. Die Meldung ist bereits übersetzt (ADR 0025). */
 data class Issue(val line: Int?, val message: String) {
-    override fun toString(): String = if (line != null) "Zeile $line: $message" else message
+    override fun toString(): String = StringsDe.issue(this)
 }
 
 /** Ergebnis des Einlesens: Entweder ein Inhalt (mit Warnungen) oder ein Fehler, der den Import ablehnt. */
@@ -21,6 +23,7 @@ sealed interface ParseResult {
 /**
  * Liest und prüft `content.yaml` nach ADR 0017 (mit ADR 0015, 0016, 0018).
  * Fehler lehnen ab, alles andere sind Warnungen, und der Inhalt wird so gut wie möglich übernommen.
+ * Die Meldungen kommen in der Sprache von [Strings] (ADR 0025).
  */
 object ContentParser {
     private val ID_PATTERN = Regex("^[a-z0-9-]+$")
@@ -30,32 +33,32 @@ object ContentParser {
     private val TOP_KEYS = setOf("schema", "exported", "app_version", "people", "tiles")
     private val ELLIPSIS_END = Regex("\\s*(…|\\.\\.\\.)$")
 
-    fun parse(yaml: String): ParseResult {
+    fun parse(yaml: String, s: Strings = StringsDe): ParseResult {
         val root = try {
             Yaml.default.parseToYamlNode(yaml)
         } catch (e: Exception) {
             val line = (e as? com.charleskorn.kaml.YamlException)?.line
-            return ParseResult.Error(Issue(line, "YAML nicht lesbar: ${e.message?.lineSequence()?.firstOrNull() ?: e::class.simpleName}"))
+            return ParseResult.Error(Issue(line, s.pYamlUnreadable(e.message?.lineSequence()?.firstOrNull() ?: e::class.simpleName.orEmpty())))
         }
-        if (root !is YamlMap) return ParseResult.Error(Issue(root.line, "Die Datei ist keine YAML-Zuordnung."))
+        if (root !is YamlMap) return ParseResult.Error(Issue(root.line, s.pNotAMap))
 
         val schemaNode = root.entry("schema")
-            ?: return ParseResult.Error(Issue(root.line, "Schlüssel „schema“ fehlt."))
+            ?: return ParseResult.Error(Issue(root.line, s.pSchemaMissing))
         val schema = (schemaNode as? YamlScalar)?.content?.trim()?.toIntOrNull()
-            ?: return ParseResult.Error(Issue(schemaNode.line, "„schema“ ist keine ganze Zahl."))
+            ?: return ParseResult.Error(Issue(schemaNode.line, s.pSchemaNotInt))
         if (schema > CURRENT_SCHEMA) {
-            return ParseResult.Error(Issue(schemaNode.line, "Schema $schema ist neuer als diese App (kennt $CURRENT_SCHEMA). Bitte die App aktualisieren."))
+            return ParseResult.Error(Issue(schemaNode.line, s.pSchemaTooNew(schema, CURRENT_SCHEMA)))
         }
-        if (schema < 1) return ParseResult.Error(Issue(schemaNode.line, "Unbekannte Schema-Version $schema."))
+        if (schema < 1) return ParseResult.Error(Issue(schemaNode.line, s.pSchemaUnknown(schema)))
 
         val tilesNode = root.entry("tiles")
         if (tilesNode !is YamlList) {
-            return ParseResult.Error(Issue(tilesNode?.line ?: root.line, "Unter „tiles“ steht keine Liste von Kacheln."))
+            return ParseResult.Error(Issue(tilesNode?.line ?: root.line, s.pTilesNotList))
         }
 
-        val ctx = Context()
+        val ctx = Context(s)
         root.entries.keys.filter { it.content !in TOP_KEYS }.forEach {
-            ctx.warn(it.line, "Unbekannter Schlüssel „${it.content}“ wird ignoriert.")
+            ctx.warn(it.line, s.pUnknownKey(it.content))
         }
         val people = parsePeople(root.entry("people"), ctx)
         val tiles = parseTiles(tilesNode, ctx)
@@ -63,7 +66,7 @@ object ContentParser {
         return ParseResult.Ok(content, ctx.warnings)
     }
 
-    private class Context {
+    private class Context(val s: Strings) {
         val warnings = mutableListOf<Issue>()
         val tileIds = mutableSetOf<String>()
         val personIds = mutableSetOf<String>()
@@ -81,9 +84,10 @@ object ContentParser {
     // ---- Personen ----
 
     private fun parsePeople(node: YamlNode?, ctx: Context): List<Person> {
+        val s = ctx.s
         if (node == null || node is YamlNull) return emptyList()
         if (node !is YamlList) {
-            ctx.warn(node.line, "„people“ ist keine Liste und wird ignoriert.")
+            ctx.warn(node.line, s.pPeopleNotList)
             return emptyList()
         }
         // Erst alle gültigen ids sammeln, damit neu vergebene nicht mit späteren kollidieren.
@@ -91,22 +95,22 @@ object ContentParser {
         val seen = mutableSetOf<String>()
         return node.items.mapNotNull { item ->
             if (item !is YamlMap) {
-                ctx.warn(item.line, "Eintrag in „people“ ist keine Zuordnung und wird übersprungen.")
+                ctx.warn(item.line, s.pPersonNotMap)
                 return@mapNotNull null
             }
             item.entries.keys.filter { it.content !in PERSON_KEYS }.forEach {
-                ctx.warn(it.line, "Unbekannter Schlüssel „${it.content}“ bei einer Person wird ignoriert.")
+                ctx.warn(it.line, s.pUnknownPersonKey(it.content))
             }
             val name = item.string("name")?.trim().orEmpty()
             if (name.isEmpty()) {
-                ctx.warn(item.line, "Person ohne „name“ wird übersprungen.")
+                ctx.warn(item.line, s.pPersonNoName)
                 return@mapNotNull null
             }
             val rawId = item.string("id")
             val id = if (rawId != null && ID_PATTERN.matches(rawId) && seen.add(rawId)) {
                 rawId
             } else {
-                ctx.warn(item.line, if (rawId == null) "Person „$name“ hat keine id, eine neue wird vergeben." else "id „$rawId“ ist ungültig oder doppelt, eine neue wird vergeben.")
+                ctx.warn(item.line, if (rawId == null) s.pPersonNoId(name) else s.pInvalidId(rawId))
                 ctx.freshId("person", ctx.personIds).also { seen += it }
             }
             Person(
@@ -115,7 +119,7 @@ object ContentParser {
                 dative = item.string("dative")?.trim()?.ifEmpty { null } ?: name,
                 accusative = item.string("accusative")?.trim()?.ifEmpty { null } ?: name,
                 animal = item.bool("animal", ctx) ?: false,
-                motif = parseMotif(item, ctx, "Person „$name“", warnIfMissing = false),
+                motif = parseMotif(item, ctx, s.personRef(name), warnIfMissing = false),
             )
         }
     }
@@ -139,7 +143,7 @@ object ContentParser {
     private fun parseTileList(list: YamlList, ctx: Context, seen: MutableSet<String>): List<Tile> =
         list.items.mapNotNull { item ->
             if (item !is YamlMap) {
-                ctx.warn(item.line, "Eintrag ist keine Kachel (keine Zuordnung) und wird übersprungen.")
+                ctx.warn(item.line, ctx.s.pTileNotMap)
                 null
             } else {
                 parseTile(item, ctx, seen)
@@ -147,8 +151,9 @@ object ContentParser {
         }
 
     private fun parseTile(map: YamlMap, ctx: Context, seen: MutableSet<String>): Tile {
+        val s = ctx.s
         map.entries.keys.filter { it.content !in TILE_KEYS }.forEach {
-            ctx.warn(it.line, "Unbekannter Schlüssel „${it.content}“ wird ignoriert.")
+            ctx.warn(it.line, s.pUnknownKey(it.content))
         }
         var label = map.string("label")?.trim()?.ifEmpty { null }
         var text = map.string("text")?.trim()?.ifEmpty { null }
@@ -160,39 +165,39 @@ object ContentParser {
             null, is YamlNull -> emptyList()
             is YamlList -> parseTileList(childrenNode, ctx, seen)
             else -> {
-                ctx.warn(childrenNode.line, "„children“ ist keine Liste und wird ignoriert.")
+                ctx.warn(childrenNode.line, s.pChildrenNotList)
                 emptyList()
             }
         }
-        val name = label ?: text ?: sentence ?: "(ohne Beschriftung)"
-        val where = "Kachel „$name“"
+        val name = label ?: text ?: sentence ?: s.noLabel
+        val where = s.tileRef(name)
 
         val rawId = map.string("id")
         val id = if (rawId != null && ID_PATTERN.matches(rawId) && seen.add(rawId)) {
             rawId
         } else {
-            ctx.warn(map.line, if (rawId == null) "$where hat keine id, eine neue wird vergeben." else "$where: id „$rawId“ ist ungültig oder doppelt, eine neue wird vergeben.")
+            ctx.warn(map.line, if (rawId == null) s.pTileNoId(where) else s.pTileInvalidId(where, rawId))
             ctx.freshId("tile", ctx.tileIds).also { seen += it }
         }
 
         if (label != null && ELLIPSIS_END.containsMatchIn(label)) {
-            ctx.warn(map.line, "$where: „…“ am Ende des label wird entfernt, die App setzt es selbst (ADR 0018).")
+            ctx.warn(map.line, s.pEllipsis(where))
             label = label.replace(ELLIPSIS_END, "").ifEmpty { null }
         }
         if (children.isNotEmpty() && sentence != null) {
-            ctx.warn(map.line, "$where hat „children“ und „sentence“, „sentence“ wird ignoriert.")
+            ctx.warn(map.line, s.pChildrenAndSentence(where))
             sentence = null
         }
         if (!speak && children.isEmpty()) {
-            ctx.warn(map.line, "$where: „speak: false“ gilt nur mit „children“ und wird ignoriert.")
+            ctx.warn(map.line, s.pSpeakFalseWithoutChildren(where))
             speak = true
         }
         if (label == null) {
             if (text != null || sentence != null) {
-                ctx.warn(map.line, "$where hat kein „label“, der Text wird angezeigt.")
+                ctx.warn(map.line, s.pNoLabelUsesText(where))
                 label = text ?: sentence
             } else {
-                ctx.warn(map.line, "Kachel ohne „label“ und ohne Text (id „$id“).")
+                ctx.warn(map.line, s.pNoLabelNoText(id))
                 label = ""
             }
         }
@@ -201,7 +206,7 @@ object ContentParser {
         } else if (sentence != null) {
             text = null
         } else if (text == null) {
-            ctx.warn(map.line, "$where hat keinen „text“, das label wird gesprochen.")
+            ctx.warn(map.line, s.pNoTextUsesLabel(where))
             text = label
         }
 
@@ -209,13 +214,13 @@ object ContentParser {
             if (COLOR_PATTERN.matches(it)) {
                 it.substring(1).toInt(16)
             } else {
-                ctx.warn(map.line, "$where: Farbe „$it“ ist kein Hex-Wert #RRGGBB, es gilt die Standardfarbe.")
+                ctx.warn(map.line, s.pBadColor(where, it))
                 null
             }
         }
         val only = map.string("only")?.trim()?.let {
             Only.fromYaml(it) ?: run {
-                ctx.warn(map.line, "$where: „only: $it“ ist ungültig und gilt als „für alle“.")
+                ctx.warn(map.line, s.pBadOnly(where, it))
                 null
             }
         }
@@ -235,28 +240,29 @@ object ContentParser {
     // ---- Motiv ----
 
     private fun parseMotif(map: YamlMap, ctx: Context, where: String, warnIfMissing: Boolean): Motif {
+        val s = ctx.s
         var image = map.string("image")?.trim()?.ifEmpty { null }
         val emojiRaw = map.string("emoji")?.trim()?.ifEmpty { null }
         if (image != null) {
             val normalized = normalizeImagePath(image)
             if (normalized == null) {
-                ctx.warn(map.line, "$where: Bildpfad „$image“ ist ungültig (absolut oder mit „..“) und wird ignoriert.")
+                ctx.warn(map.line, s.pBadImagePath(where, image))
             }
             image = normalized
         }
         var emoji: String? = null
         if (emojiRaw != null) {
             val split = Emoji.split(emojiRaw)
-            if (split.hadOtherText) ctx.warn(map.line, "$where: Im Feld „emoji“ steht anderer Text, er wird ignoriert.")
-            if (split.emojis.size > 3) ctx.warn(map.line, "$where: Mehr als drei Emojis, es gelten die ersten drei.")
+            if (split.hadOtherText) ctx.warn(map.line, s.pEmojiOtherText(where))
+            if (split.emojis.size > 3) ctx.warn(map.line, s.pTooManyEmojis(where))
             emoji = split.emojis.take(3).joinToString("").ifEmpty { null }
         }
         if (image != null && emoji != null) {
-            ctx.warn(map.line, "$where hat „image“ und „emoji“, das Bild hat Vorrang.")
+            ctx.warn(map.line, s.pImageAndEmoji(where))
             emoji = null
         }
         if (warnIfMissing && image == null && emoji == null) {
-            ctx.warn(map.line, "$where hat kein Motiv, es erscheint ein Platzhalter.")
+            ctx.warn(map.line, s.pNoMotif(where))
         }
         return Motif(image = image, emoji = emoji)
     }
@@ -288,7 +294,7 @@ object ContentParser {
             "true", "yes", "on" -> true
             "false", "no", "off" -> false
             else -> {
-                ctx.warn(n.location.line, "„$key: ${n.content}“ ist kein Wahrheitswert und wird ignoriert.")
+                ctx.warn(n.location.line, ctx.s.pNotBoolean(key, n.content))
                 null
             }
         }

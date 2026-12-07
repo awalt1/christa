@@ -18,6 +18,7 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import io.github.awalt1.christa.i18n.Strings
 
 /**
  * Update über GitHub Releases (ADR 0010): nur auf Knopfdruck im Admin-Bereich, ohne Token, ohne weiteren Netzverkehr.
@@ -33,29 +34,29 @@ class AndroidUpdater(context: Context) : Updater {
         setRequestProperty("User-Agent", "christa-app")
     }
 
-    override suspend fun latest(): Release? = withContext(Dispatchers.IO) {
+    override suspend fun latest(s: Strings): Release? = withContext(Dispatchers.IO) {
         val conn = try {
             open(UpdateCheck.LATEST_URL).apply { setRequestProperty("Accept", "application/vnd.github+json") }
         } catch (e: IOException) {
-            throw UpdateException(noConnection(e))
+            throw UpdateException(noConnection(s, e))
         }
         try {
-            val code = try { conn.responseCode } catch (e: IOException) { throw UpdateException(noConnection(e)) }
+            val code = try { conn.responseCode } catch (e: IOException) { throw UpdateException(noConnection(s, e)) }
             when (code) {
                 200 -> {}
-                404 -> throw UpdateException("Es ist noch keine Version veröffentlicht.")
-                403, 429 -> throw UpdateException("GitHub nimmt gerade keine Anfragen an (Abfragegrenze). Bitte in einer Stunde erneut versuchen.")
-                else -> throw UpdateException("GitHub antwortet mit Fehler $code.")
+                404 -> throw UpdateException(s.updNoRelease)
+                403, 429 -> throw UpdateException(s.updRateLimited)
+                else -> throw UpdateException(s.updHttpError(code))
             }
             val body = conn.inputStream.use { it.readBytes() }
-            if (body.size > 2_000_000) throw UpdateException("Antwort von GitHub zu groß.")
-            UpdateCheck.parseLatest(body.toString(Charsets.UTF_8))
+            if (body.size > 2_000_000) throw UpdateException(s.updResponseTooLarge)
+            UpdateCheck.parseLatest(body.toString(Charsets.UTF_8), s)
         } finally {
             conn.disconnect()
         }
     }
 
-    override suspend fun downloadAndInstall(release: Release, progress: (Float) -> Unit) {
+    override suspend fun downloadAndInstall(release: Release, s: Strings, progress: (Float) -> Unit) {
         if (!ctx.packageManager.canRequestPackageInstalls()) {
             runCatching {
                 ctx.startActivity(
@@ -63,28 +64,25 @@ class AndroidUpdater(context: Context) : Updater {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
             }
-            throw UpdateException(
-                "Android muss christa erst erlauben, Updates zu installieren. Bitte in den Einstellungen " +
-                    "„Dieser Quelle vertrauen“ einschalten, zurückkehren und erneut auf „Installieren“ tippen.",
-            )
+            throw UpdateException(s.updAllowUnknownSources)
         }
         val apk = File(ctx.cacheDir, "update.apk")
         withContext(Dispatchers.IO) {
-            download(release, apk, progress)
-            install(apk)
+            download(release, apk, s, progress)
+            install(apk, s)
         }
     }
 
-    private fun download(release: Release, target: File, progress: (Float) -> Unit) {
+    private fun download(release: Release, target: File, s: Strings, progress: (Float) -> Unit) {
         val tmp = File(target.path + ".part")
         val conn = open(release.apkUrl)
         try {
-            val code = try { conn.responseCode } catch (e: IOException) { throw UpdateException(noConnection(e)) }
-            if (code != 200) throw UpdateException("Download fehlgeschlagen (Fehler $code).")
+            val code = try { conn.responseCode } catch (e: IOException) { throw UpdateException(noConnection(s, e)) }
+            if (code != 200) throw UpdateException(s.updDownloadFailed(code))
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: release.apkSize
-            if (total > MAX_APK) throw UpdateException("Die App-Datei ist ungewöhnlich groß, Download abgebrochen.")
+            if (total > MAX_APK) throw UpdateException(s.updApkTooLarge)
             val free = ctx.cacheDir.usableSpace
-            if (total > 0 && free < total + 20_000_000) throw UpdateException("Zu wenig freier Speicher für das Update.")
+            if (total > 0 && free < total + 20_000_000) throw UpdateException(s.updNoSpace)
             try {
                 conn.inputStream.use { input ->
                     tmp.outputStream().use { out ->
@@ -96,7 +94,7 @@ class AndroidUpdater(context: Context) : Updater {
                             if (n < 0) break
                             out.write(buf, 0, n)
                             done += n
-                            if (done > MAX_APK) throw UpdateException("Die App-Datei ist ungewöhnlich groß, Download abgebrochen.")
+                            if (done > MAX_APK) throw UpdateException(s.updApkTooLarge)
                             if (total > 0) {
                                 val pct = (done * 100 / total).toInt()
                                 if (pct != lastReported) {
@@ -109,11 +107,11 @@ class AndroidUpdater(context: Context) : Updater {
                     }
                 }
             } catch (e: IOException) {
-                throw UpdateException("Download abgebrochen. Bitte erneut versuchen.")
+                throw UpdateException(s.updDownloadAborted)
             }
-            if (total > 0 && tmp.length() != total) throw UpdateException("Download unvollständig. Bitte erneut versuchen.")
+            if (total > 0 && tmp.length() != total) throw UpdateException(s.updDownloadIncomplete)
             target.delete()
-            if (!tmp.renameTo(target)) throw UpdateException("Update-Datei konnte nicht gespeichert werden.")
+            if (!tmp.renameTo(target)) throw UpdateException(s.updCannotSave)
         } finally {
             conn.disconnect()
             tmp.delete()
@@ -121,7 +119,7 @@ class AndroidUpdater(context: Context) : Updater {
     }
 
     /** Übergibt das APK an Android. Ob die Signatur passt, prüft Android selbst (ADR 0010: ein Schlüssel für alles). */
-    private fun install(apk: File) {
+    private fun install(apk: File, s: Strings) {
         val installer = ctx.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
             .apply { setAppPackageName(ctx.packageName) }
@@ -138,7 +136,7 @@ class AndroidUpdater(context: Context) : Updater {
             }
         } catch (e: Exception) {
             runCatching { installer.abandonSession(id) }
-            throw UpdateException("Installation konnte nicht gestartet werden: ${e.message}")
+            throw UpdateException(s.updCannotStart(e.message))
         } finally {
             apk.delete()
         }
@@ -146,7 +144,7 @@ class AndroidUpdater(context: Context) : Updater {
 
     companion object {
         const val MAX_APK = 300L * 1024 * 1024
-        fun noConnection(e: Exception) = "Keine Verbindung zu GitHub. Ist das WLAN eingeschaltet? (${e.javaClass.simpleName}: ${e.message})"
+        fun noConnection(s: Strings, e: Exception) = s.updNoConnection("${e.javaClass.simpleName}: ${e.message}")
     }
 }
 

@@ -4,6 +4,7 @@ import io.github.awalt1.christa.content.ContentParser
 import io.github.awalt1.christa.content.ParseResult
 import io.github.awalt1.christa.content.TEST_YAML
 import io.github.awalt1.christa.content.parseOk
+import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
 import kotlinx.coroutines.CoroutineScope
@@ -42,11 +43,13 @@ class StorageTest {
 
     @Test
     fun defaultContentResourceIsValidWithoutWarnings() {
-        val r = ContentParser.parse(DefaultContent.yaml())
-        if (r !is ParseResult.Ok) fail("Standardinhalt abgelehnt: $r")
-        assertEquals(emptyList(), r.warnings, r.warnings.joinToString("\n"))
-        assertEquals(8, r.content.tiles.size)
-        assertEquals(12, r.content.people.size)
+        for (language in Language.entries) {
+            val r = ContentParser.parse(DefaultContent.yaml(language), language.strings)
+            if (r !is ParseResult.Ok) fail("Standardinhalt ($language) abgelehnt: $r")
+            assertEquals(emptyList(), r.warnings, r.warnings.joinToString("\n"))
+            assertEquals(8, r.content.tiles.size)
+            assertEquals(12, r.content.people.size)
+        }
     }
 
     @Test
@@ -56,6 +59,35 @@ class StorageTest {
         assertTrue(dir.resolve("content/content.yaml").exists())
         assertEquals(Settings(), s.settings)
         assertFalse(s.brokenContentKept)
+        assertTrue(s.firstStart)
+        assertFalse(storage().load().firstStart)
+    }
+
+    @Test
+    fun defaultContentFollowsTheLanguage() {
+        val seen = mutableListOf<Language>()
+        val st = FileAppStorage(dir, { seen += it; TEST_YAML }, CoroutineScope(Dispatchers.Unconfined))
+        st.load()
+        runBlocking { st.restoreDefaultContent(Language.EN) }
+        assertEquals(listOf(Language.DEFAULT, Language.EN), seen)
+    }
+
+    @Test
+    fun languageAndEmergencySentenceInSettings() {
+        dir.createDirectories()
+        // Vor ADR 0025 stand immer der deutsche Standardsatz in der Datei: Er folgt künftig der Sprache.
+        dir.resolve("settings.yaml").writeText("emergency_sentence: \"Hilfe! Bitte komm sofort zu mir!\"\n")
+        val old = storage().load().settings
+        assertNull(old.language)
+        assertNull(old.emergencySentence)
+        assertEquals(Language.DE, old.effectiveLanguage)
+        assertEquals(Language.EN.strings.defaultEmergencySentence, old.copy(language = Language.EN).effectiveEmergencySentence)
+
+        val st = storage()
+        st.saveSettings(Settings(language = Language.EN, emergencySentence = "Come here!"))
+        val again = storage().load().settings
+        assertEquals(Language.EN, again.language)
+        assertEquals("Come here!", again.effectiveEmergencySentence)
     }
 
     @Test

@@ -53,6 +53,7 @@ import io.github.awalt1.christa.content.Motif
 import io.github.awalt1.christa.content.Only
 import io.github.awalt1.christa.content.Tile
 import io.github.awalt1.christa.content.TileTree
+import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.platform.EmojiEntry
 import io.github.awalt1.christa.ui.EmojiView
 import io.github.awalt1.christa.ui.Look
@@ -73,6 +74,7 @@ fun TileEditorSection(c: AppController) {
     var isNew by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<Tile?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    val str = c.strings
 
     val currentLevel = ContentEdit.level(c.content, path)
     // Pfad gibt es nicht mehr (z. B. nach einem Import): zurück zur Startseite.
@@ -93,17 +95,17 @@ fun TileEditorSection(c: AppController) {
                 c.saveContent(transform(c.content))
                 error = null
             } catch (e: Exception) {
-                error = "Speichern fehlgeschlagen: ${e.message}"
+                error = str.saveFailed(e.message)
             }
         }
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = { path = emptyList() }) { Text("Startseite", fontSize = 16.sp) }
+            TextButton(onClick = { path = emptyList() }) { Text(str.home, fontSize = 16.sp) }
             crumbs.forEachIndexed { i, t ->
                 Text("›", color = Look.textMuted)
-                TextButton(onClick = { path = path.take(i + 1) }) { Text(t.label.ifEmpty { "(ohne Beschriftung)" }, fontSize = 16.sp) }
+                TextButton(onClick = { path = path.take(i + 1) }) { Text(t.label.ifEmpty { str.noLabel }, fontSize = 16.sp) }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -111,14 +113,11 @@ fun TileEditorSection(c: AppController) {
                 val parentColor = crumbs.lastOrNull()?.color
                 editing = Tile(id = "", label = "", text = "", color = parentColor)
                 isNew = true
-            }) { Text("Kachel hinzufügen") }
-            if (path.isNotEmpty()) OutlinedButton(onClick = { path = path.dropLast(1) }) { Text("Eine Ebene hoch") }
+            }) { Text(str.addTile) }
+            if (path.isNotEmpty()) OutlinedButton(onClick = { path = path.dropLast(1) }) { Text(str.levelUp) }
         }
         if (crumbs.isNotEmpty() && level.isEmpty()) {
-            Text(
-                "Diese Kachel hat noch keine Unterkacheln. Sobald hier Kacheln stehen, öffnet sie eine Ebene, statt einen Satz zu sprechen.",
-                color = Look.textMuted,
-            )
+            Text(str.noChildrenHint, color = Look.textMuted)
         }
         error?.let { Text(it, color = Look.emergency) }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -132,14 +131,14 @@ fun TileEditorSection(c: AppController) {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(if (t.hasChildren) TileTree.withEllipsis(t.label) else t.label, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-                        Text(describe(t), color = Look.textMuted, maxLines = 1)
+                        Text(describe(str, t), color = Look.textMuted, maxLines = 1)
                     }
                     TextButton(enabled = i > 0, onClick = { save { ContentEdit.move(it, path, t.id, -1) } }) { Text("▲") }
                     TextButton(enabled = i < level.size - 1, onClick = { save { ContentEdit.move(it, path, t.id, 1) } }) { Text("▼") }
-                    OutlinedButton(onClick = { path = path + t.id }) { Text(if (t.hasChildren) "Öffnen (${t.children.size})" else "Unterkacheln") }
+                    OutlinedButton(onClick = { path = path + t.id }) { Text(if (t.hasChildren) str.openChildren(t.children.size) else str.addChildren) }
                     Spacer(Modifier.width(6.dp))
-                    OutlinedButton(onClick = { editing = t; isNew = false }) { Text("Bearbeiten") }
-                    TextButton(onClick = { deleting = t }) { Text("Löschen", color = Look.emergency) }
+                    OutlinedButton(onClick = { editing = t; isNew = false }) { Text(str.edit) }
+                    TextButton(onClick = { deleting = t }) { Text(str.delete, color = Look.emergency) }
                 }
             }
         }
@@ -162,30 +161,35 @@ fun TileEditorSection(c: AppController) {
         val n = ContentEdit.countDescendants(t)
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("„${t.label}“ löschen?") },
-            text = { Text(if (n > 0) "Mit der Kachel werden auch ihre $n Unterkacheln gelöscht." else "Die Kachel wird gelöscht.") },
-            confirmButton = { Button(onClick = { deleting = null; save { ContentEdit.delete(it, path, t.id) } }) { Text("Löschen") } },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Abbrechen") } },
+            title = { Text(str.deleteTitle(t.label)) },
+            text = { Text(str.deleteTileText(n)) },
+            confirmButton = { Button(onClick = { deleting = null; save { ContentEdit.delete(it, path, t.id) } }) { Text(str.delete) } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(str.cancel) } },
         )
     }
 }
 
-private fun describe(t: Tile): String = when {
-    !t.speak -> "Thema (wird nicht gesprochen)"
-    t.sentence != null -> "Ganzer Satz: „${t.sentence}“"
-    t.hasChildren -> "Satzanfang: „${t.text}“"
-    else -> "Spricht: „${t.text}“"
+private fun describe(s: Strings, t: Tile): String = when {
+    !t.speak -> s.describeTopic
+    t.sentence != null -> s.describeSentence(t.sentence)
+    t.hasChildren -> s.describeStart(t.text)
+    else -> s.describeSpeaks(t.text)
 } + when (t.only) {
-    Only.HUMANS -> " · nur Menschen"
-    Only.ANIMALS -> " · nur Tiere"
+    Only.HUMANS -> s.onlyHumansSuffix
+    Only.ANIMALS -> s.onlyAnimalsSuffix
     null -> ""
 }
 
-private enum class SpeakMode(val title: String) { TEXT("Baustein"), SENTENCE("Ganzer Satz"), NONE("Nichts (Thema)") }
+private enum class SpeakMode(val title: (Strings) -> String) {
+    TEXT({ it.modeText }),
+    SENTENCE({ it.modeSentence }),
+    NONE({ it.modeNone }),
+}
 
 @Composable
 private fun TileDialog(c: AppController, original: Tile, isNew: Boolean, onCancel: () -> Unit, onSave: (Tile) -> Unit) {
     val scope = rememberCoroutineScope()
+    val str = c.strings
     var label by remember { mutableStateOf(original.label) }
     var mode by remember {
         mutableStateOf(
@@ -221,7 +225,7 @@ private fun TileDialog(c: AppController, original: Tile, isNew: Boolean, onCance
         onDismissRequest = onCancel,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth(0.88f),
-        title = { Text(if (isNew) "Kachel hinzufügen" else "Kachel bearbeiten") },
+        title = { Text(if (isNew) str.addTile else str.editTile) },
         text = {
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -231,28 +235,28 @@ private fun TileDialog(c: AppController, original: Tile, isNew: Boolean, onCance
                             label = it
                             if (!spokenTouched) spoken = it
                         },
-                        label = { Text("Beschriftung (wird angezeigt, nie gesprochen)") },
+                        label = { Text(str.labelField) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text("Beim Antippen wird gesprochen:", fontWeight = FontWeight.SemiBold)
+                    Text(str.spokenOnTap, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = mode == SpeakMode.TEXT, onClick = { mode = SpeakMode.TEXT }, label = { Text(SpeakMode.TEXT.title) })
+                        FilterChip(selected = mode == SpeakMode.TEXT, onClick = { mode = SpeakMode.TEXT }, label = { Text(SpeakMode.TEXT.title(str)) })
                         FilterChip(
                             selected = mode == SpeakMode.SENTENCE, enabled = !hasChildren,
-                            onClick = { mode = SpeakMode.SENTENCE }, label = { Text(SpeakMode.SENTENCE.title) },
+                            onClick = { mode = SpeakMode.SENTENCE }, label = { Text(SpeakMode.SENTENCE.title(str)) },
                         )
                         FilterChip(
                             selected = mode == SpeakMode.NONE, enabled = hasChildren,
-                            onClick = { mode = SpeakMode.NONE }, label = { Text(SpeakMode.NONE.title) },
+                            onClick = { mode = SpeakMode.NONE }, label = { Text(SpeakMode.NONE.title(str)) },
                         )
                     }
                     Text(
                         when (mode) {
-                            SpeakMode.TEXT -> "Der Baustein wird mit den Bausteinen davor zu einem Satz verbunden, z. B. „eine Tasse Kaffee“ → „mit Milch, bitte.“"
-                            SpeakMode.SENTENCE -> "Dieser Satz wird allein gesprochen, der Pfad davor entfällt."
-                            SpeakMode.NONE -> "Die Kachel öffnet nur die nächste Ebene und gehört nicht zum Satz (Thema)."
-                        } + if (!hasChildren) " „Nichts (Thema)“ geht erst, wenn die Kachel Unterkacheln hat." else "",
+                            SpeakMode.TEXT -> str.modeTextHint
+                            SpeakMode.SENTENCE -> str.modeSentenceHint
+                            SpeakMode.NONE -> str.modeNoneHint
+                        } + if (!hasChildren) str.modeNoneNeedsChildren else "",
                         color = Look.textMuted, fontSize = 14.sp,
                     )
                     if (mode != SpeakMode.NONE) {
@@ -262,49 +266,51 @@ private fun TileDialog(c: AppController, original: Tile, isNew: Boolean, onCance
                                 spoken = it
                                 spokenTouched = true
                             },
-                            label = { Text(if (mode == SpeakMode.SENTENCE) "Ganzer Satz" else "Gesprochener Baustein") },
+                            label = { Text(if (mode == SpeakMode.SENTENCE) str.sentenceField else str.textField) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Person einsetzen:", color = Look.textMuted, fontSize = 14.sp)
-                            for ((p, hint) in listOf("{name}" to "wer", "{dative}" to "wem", "{accusative}" to "wen")) {
+                            Text(str.insertPerson, color = Look.textMuted, fontSize = 14.sp)
+                            val placeholders = listOf("{name}" to str.placeholderName, "{dative}" to str.placeholderDative, "{accusative}" to str.placeholderAccusative)
+                            // Dativ und Akkusativ gibt es nur im Deutschen (ADR 0016, 0025).
+                            for ((p, hint) in if (c.settings.effectiveLanguage == io.github.awalt1.christa.i18n.Language.DE) placeholders else placeholders.take(1)) {
                                 TextButton(onClick = { spoken = (spoken.trimEnd() + " " + p).trim(); spokenTouched = true }) { Text("$p ($hint)") }
                             }
                         }
                     }
                     HorizontalDivider()
-                    Text("Motiv", fontWeight = FontWeight.SemiBold)
+                    Text(str.motif, fontWeight = FontWeight.SemiBold)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(onClick = { picking = true }) { Text("Emoji wählen …") }
+                        Button(onClick = { picking = true }) { Text(str.pickEmoji) }
                         OutlinedButton(onClick = {
                             scope.launch {
                                 val bytes = c.services.exchange.pickImage() ?: return@launch
                                 val p = c.services.storage.importImage(bytes, ContentEdit.slug(label).ifEmpty { "kachel" })
-                                if (p == null) status = "Das Bild ist kein lesbares JPEG oder PNG." else {
+                                if (p == null) status = str.imageUnreadable else {
                                     motif = Motif(image = p)
                                     status = null
                                 }
                             }
-                        }) { Text("Bild wählen …") }
-                        if (motif.isEmpty) Text("Bitte ein Motiv wählen.", color = Look.emergency, fontSize = 14.sp)
+                        }) { Text(str.pickImage) }
+                        if (motif.isEmpty) Text(str.chooseMotif, color = Look.emergency, fontSize = 14.sp)
                     }
                     status?.let { Text(it, color = Look.emergency) }
                     HorizontalDivider()
-                    Text("Randfarbe", fontWeight = FontWeight.SemiBold)
+                    Text(str.borderColor, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         ColorDot(Look.defaultTileColor, color == null) { color = null }
                         for (p in PALETTE) ColorDot(tileColor(p), color == p) { color = p }
                     }
-                    Text("Für welche Personen (nur bei Personen-Platzhaltern wichtig)", fontWeight = FontWeight.SemiBold)
+                    Text(str.forWhichPeople, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = only == null, onClick = { only = null }, label = { Text("Alle") })
-                        FilterChip(selected = only == Only.HUMANS, onClick = { only = Only.HUMANS }, label = { Text("Nur Menschen") })
-                        FilterChip(selected = only == Only.ANIMALS, onClick = { only = Only.ANIMALS }, label = { Text("Nur Tiere") })
+                        FilterChip(selected = only == null, onClick = { only = null }, label = { Text(str.all) })
+                        FilterChip(selected = only == Only.HUMANS, onClick = { only = Only.HUMANS }, label = { Text(str.onlyHumans) })
+                        FilterChip(selected = only == Only.ANIMALS, onClick = { only = Only.ANIMALS }, label = { Text(str.onlyAnimals) })
                     }
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Vorschau", color = Look.textMuted)
+                    Text(str.preview, color = Look.textMuted)
                     TileCard(
                         label = if (hasChildren) TileTree.withEllipsis(result.label) else result.label,
                         motif = motif,
@@ -316,8 +322,8 @@ private fun TileDialog(c: AppController, original: Tile, isNew: Boolean, onCance
                 }
             }
         },
-        confirmButton = { Button(enabled = valid, onClick = { onSave(result) }) { Text("Speichern") } },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Abbrechen") } },
+        confirmButton = { Button(enabled = valid, onClick = { onSave(result) }) { Text(str.save) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(str.cancel) } },
     )
 
     if (picking) {
@@ -337,34 +343,29 @@ private fun ColorDot(color: Color, selected: Boolean, onClick: () -> Unit) {
     )
 }
 
+/** OpenMoji-Gruppen in der Reihenfolge der Auswahl. */
 private val GROUPS = listOf(
-    "smileys-emotion" to "Gesichter",
-    "people-body" to "Menschen",
-    "animals-nature" to "Tiere & Natur",
-    "food-drink" to "Essen & Trinken",
-    "travel-places" to "Orte & Reisen",
-    "activities" to "Aktivitäten",
-    "objects" to "Gegenstände",
-    "symbols" to "Symbole",
-    "flags" to "Flaggen",
+    "smileys-emotion", "people-body", "animals-nature", "food-drink", "travel-places", "activities", "objects", "symbols", "flags",
 )
 
-/** Auswahl aus allen Emojis mit deutscher Textsuche und Kategorien; ein bis drei Emojis (ADR 0007). */
+/** Auswahl aus allen Emojis mit Textsuche in der eingestellten Sprache und Kategorien; ein bis drei Emojis (ADR 0007, 0025). */
 @Composable
 fun EmojiPicker(c: AppController, initial: String?, onCancel: () -> Unit, onPick: (String) -> Unit) {
     val catalog by produceState(emptyList<EmojiEntry>()) { value = c.services.images.emojiCatalog() }
+    val str = c.strings
+    val language = c.settings.effectiveLanguage
     var query by remember { mutableStateOf("") }
-    var group by remember { mutableStateOf(GROUPS[0].first) }
+    var group by remember { mutableStateOf(GROUPS[0]) }
     var chosen by remember { mutableStateOf(initial?.let { Emoji.split(it).emojis.take(3) } ?: emptyList()) }
-    val shown = remember(catalog, query, group) {
+    val shown = remember(catalog, query, group, language) {
         val q = query.trim().lowercase()
         if (q.isEmpty()) {
             catalog.filter { it.group == group }
         } else {
             // Treffer am Wortanfang zuerst.
             val words = q.split(' ').filter { it.isNotEmpty() }
-            catalog.filter { e -> words.all { e.keywords.contains(it) } }
-                .sortedBy { e -> if (e.keywords.split(" | ").any { k -> k.startsWith(words[0]) }) 0 else 1 }
+            catalog.filter { e -> words.all { e.keywords(language).contains(it) } }
+                .sortedBy { e -> if (e.keywords(language).split(" | ").any { k -> k.startsWith(words[0]) }) 0 else 1 }
         }
     }
 
@@ -372,26 +373,26 @@ fun EmojiPicker(c: AppController, initial: String?, onCancel: () -> Unit, onPick
         onDismissRequest = onCancel,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth(0.88f),
-        title = { Text("Emoji wählen (bis zu drei)") },
+        title = { Text(str.emojiPickerTitle) },
         text = {
             Column(Modifier.height(560.dp).width(760.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Gewählt:", fontWeight = FontWeight.SemiBold)
-                    if (chosen.isEmpty()) Text("noch keins", color = Look.textMuted)
+                    Text(str.emojiChosen, fontWeight = FontWeight.SemiBold)
+                    if (chosen.isEmpty()) Text(str.emojiNoneYet, color = Look.textMuted)
                     chosen.forEachIndexed { i, e ->
                         Box(Modifier.clip(RoundedCornerShape(8.dp)).clickable { chosen = chosen.filterIndexed { j, _ -> j != i } }) {
                             EmojiView(e, c.services.images, 44.dp)
                         }
                     }
-                    if (chosen.isNotEmpty()) Text("(antippen zum Entfernen)", color = Look.textMuted, fontSize = 13.sp)
+                    if (chosen.isNotEmpty()) Text(str.emojiTapToRemove, color = Look.textMuted, fontSize = 13.sp)
                 }
-                OutlinedTextField(query, { query = it }, label = { Text("Suchen, z. B. „Tee“, „Hund“, „Bett“") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(query, { query = it }, label = { Text(str.emojiSearch) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 if (query.isBlank()) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(GROUPS) { (id, title) -> FilterChip(selected = group == id, onClick = { group = id }, label = { Text(title) }) }
+                        items(GROUPS) { id -> FilterChip(selected = group == id, onClick = { group = id }, label = { Text(str.emojiGroup(id) ?: id) }) }
                     }
                 }
-                if (catalog.isEmpty()) Text("Lade …", color = Look.textMuted)
+                if (catalog.isEmpty()) Text(str.loading, color = Look.textMuted)
                 LazyVerticalGrid(GridCells.Adaptive(60.dp), Modifier.weight(1f)) {
                     items(shown, key = { it.emoji }) { e ->
                         Box(
@@ -404,7 +405,7 @@ fun EmojiPicker(c: AppController, initial: String?, onCancel: () -> Unit, onPick
                 }
             }
         },
-        confirmButton = { Button(enabled = chosen.isNotEmpty(), onClick = { onPick(chosen.joinToString("")) }) { Text("Übernehmen") } },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Abbrechen") } },
+        confirmButton = { Button(enabled = chosen.isNotEmpty(), onClick = { onPick(chosen.joinToString("")) }) { Text(str.apply) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(str.cancel) } },
     )
 }

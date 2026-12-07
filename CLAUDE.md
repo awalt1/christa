@@ -51,7 +51,10 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Sprachausgabe:** Android-eigenes TextToSpeech mit deutschem Offline-Sprachpaket.
 - **Entwicklung unter Windows**, ohne macOS oder Xcode. Kenntnisse in Kotlin und Java sind vorhanden.
   Zuerst am PC entwickeln und emulieren (Desktop-Target, Android-Emulator), die Prüfung auf dem Gerät folgt am Ende.
-- **Sprache:** Die App, die Doku (CLAUDE.md, ADRs, `docs/`) und die Kommunikation sind Deutsch.
+- **Sprache:** Die Doku (CLAUDE.md, ADRs, `docs/`) und die Kommunikation sind Deutsch. Die App ist zweisprachig
+  (Deutsch und Englisch, Auswahl beim ersten Start und in den Optionen, [ADR 0025](docs/adr/0025-zweisprachigkeit.md)).
+  Schwerpunkt bleibt Deutsch: Der Standardinhalt wird auf Deutsch gepflegt, der englische ist eine Übersetzung.
+  Feste Texte der App stehen in `shared/.../i18n/` (`StringsDe`, `StringsEn`), nie direkt im Oberflächencode.
   Nur die `README.md` ist **Englisch**, damit das Projekt international auffindbar ist. Die **Schlüssel in YAML-Dateien**
   sind ebenfalls englisch, die Inhalte (Beschriftungen, Sätze, Namen) deutsch (ADR 0017). Auch alle festen Datei- und
   Ordnernamen der App sind englisch (`content.yaml`, `images/`, `settings.yaml`, `history.yaml`,

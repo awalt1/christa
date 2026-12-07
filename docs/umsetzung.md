@@ -54,6 +54,14 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 - [x] Entwurf [`standardinhalt.md`](standardinhalt.md) als `content.yaml` anlegen und beim Build prüfen
 
+## 7. Zweisprachigkeit (ADR 0025)
+
+- [x] Feste Texte als `Strings` je Sprache (Deutsch, Englisch), Bedienung, Admin-Bereich und Meldungen
+- [x] Sprachwahl mit Flaggen beim ersten Start, Umstellen in den Optionen; Stimme folgt der Sprache
+- [x] Englischer Standardinhalt (Übersetzung mit demselben Baum, `default-content/en/`)
+- [x] Englische Emoji-Suchbegriffe (CLDR, sechste Spalte im Index)
+- [ ] Englische Stimme auf dem Zielgerät prüfen (nur wenn Englisch genutzt wird)
+
 ## Entschieden (2026-12-07, AW)
 
 Die folgenden Auslegungen sind bestätigt und bleiben so:

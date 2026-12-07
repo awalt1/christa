@@ -1,15 +1,21 @@
 package io.github.awalt1.christa.update
 
+import io.github.awalt1.christa.i18n.Strings
+import io.github.awalt1.christa.i18n.StringsDe
+
 /** Ein veröffentlichtes Release mit APK (ADR 0010). */
 data class Release(val tag: String, val version: List<Int>, val apkName: String, val apkUrl: String, val apkSize: Long)
 
-/** Update über GitHub Releases, nur Android und nur im Admin-Bereich (ADR 0010). Fehler als Ausnahme mit deutscher Meldung. */
+/**
+ * Update über GitHub Releases, nur Android und nur im Admin-Bereich (ADR 0010).
+ * Fehler als Ausnahme mit einer Meldung in der Sprache von [Strings] (ADR 0025).
+ */
 interface Updater {
     /** Fragt `releases/latest` ab. `null`, wenn das Release kein APK enthält. */
-    suspend fun latest(): Release?
+    suspend fun latest(s: Strings): Release?
 
     /** Lädt das APK und übergibt es an den System-Dialog. [progress] von 0 bis 1. */
-    suspend fun downloadAndInstall(release: Release, progress: (Float) -> Unit)
+    suspend fun downloadAndInstall(release: Release, s: Strings, progress: (Float) -> Unit)
 }
 
 class UpdateException(message: String) : Exception(message)
@@ -35,10 +41,10 @@ object UpdateCheck {
     }
 
     /** Liest die Antwort von `releases/latest`. Wirft [UpdateException], wenn sie nicht lesbar ist. */
-    fun parseLatest(json: String): Release? {
-        val root = runCatching { Json.parse(json) }.getOrNull() as? Map<*, *> ?: throw UpdateException("Antwort von GitHub nicht lesbar.")
-        val tag = root["tag_name"] as? String ?: throw UpdateException("Release ohne Versionsangabe.")
-        val version = parseVersion(tag) ?: throw UpdateException("Unbekanntes Versionsformat: $tag")
+    fun parseLatest(json: String, s: Strings = StringsDe): Release? {
+        val root = runCatching { Json.parse(json) }.getOrNull() as? Map<*, *> ?: throw UpdateException(s.updUnreadableResponse)
+        val tag = root["tag_name"] as? String ?: throw UpdateException(s.updNoVersion)
+        val version = parseVersion(tag) ?: throw UpdateException(s.updUnknownVersion(tag))
         val assets = root["assets"] as? List<*> ?: emptyList<Any>()
         val apk = assets.filterIsInstance<Map<*, *>>().firstOrNull { (it["name"] as? String)?.endsWith(".apk", ignoreCase = true) == true }
             ?: return null

@@ -1,5 +1,9 @@
 # Standardinhalt: Struktur und Vokabular
 
+> Umgesetzt in `shared/src/commonMain/resources/default-content/de/content.yaml`. Eine englische Übersetzung mit
+> demselben Baum liegt in `default-content/en/content.yaml` ([ADR 0025](adr/0025-zweisprachigkeit.md)); sie wird
+> nicht automatisch nachgezogen, wenn sich der deutsche Inhalt ändert.
+>
 > **Status: Entwurf zur Abstimmung.** Grundlage für das mitgelieferte Standardpaket ([ADR 0011](adr/0011-persistenz-dateibasiert.md)).
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
 > vorbereitet (5.9). Persönliches ergänzen Bezugspersonen

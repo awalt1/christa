@@ -3,6 +3,8 @@ package io.github.awalt1.christa.platform
 import androidx.compose.ui.graphics.ImageBitmap
 import io.github.awalt1.christa.content.Content
 import io.github.awalt1.christa.content.Issue
+import io.github.awalt1.christa.i18n.Language
+import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
 
@@ -28,6 +30,8 @@ data class LoadedState(
     val brokenContentKept: Boolean,
     /** Warnungen beim Laden des gespeicherten Inhalts (sollte leer sein, da nur Geprüftes gespeichert wird). */
     val warnings: List<Issue>,
+    /** Erster Start: Es gab noch keinen Inhalt, der Standardinhalt wurde gerade eingespielt (ADR 0011, 0025). */
+    val firstStart: Boolean = false,
 )
 
 /** Dateien im App-Speicher (ADR 0011). Lesen beim Start, Schreiben im Hintergrund. */
@@ -42,8 +46,8 @@ interface AppStorage {
     /** Speichert den Inhalt aus dem Editor atomar. Wirft bei Schreibfehlern (Meldung im Admin-Bereich). */
     suspend fun saveContent(content: Content)
 
-    /** Ersetzt den Inhalt durch den mitgelieferten Standardinhalt (nur auf Wunsch im Admin-Bereich). */
-    suspend fun restoreDefaultContent(): Content
+    /** Ersetzt den Inhalt durch den mitgelieferten Standardinhalt in [language] (Admin-Bereich, Sprachwahl beim Erststart). */
+    suspend fun restoreDefaultContent(language: Language): Content
 
     /** Neues Bild für eine Kachel oder Person übernehmen (verkleinert); liefert den relativen Pfad in `images/`. */
     suspend fun importImage(bytes: ByteArray, baseName: String): String?
@@ -69,11 +73,11 @@ data class ImportPreview(
 
 /** Austausch als ZIP-Paket (ADR 0006). Die Dateiauswahl gehört der Plattform. */
 interface ContentExchange {
-    /** Datei wählen, entpacken, prüfen. `null`, wenn die Auswahl abgebrochen wurde. */
-    suspend fun pickAndPrepareImport(): ImportPreview?
+    /** Datei wählen, entpacken, prüfen; Meldungen in der Sprache von [s]. `null`, wenn die Auswahl abgebrochen wurde. */
+    suspend fun pickAndPrepareImport(s: Strings): ImportPreview?
 
     /** Übernimmt den geprüften Stand atomar und liefert den neuen Inhalt. */
-    suspend fun commitImport(preview: ImportPreview): Content
+    suspend fun commitImport(preview: ImportPreview, s: Strings): Content
 
     suspend fun discardImport(preview: ImportPreview)
 
@@ -89,6 +93,9 @@ enum class SpeechState { INITIALIZING, READY, UNAVAILABLE }
 
 interface Speech {
     val state: kotlinx.coroutines.flow.StateFlow<SpeechState>
+
+    /** Stimme für [language] wählen (ADR 0025). Fehlt sie, gilt die Sprachausgabe als nicht verfügbar. */
+    fun setLanguage(language: Language)
     fun speak(text: String, rate: Float)
     fun stop()
 }
@@ -112,12 +119,17 @@ interface ImageLoader {
     /** Nach Import oder Editor: gespeicherte Bilder neu laden (Dateinamen können wiederverwendet werden). */
     fun clearContentImages()
 
-    /** Alle wählbaren Emojis mit deutschen Suchbegriffen (ADR 0007, 0008). */
+    /** Alle wählbaren Emojis mit Suchbegriffen (ADR 0007, 0008, 0025). */
     suspend fun emojiCatalog(): List<EmojiEntry>
 }
 
-/** Ein Emoji der Auswahl: Text, OpenMoji-Gruppe und deutsche Suchbegriffe (Unicode CLDR). */
-data class EmojiEntry(val emoji: String, val group: String, val keywords: String)
+/** Ein Emoji der Auswahl: Text, OpenMoji-Gruppe und Suchbegriffe je Sprache (Unicode CLDR), klein geschrieben. */
+data class EmojiEntry(val emoji: String, val group: String, val keywordsDe: String, val keywordsEn: String) {
+    fun keywords(language: Language): String = when (language) {
+        Language.DE -> keywordsDe
+        Language.EN -> keywordsEn.ifEmpty { keywordsDe }
+    }
+}
 
 interface Device {
     fun vibrate()

@@ -78,7 +78,7 @@ private fun Header(c: AppController) {
         Modifier.fillMaxWidth().height(Look.headerHeight).padding(Look.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HeaderButton(c, "repeat", "Nochmal sagen", "🔁", Modifier.width(Look.headerButtonWidth)) { c.repeat() }
+        HeaderButton(c, "repeat", c.strings.repeat, "🔁", Modifier.width(Look.headerButtonWidth)) { c.repeat() }
         Spacer(Modifier.width(Look.gap))
         Box(
             Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(12.dp)).background(Look.surface)
@@ -87,7 +87,7 @@ private fun Header(c: AppController) {
         ) {
             val header = c.path.header()
             val (text, muted) = when {
-                c.screen == Screen.HISTORY -> "Verlauf" to true
+                c.screen == Screen.HISTORY -> c.strings.history to true
                 header != null -> header.text to header.orientation
                 else -> (c.lastSentence ?: "") to false
             }
@@ -109,7 +109,7 @@ private fun Header(c: AppController) {
             }
         }
         Spacer(Modifier.width(Look.gap))
-        HeaderButton(c, "back", "Zurück", "⬅️", Modifier.width(Look.headerButtonWidth)) {
+        HeaderButton(c, "back", c.strings.back, "⬅️", Modifier.width(Look.headerButtonWidth)) {
             if (c.screen == Screen.HISTORY) c.closeHistory() else c.back()
         }
         Spacer(Modifier.width(Look.gap))
@@ -159,22 +159,23 @@ private fun Panel(c: AppController) {
                 verticalArrangement = Arrangement.spacedBy(Look.gap),
             ) {
                 val m = Modifier.weight(1f).fillMaxWidth()
-                PanelButton(c, "home", "Startseite", "🏠", m) { c.home() }
-                PanelButton(c, "history", "Verlauf", "🕘", m) { c.openHistory() }
-                PanelButton(c, "bell", "Klingel", "🔔", m) { c.bell() }
+                val s = c.strings
+                PanelButton(c, "home", s.home, "🏠", m) { c.home() }
+                PanelButton(c, "history", s.history, "🕘", m) { c.openHistory() }
+                PanelButton(c, "bell", s.bell, "🔔", m) { c.bell() }
                 PanelButton(
-                    c, "emergency", if (emergency) "Stopp" else "Notfall", "🚨", m,
+                    c, "emergency", if (emergency) s.emergencyStop else s.emergency, "🚨", m,
                     background = if (emergency) Look.emergencyActive else Look.surface,
                     border = Look.emergency,
                     textColor = if (emergency) Color.White else Look.emergency,
                 ) { c.toggleEmergency() }
-                PanelButton(c, "yes", "Ja", "👍", m) { c.yes() }
-                PanelButton(c, "no", "Nein", "👎", m) { c.no() }
+                PanelButton(c, "yes", s.yes, "👍", m) { c.yes() }
+                PanelButton(c, "no", s.no, "👎", m) { c.no() }
             }
         }
         // Griff zum Ein- und Ausklappen; der Zustand bleibt gespeichert (ADR 0013).
         FlatButton(
-            c, "panel", if (expanded) "Panel einklappen" else "Panel ausklappen",
+            c, "panel", if (expanded) c.strings.panelCollapse else c.strings.panelExpand,
             Modifier.width(if (expanded) 34.dp else Look.panelCollapsedWidth - 8.dp).fillMaxHeight()
                 .padding(start = if (expanded) 6.dp else Look.gap),
             background = Look.background,
@@ -292,7 +293,7 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
                 }
             }
             if (tiles.isEmpty() && c.loaded) {
-                BasicText("Keine Kacheln vorhanden.", style = TextStyle(color = Look.textMuted, fontSize = 24.sp))
+                BasicText(c.strings.noTiles, style = TextStyle(color = Look.textMuted, fontSize = 24.sp))
             }
         }
         Spacer(Modifier.width(Look.gap))
@@ -319,14 +320,14 @@ private fun Paging(c: AppController, pageCount: Int, modifier: Modifier, onUp: (
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Look.gap)) {
         val canUp = page > 0
         val canDown = page < pageCount - 1
-        FlatButton(c, "page-up", "Seite zurück", Modifier.weight(1f).fillMaxWidth(), enabled = canUp, action = onUp) {
+        FlatButton(c, "page-up", c.strings.pageUp, Modifier.weight(1f).fillMaxWidth(), enabled = canUp, action = onUp) {
             Triangle(up = true, color = if (canUp) Look.text else Look.disabled)
         }
         BasicText(
             "${page + 1} / $pageCount",
             style = TextStyle(color = Look.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
         )
-        FlatButton(c, "page-down", "Seite weiter", Modifier.weight(1f).fillMaxWidth(), enabled = canDown, action = onDown) {
+        FlatButton(c, "page-down", c.strings.pageDown, Modifier.weight(1f).fillMaxWidth(), enabled = canDown, action = onDown) {
             Triangle(up = false, color = if (canDown) Look.text else Look.disabled)
         }
     }
@@ -362,7 +363,7 @@ private fun HistoryArea(c: AppController, width: Dp, height: Dp) {
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
             if (entries.isEmpty()) {
-                BasicText("Noch keine Sätze gesprochen.", style = TextStyle(color = Look.textMuted, fontSize = 26.sp))
+                BasicText(c.strings.historyEmpty, style = TextStyle(color = Look.textMuted, fontSize = 26.sp))
             }
             for ((i, e) in entries.drop(page * perPage).take(perPage).withIndex()) {
                 FlatButton(c, "hist:${page * perPage + i}", e.text, Modifier.fillMaxWidth().height(rowHeight), action = { c.speakFromHistory(e.text) }) {
@@ -374,7 +375,7 @@ private fun HistoryArea(c: AppController, width: Dp, height: Dp) {
                             maxLines = 2,
                             autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 30.sp, stepSize = 1.sp),
                         )
-                        BasicText(formatTime(e.time), style = TextStyle(color = Look.textMuted, fontSize = 20.sp))
+                        BasicText(c.strings.formatTime(e.time), style = TextStyle(color = Look.textMuted, fontSize = 20.sp))
                     }
                 }
             }
@@ -387,9 +388,3 @@ private fun HistoryArea(c: AppController, width: Dp, height: Dp) {
     }
 }
 
-/** „2026-12-07T08:15:00+01:00“ → „07.12. 08:15“; Unbekanntes bleibt leer. */
-fun formatTime(iso: String): String {
-    val m = Regex("^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})").find(iso) ?: return ""
-    val (_, mo, d, h, mi) = m.destructured
-    return "$d.$mo. $h:$mi"
-}

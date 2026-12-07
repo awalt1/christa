@@ -5,6 +5,8 @@ import io.github.awalt1.christa.content.ContentParser
 import io.github.awalt1.christa.content.ContentWriter
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.ParseResult
+import io.github.awalt1.christa.i18n.Strings
+import io.github.awalt1.christa.i18n.StringsDe
 import io.github.awalt1.christa.platform.ImportPreview
 import java.io.IOException
 import java.io.InputStream
@@ -47,23 +49,24 @@ class ZipPackages(private val storage: FileAppStorage) {
     private val tmpRoot: Path = storage.dataDir.resolve(DataLayout.IMPORT_TMP)
     private val prepared = HashMap<String, Content>()
 
-    fun prepare(input: InputStream, sourceName: String): ImportPreview {
+    /** Meldungen in der Sprache von [s] (ADR 0025). */
+    fun prepare(input: InputStream, sourceName: String, s: Strings = StringsDe): ImportPreview {
         val token = UUID.randomUUID().toString()
         val work = tmpRoot.resolve(token)
         return try {
             val raw = work.resolve("raw")
             Files.createDirectories(raw)
-            extract(input, raw)
-            val root = findRoot(raw)
+            extract(input, raw, s)
+            val root = findRoot(raw, s)
             val yamlFile = root.resolve(DataLayout.CONTENT_YAML)
-            if (Files.size(yamlFile) > ZipLimits.MAX_YAML_BYTES) throw ImportRejected(Issue(null, "content.yaml ist zu groß."))
-            when (val r = ContentParser.parse(yamlFile.readText())) {
+            if (Files.size(yamlFile) > ZipLimits.MAX_YAML_BYTES) throw ImportRejected(Issue(null, s.zYamlTooLarge))
+            when (val r = ContentParser.parse(yamlFile.readText(), s)) {
                 is ParseResult.Error -> throw ImportRejected(r.error)
                 is ParseResult.Ok -> {
                     val warnings = r.warnings.toMutableList()
                     val out = work.resolve("out")
-                    val content = buildImages(r.content, root, out, warnings)
-                    checkFreeSpace(out)
+                    val content = buildImages(r.content, root, out, warnings, s)
+                    checkFreeSpace(out, s)
                     prepared[token] = content
                     ImportPreview(
                         token = token,
@@ -81,16 +84,16 @@ class ZipPackages(private val storage: FileAppStorage) {
             ImportPreview(token, sourceName, 0, 0, 0, emptyList(), e.issue)
         } catch (e: ZipException) {
             discard(token)
-            ImportPreview(token, sourceName, 0, 0, 0, emptyList(), Issue(null, "Die Datei ist kein lesbares ZIP-Paket."))
+            ImportPreview(token, sourceName, 0, 0, 0, emptyList(), Issue(null, s.zNotZip))
         } catch (e: IOException) {
             discard(token)
-            ImportPreview(token, sourceName, 0, 0, 0, emptyList(), Issue(null, "Lesen oder Schreiben fehlgeschlagen: ${e.message}"))
+            ImportPreview(token, sourceName, 0, 0, 0, emptyList(), Issue(null, s.zIoError(e.message)))
         }
     }
 
     /** Übernimmt den vorbereiteten Stand atomar (ADR 0006, 0011). */
-    fun commit(token: String): Content {
-        val content = prepared[token] ?: throw IOException("Import ist nicht mehr vorbereitet.")
+    fun commit(token: String, s: Strings = StringsDe): Content {
+        val content = prepared[token] ?: throw IOException(s.zNotPrepared)
         val out = tmpRoot.resolve(token).resolve("out")
         storage.installContent(content) { rel -> out.resolve(rel).takeIf { it.isRegularFile() } }
         discard(token)
@@ -104,21 +107,21 @@ class ZipPackages(private val storage: FileAppStorage) {
     }
 
     /** Entpackt mit Zip-Slip-Schutz und Größengrenzen. Verbotene Pfade lehnen das ganze Paket ab. */
-    private fun extract(input: InputStream, target: Path) {
+    private fun extract(input: InputStream, target: Path, s: Strings) {
         var entries = 0
         var total = 0L
         val buf = ByteArray(64 * 1024)
         ZipInputStream(input.buffered()).use { zip ->
             while (true) {
                 val e: ZipEntry = zip.nextEntry ?: break
-                if (++entries > ZipLimits.MAX_ENTRIES) throw ImportRejected(Issue(null, "Das Paket enthält zu viele Dateien."))
+                if (++entries > ZipLimits.MAX_ENTRIES) throw ImportRejected(Issue(null, s.zTooManyFiles))
                 val name = e.name.replace('\\', '/')
                 if (name.startsWith("/") || Regex("^[A-Za-z]:").containsMatchIn(name) || name.split('/').any { it == ".." }) {
-                    throw ImportRejected(Issue(null, "Unzulässiger Pfad im Paket: $name"))
+                    throw ImportRejected(Issue(null, s.zBadPath(name)))
                 }
                 if (e.isDirectory || name.endsWith("/")) continue
                 val dst = target.resolve(name).normalize()
-                if (!dst.startsWith(target)) throw ImportRejected(Issue(null, "Unzulässiger Pfad im Paket: $name"))
+                if (!dst.startsWith(target)) throw ImportRejected(Issue(null, s.zBadPath(name)))
                 Files.createDirectories(dst.parent)
                 var size = 0L
                 Files.newOutputStream(dst).use { out ->
@@ -127,36 +130,36 @@ class ZipPackages(private val storage: FileAppStorage) {
                         if (n < 0) break
                         size += n
                         total += n
-                        if (size > ZipLimits.MAX_ENTRY_BYTES) throw ImportRejected(Issue(null, "Die Datei $name ist zu groß."))
-                        if (total > ZipLimits.MAX_TOTAL_BYTES) throw ImportRejected(Issue(null, "Das Paket ist entpackt zu groß."))
+                        if (size > ZipLimits.MAX_ENTRY_BYTES) throw ImportRejected(Issue(null, s.zFileTooLarge(name)))
+                        if (total > ZipLimits.MAX_TOTAL_BYTES) throw ImportRejected(Issue(null, s.zTooLargeUnpacked))
                         out.write(buf, 0, n)
                     }
                 }
             }
         }
-        if (entries == 0) throw ImportRejected(Issue(null, "Das Paket ist leer oder keine ZIP-Datei."))
+        if (entries == 0) throw ImportRejected(Issue(null, s.zEmpty))
     }
 
     /**
      * Ordner mit `content.yaml`: die oberste Ebene oder, falls das Paket am PC als Ordner gezippt wurde,
      * der einzige Unterordner.
      */
-    private fun findRoot(raw: Path): Path {
+    private fun findRoot(raw: Path, s: Strings): Path {
         if (raw.resolve(DataLayout.CONTENT_YAML).isRegularFile()) return raw
-        val dirs = Files.list(raw).use { s -> s.iterator().asSequence().toList() }.filter { it.isDirectory() && it.name != "__MACOSX" }
+        val dirs = Files.list(raw).use { st -> st.iterator().asSequence().toList() }.filter { it.isDirectory() && it.name != "__MACOSX" }
         val candidates = dirs.filter { it.resolve(DataLayout.CONTENT_YAML).isRegularFile() }
         if (candidates.size == 1) return candidates[0]
-        throw ImportRejected(Issue(null, "Im Paket fehlt die Datei content.yaml."))
+        throw ImportRejected(Issue(null, s.zNoContentYaml))
     }
 
     /**
      * Prüft die Bilder, verkleinert sie und legt sie unter neutralen Namen aus der id ab (ADR 0006).
      * Fehlende oder unlesbare Bilder sind Warnungen, die Kachel erhält den Platzhalter.
      */
-    private fun buildImages(content: Content, root: Path, out: Path, warnings: MutableList<Issue>): Content {
+    private fun buildImages(content: Content, root: Path, out: Path, warnings: MutableList<Issue>, s: Strings): Content {
         Files.createDirectories(out)
-        val allFiles: List<String> = Files.walk(root).use { s ->
-            s.iterator().asSequence().toList().filter { it.isRegularFile() }.map { root.relativize(it).toString().replace('\\', '/') }
+        val allFiles: List<String> = Files.walk(root).use { st ->
+            st.iterator().asSequence().toList().filter { it.isRegularFile() }.map { root.relativize(it).toString().replace('\\', '/') }
         }
         val byLower = allFiles.groupBy { it.lowercase() }
         val exact = allFiles.toHashSet()
@@ -170,18 +173,18 @@ class ZipPackages(private val storage: FileAppStorage) {
                 val alt = byLower[rel.lowercase()]
                 if (alt != null) {
                     actual = alt.first()
-                    warnings += Issue(null, "Bild „$rel“ heißt im Paket „$actual“ (Groß-/Kleinschreibung), es wird verwendet.")
+                    warnings += Issue(null, s.zImageCase(rel, actual))
                 }
             }
             if (actual == null) {
-                warnings += Issue(null, "Bild „$rel“ fehlt im Paket, es erscheint ein Platzhalter.")
+                warnings += Issue(null, s.zImageMissing(rel))
                 mapping[rel] = null
                 continue
             }
             val bytes = root.resolve(actual).readBytes()
             val img = if (isJpegOrPng(bytes)) ImageCodec.downscaleForStorage(bytes, STORED_IMAGE_MAX_PX) else null
             if (img == null) {
-                warnings += Issue(null, "Bild „$rel“ ist kein lesbares JPEG oder PNG, es erscheint ein Platzhalter.")
+                warnings += Issue(null, s.zImageUnreadable(rel))
                 mapping[rel] = null
                 continue
             }
@@ -196,15 +199,15 @@ class ZipPackages(private val storage: FileAppStorage) {
         }
         val referenced = owners.keys.map { it.lowercase() }.toSet()
         val unused = allFiles.count { it.startsWith("${DataLayout.IMAGES}/") && it.lowercase() !in referenced }
-        if (unused > 0) warnings += Issue(null, "$unused Bilder im Paket werden von keiner Kachel verwendet und nicht übernommen.")
+        if (unused > 0) warnings += Issue(null, s.zUnusedImages(unused))
         return content.mapImages { mapping[it] }
     }
 
-    private fun checkFreeSpace(out: Path) {
-        val needed = Files.walk(out).use { s -> s.iterator().asSequence().toList().filter { it.isRegularFile() }.sumOf { Files.size(it) } }
+    private fun checkFreeSpace(out: Path, s: Strings) {
+        val needed = Files.walk(out).use { st -> st.iterator().asSequence().toList().filter { it.isRegularFile() }.sumOf { Files.size(it) } }
         val free = runCatching { Files.getFileStore(storage.dataDir).usableSpace }.getOrDefault(Long.MAX_VALUE)
         if (free < needed + ZipLimits.FREE_SPACE_RESERVE) {
-            throw ImportRejected(Issue(null, "Nicht genug freier Speicher für den Import."))
+            throw ImportRejected(Issue(null, s.zNoSpace))
         }
     }
 

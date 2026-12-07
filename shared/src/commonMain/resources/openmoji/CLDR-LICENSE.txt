@@ -1,5 +1,6 @@
-Die deutschen Suchbegriffe in index.tsv (fünfte Spalte) stammen aus den Unicode-CLDR-Annotationen
-(cldr-json 49.0.0, Pakete cldr-annotations-full und cldr-annotations-derived-full, Sprache de),
+Die deutschen Suchbegriffe in index.tsv (fünfte Spalte) und die englischen (sechste Spalte) stammen aus den
+Unicode-CLDR-Annotationen (cldr-json 49.0.0, Pakete cldr-annotations-full und cldr-annotations-derived-full,
+Sprachen de und en),
 https://github.com/unicode-org/cldr-json. Sie wurden inhaltlich unverändert übernommen und je Emoji in einer Zeile zusammengefasst.
 Es gilt die folgende Lizenz:
 

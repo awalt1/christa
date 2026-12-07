@@ -9,6 +9,8 @@ import io.github.awalt1.christa.content.SentencePath
 import io.github.awalt1.christa.content.TapResult
 import io.github.awalt1.christa.content.TileTree
 import io.github.awalt1.christa.content.VisibleTile
+import io.github.awalt1.christa.i18n.Language
+import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.platform.AppServices
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
@@ -51,6 +53,13 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
     var loadWarnings by mutableStateOf<List<Issue>>(emptyList())
         private set
 
+    /** Erster Start ohne gewählte Sprache: Die Sprachwahl wird gezeigt, bevor es losgeht (ADR 0025). */
+    var needsLanguageChoice by mutableStateOf(false)
+        private set
+
+    /** Texte der eingestellten Sprache (ADR 0025). */
+    val strings: Strings get() = settings.effectiveLanguage.strings
+
     /** Kennung des zuletzt ausgelösten Elements, für das Aufleuchten (ADR 0012). */
     var flashKey by mutableStateOf<String?>(null)
         private set
@@ -68,9 +77,34 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
                 history = s.history
                 brokenContentKept = s.brokenContentKept
                 loadWarnings = s.warnings
+                needsLanguageChoice = s.firstStart && s.settings.language == null
             }
+            runCatching { services.speech.setLanguage(settings.effectiveLanguage) }
             loaded = true
         }
+    }
+
+    /**
+     * Sprachwahl beim ersten Start: Sprache speichern und, falls nötig, den Standardinhalt dieser Sprache einspielen.
+     * Eingespielt wurde beim Laden der Standardinhalt der Vorgabesprache, es gibt noch keine eigenen Inhalte (ADR 0025).
+     */
+    fun chooseInitialLanguage(language: Language) {
+        val installed = settings.effectiveLanguage
+        setLanguage(language)
+        if (language == installed) {
+            needsLanguageChoice = false
+            return
+        }
+        scope.launch {
+            runCatching { services.storage.restoreDefaultContent(language) }.onSuccess { applyContent(it) }
+            needsLanguageChoice = false
+        }
+    }
+
+    /** Sprache der Bedienung und der Sprachausgabe ändern; der Inhalt bleibt unverändert (ADR 0025). */
+    fun setLanguage(language: Language) {
+        updateSettings(settings.copy(language = language))
+        runCatching { services.speech.setLanguage(language) }
     }
 
     private fun applyContent(c: Content) {
@@ -164,8 +198,8 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
 
     // ---- Panel ----
 
-    fun yes() = speakSentence("Ja.", addToHistory = false)
-    fun no() = speakSentence("Nein.", addToHistory = false)
+    fun yes() = speakSentence(strings.spokenYes, addToHistory = false)
+    fun no() = speakSentence(strings.spokenNo, addToHistory = false)
 
     fun bell() {
         runCatching { services.sounds.bell() }
@@ -176,8 +210,9 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
         if (services.sounds.emergencyActive.value) {
             runCatching { services.sounds.stopEmergency() }
         } else {
-            speak(settings.emergencySentence)
-            lastSentence = settings.emergencySentence
+            val sentence = settings.effectiveEmergencySentence
+            speak(sentence)
+            lastSentence = sentence
             runCatching { services.sounds.startEmergency() }
         }
     }

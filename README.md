@@ -21,12 +21,15 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
   YAML export/import (English keys) for backup and editing on a PC.
 - **Simple distribution:** install the APK directly (USB/ADB or a local file). The app can optionally check
   GitHub Releases for updates. No app store required.
-- **German first:** the user interface and the default vocabulary are in German.
+- **German and English:** the language is chosen on first start (and can be changed in the options). It covers the
+  user interface, the fixed sentences and the speech output. The default vocabulary is maintained in German and
+  comes with an English translation.
 
 ## Target platform
 
 - Android 10 (API 29) and later, optimized for 10" tablets. The reference device is a Lenovo Yoga Smart Tab (YT-X705F).
-- Speech output uses Android's built-in text-to-speech engine with an offline German voice.
+- Speech output uses Android's built-in text-to-speech engine with an offline voice for the chosen language
+  (German or English).
 - Planned tech stack: Kotlin Multiplatform with Compose Multiplatform (Android and Desktop targets, iOS possible later;
   decided in an ADR).
 
@@ -51,7 +54,7 @@ christa is free software, licensed under the [GNU General Public License v3.0](L
   licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   The graphics were resized to 160 × 160 px; only emojis from the Unicode standard are included.
   See [`shared/src/commonMain/resources/openmoji/LICENSE.txt`](shared/src/commonMain/resources/openmoji/LICENSE.txt).
-- **German emoji search terms:** [Unicode CLDR](https://cldr.unicode.org) annotations (CLDR 49),
+- **German and English emoji search terms:** [Unicode CLDR](https://cldr.unicode.org) annotations (CLDR 49),
   licensed under the [Unicode License v3](https://www.unicode.org/license.txt).
   See [`shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt`](shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt).
 
@@ -61,4 +64,4 @@ The scripts used to generate these resources are in [`tools/openmoji/`](tools/op
 
 *Keywords: AAC, augmentative and alternative communication, Unterstützte Kommunikation, UK, talker,
 communication board, Kommunikationstafel, speech-generating device, text-to-speech, accessibility, assistive technology,
-motor impairment, Android, tablet, offline, German.*
+motor impairment, Android, tablet, offline, German, English.*

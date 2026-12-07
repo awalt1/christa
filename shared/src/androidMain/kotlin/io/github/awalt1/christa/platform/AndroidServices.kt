@@ -16,6 +16,7 @@ import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import io.github.awalt1.christa.audio.Tones
+import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.storage.AtomicFiles
 import io.github.awalt1.christa.storage.CrashLog
 import io.github.awalt1.christa.storage.DataLayout
@@ -43,7 +44,7 @@ import kotlin.system.exitProcess
 class AndroidServices(activity: ComponentActivity) {
     private val ctx: Context = activity.applicationContext
     private val dataDir = ctx.filesDir.toPath()
-    private val storage = FileAppStorage(dataDir, DefaultContent::yaml)
+    private val storage = FileAppStorage(dataDir, defaultContentYaml = { DefaultContent.yaml(it) })
     private val speech = AndroidSpeech(ctx)
     private val sounds = AndroidSounds(ctx, File(ctx.filesDir, VOLUME_RESTORE))
     private val dialogs = AndroidFileDialogs(activity)
@@ -91,11 +92,20 @@ class AndroidServices(activity: ComponentActivity) {
     }
 }
 
-/** Android-TextToSpeech mit deutscher Stimme. Initialisierung asynchron, Kacheln sind sofort bedienbar (ADR 0014). */
+/**
+ * Android-TextToSpeech mit der Stimme der eingestellten Sprache (ADR 0025).
+ * Initialisierung asynchron, Kacheln sind sofort bedienbar (ADR 0014).
+ */
 class AndroidSpeech(ctx: Context) : Speech {
     private val _state = MutableStateFlow(SpeechState.INITIALIZING)
     override val state: StateFlow<SpeechState> = _state
     private var tts: TextToSpeech? = null
+
+    @Volatile
+    private var ready = false
+
+    @Volatile
+    private var language: Language = Language.DEFAULT
 
     init {
         tts = runCatching {
@@ -104,17 +114,32 @@ class AndroidSpeech(ctx: Context) : Speech {
                     _state.value = SpeechState.UNAVAILABLE
                     return@TextToSpeech
                 }
-                val r = runCatching { tts?.setLanguage(Locale.GERMANY) }.getOrNull()
-                _state.value = if (r == null || r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    SpeechState.UNAVAILABLE
-                } else {
-                    SpeechState.READY
-                }
+                ready = true
+                applyLanguage()
             }
         }.getOrElse {
             _state.value = SpeechState.UNAVAILABLE
             null
         }
+    }
+
+    override fun setLanguage(language: Language) {
+        this.language = language
+        if (ready) applyLanguage()
+    }
+
+    /** Erste verfügbare Stimme der Sprache, z. B. für Englisch erst britisch, dann amerikanisch. */
+    private fun applyLanguage() {
+        val t = tts ?: return
+        val candidates = when (language) {
+            Language.DE -> listOf(Locale.GERMANY, Locale.GERMAN)
+            Language.EN -> listOf(Locale.UK, Locale.US, Locale.ENGLISH)
+        }
+        val ok = candidates.any { locale ->
+            val r = runCatching { t.setLanguage(locale) }.getOrNull()
+            r != null && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+        }
+        _state.value = if (ok) SpeechState.READY else SpeechState.UNAVAILABLE
     }
 
     override fun speak(text: String, rate: Float) {

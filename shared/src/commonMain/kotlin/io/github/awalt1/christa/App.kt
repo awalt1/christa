@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import io.github.awalt1.christa.platform.AppServices
+import io.github.awalt1.christa.ui.LanguageScreen
 import io.github.awalt1.christa.ui.Look
 import io.github.awalt1.christa.ui.MainScreen
 import io.github.awalt1.christa.ui.options.OptionsScreen
@@ -23,8 +24,10 @@ fun App(services: AppServices) {
         Box(Modifier.fillMaxSize().background(Look.background)) {
             // Bis der Inhalt geladen ist, bleibt die Fläche ruhig und leer, ohne Ladedialog.
             if (controller.loaded) {
-                when (controller.screen) {
-                    Screen.OPTIONS -> OptionsScreen(controller)
+                when {
+                    // Erster Start: erst die Sprache wählen (ADR 0025).
+                    controller.needsLanguageChoice -> LanguageScreen(controller)
+                    controller.screen == Screen.OPTIONS -> OptionsScreen(controller)
                     else -> MainScreen(controller)
                 }
             }

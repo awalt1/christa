@@ -1,6 +1,7 @@
 package io.github.awalt1.christa.storage
 
 import io.github.awalt1.christa.content.Content
+import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.platform.ContentExchange
 import io.github.awalt1.christa.platform.ImportPreview
 import kotlinx.coroutines.Dispatchers
@@ -27,13 +28,13 @@ class JvmContentExchange(
     private val appVersion: String,
     private val now: () -> java.time.Instant = { java.time.Instant.now() },
 ) : ContentExchange {
-    override suspend fun pickAndPrepareImport(): ImportPreview? {
+    override suspend fun pickAndPrepareImport(s: Strings): ImportPreview? {
         val file = dialogs.openZip() ?: return null
-        return withContext(Dispatchers.IO) { file.open().use { packages.prepare(it, file.name) } }
+        return withContext(Dispatchers.IO) { file.open().use { packages.prepare(it, file.name, s) } }
     }
 
-    override suspend fun commitImport(preview: ImportPreview): Content =
-        withContext(Dispatchers.IO) { packages.commit(preview.token) }
+    override suspend fun commitImport(preview: ImportPreview, s: Strings): Content =
+        withContext(Dispatchers.IO) { packages.commit(preview.token, s) }
 
     override suspend fun discardImport(preview: ImportPreview) =
         withContext(Dispatchers.IO) { packages.discard(preview.token) }

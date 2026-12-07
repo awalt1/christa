@@ -1,6 +1,7 @@
 package io.github.awalt1.christa.platform
 
 import io.github.awalt1.christa.audio.Tones
+import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.storage.CrashLog
 import io.github.awalt1.christa.storage.DefaultContent
 import io.github.awalt1.christa.storage.FileAppStorage
@@ -40,7 +41,7 @@ object DesktopServices {
         val dir = dataDir()
         Files.createDirectories(dir)
         CrashLog.install(dir.resolve(io.github.awalt1.christa.storage.DataLayout.CRASH_LOG)) { /* Desktop: kein Neustart */ }
-        val storage = FileAppStorage(dir, DefaultContent::yaml)
+        val storage = FileAppStorage(dir, defaultContentYaml = { DefaultContent.yaml(it) })
         return AppServices(
             storage = storage,
             exchange = JvmContentExchange(ZipPackages(storage), DesktopFileDialogs, appVersion),
@@ -63,6 +64,13 @@ class DesktopSpeech : Speech {
     override val state: StateFlow<SpeechState> = _state
     private var current: Process? = null
 
+    @Volatile
+    private var language: Language = Language.DEFAULT
+
+    override fun setLanguage(language: Language) {
+        this.language = language
+    }
+
     override fun speak(text: String, rate: Float) {
         if (!windows) return
         stop()
@@ -70,7 +78,7 @@ class DesktopSpeech : Speech {
         val script = "[Console]::InputEncoding=[Text.Encoding]::UTF8;" +
             "Add-Type -AssemblyName System.Speech;" +
             "\$s=New-Object System.Speech.Synthesis.SpeechSynthesizer;" +
-            "\$v=\$s.GetInstalledVoices()|?{\$_.VoiceInfo.Culture.Name -like 'de*'}|select -First 1;" +
+            "\$v=\$s.GetInstalledVoices()|?{\$_.VoiceInfo.Culture.Name -like '${language.code}*'}|select -First 1;" +
             "if(\$v){\$s.SelectVoice(\$v.VoiceInfo.Name)};" +
             "\$s.Rate=$sapiRate;\$s.Speak([Console]::In.ReadToEnd())"
         try {
