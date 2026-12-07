@@ -48,7 +48,7 @@ object Emoji {
     fun hexcode(emoji: String, keepVariationSelector: Boolean = false): String =
         codePoints(emoji)
             .filter { keepVariationSelector || it != 0xFE0F }
-            .joinToString("-") { it.toString(16).uppercase() }
+            .joinToString("-") { it.toString(16).uppercase().padStart(4, '0') }
 
     private fun isRegional(cp: Int) = cp in 0x1F1E6..0x1F1FF
 

@@ -18,6 +18,7 @@ class SaveTarget(val name: String, val open: () -> OutputStream)
 interface PlatformFileDialogs {
     suspend fun openZip(): PickedFile?
     suspend fun createZip(suggestedName: String): SaveTarget?
+    suspend fun openImage(): PickedFile?
 }
 
 class JvmContentExchange(
@@ -47,4 +48,26 @@ class JvmContentExchange(
         }
         return target.name
     }
+
+    override suspend fun pickImage(): ByteArray? {
+        val file = dialogs.openImage() ?: return null
+        return withContext(Dispatchers.IO) {
+            runCatching { file.open().use { readLimited(it, ZipLimits.MAX_ENTRY_BYTES) } }.getOrNull()
+        }
+    }
+}
+
+/** Liest höchstens [limit] Bytes (InputStream.readNBytes gibt es auf Android erst ab API 33). */
+internal fun readLimited(input: java.io.InputStream, limit: Long): ByteArray? {
+    val out = java.io.ByteArrayOutputStream()
+    val buf = ByteArray(64 * 1024)
+    var total = 0L
+    while (true) {
+        val n = input.read(buf)
+        if (n < 0) break
+        total += n
+        if (total > limit) return null
+        out.write(buf, 0, n)
+    }
+    return out.toByteArray()
 }

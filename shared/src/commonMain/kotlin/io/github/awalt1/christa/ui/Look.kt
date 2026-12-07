@@ -1,0 +1,45 @@
+package io.github.awalt1.christa.ui
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Maße und Farben an einer Stelle, damit sie sich nach dem Test auf dem Tablet leicht nachjustieren lassen
+ * (CLAUDE.md, ADR 0013, 0020). Auf dem Zieltablet entspricht 1 cm etwa 63 dp.
+ */
+object Look {
+    // Zonen (ADR 0013)
+    val headerHeight = 108.dp          // ~2,7 cm
+    val headerButtonWidth = 132.dp     // „Nochmal sagen“, „Zurück“: Klickfläche größer als das Symbol
+    val gearWidth = 64.dp              // Zahnrad: klein, nur für Bezugspersonen
+    val panelWidth = 184.dp            // ~3 cm
+    val panelCollapsedWidth = 50.dp    // ~0,8 cm
+    val pagingWidth = 128.dp
+    val gap = 12.dp
+
+    // Kacheln (ADR 0020)
+    val tileBorder = 8.dp
+    val tileCorner = 14.dp
+    val tileLabelMax = 28.sp
+    val tileLabelMin = 14.sp
+
+    // Kopfleiste
+    val sentenceMax = 40.sp
+    val sentenceMin = 18.sp
+
+    // Farben
+    val background = Color(0xFFE6EAED)
+    val surface = Color(0xFFFFFFFF)
+    val text = Color(0xFF1B1B1B)
+    val textMuted = Color(0xFF6B7378)
+    val defaultTileColor = Color(0xFF90A4AE)
+    val flash = Color(0xFFFFF59D)
+    val buttonBorder = Color(0xFFB0BEC5)
+    val emergency = Color(0xFFC62828)  // Rot bleibt dem Notfall vorbehalten (ADR 0020)
+    val emergencyActive = Color(0xFFFF5252)
+    val disabled = Color(0xFFCFD8DC)
+
+    /** Dauer des Aufleuchtens nach dem Antippen (ADR 0012). */
+    const val FLASH_MS = 350
+}

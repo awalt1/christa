@@ -41,7 +41,7 @@ object AtomicFiles {
     fun deleteRecursively(p: Path) {
         if (!p.exists()) return
         if (p.isDirectory()) {
-            Files.list(p).use { s -> s.toList() }.forEach { deleteRecursively(it) }
+            Files.list(p).use { s -> s.iterator().asSequence().toList() }.forEach { deleteRecursively(it) }
         }
         Files.deleteIfExists(p)
     }
@@ -49,7 +49,7 @@ object AtomicFiles {
     /** Kopiert einen Ordner rekursiv. */
     fun copyDirectory(from: Path, to: Path) {
         Files.walk(from).use { stream ->
-            for (src in stream.toList()) {
+            for (src in stream.iterator().asSequence().toList()) {
                 val dst = to.resolve(from.relativize(src).toString())
                 if (src.isDirectory()) Files.createDirectories(dst) else {
                     Files.createDirectories(dst.parent)

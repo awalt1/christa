@@ -1,0 +1,26 @@
+OpenMoji – Emoji-Grafiken in diesem Ordner
+===========================================
+
+Alle PNG-Dateien in diesem Ordner stammen von OpenMoji, dem Open-Source-Emoji-Projekt
+der HfG Schwäbisch Gmünd und der OpenMoji-Mitwirkenden.
+
+  Quelle:  OpenMoji 17.0.0, https://openmoji.org
+           https://github.com/hfg-gmuend/openmoji (Release-Datei openmoji-618x618-color.zip)
+  Lizenz:  Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International
+           (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+
+Änderungen: Die Grafiken wurden von 618 x 618 px auf 160 x 160 px verkleinert.
+Übernommen wurden nur Emojis aus dem Unicode-Standard, ohne die OpenMoji-Zusatzmotive.
+Die Dateinamen entsprechen den OpenMoji-Hexcodes. Die verkleinerten Grafiken stehen
+weiterhin unter CC BY-SA 4.0.
+
+Gruppe und Untergruppe in index.tsv stammen aus openmoji.json (OpenMoji 17.0.0).
+Die deutschen Suchbegriffe in index.tsv stammen aus Unicode CLDR, siehe CLDR-LICENSE.txt.
+
+Erzeugt mit den Werkzeugen in tools/openmoji/ des christa-Repositorys.
+
+---
+
+OpenMoji graphics in this folder: OpenMoji 17.0.0 (https://openmoji.org),
+licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Modifications: resized from 618 x 618 px to 160 x 160 px; only Unicode emojis included.

@@ -45,6 +45,18 @@ Copyright (C) 2026 awalt1
 
 christa is free software, licensed under the [GNU General Public License v3.0](LICENSE).
 
+## Third-party assets
+
+- **Emoji graphics:** [OpenMoji](https://openmoji.org) 17.0.0, the open-source emoji and icon project,
+  licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  The graphics were resized to 160 × 160 px; only emojis from the Unicode standard are included.
+  See [`shared/src/commonMain/resources/openmoji/LICENSE.txt`](shared/src/commonMain/resources/openmoji/LICENSE.txt).
+- **German emoji search terms:** [Unicode CLDR](https://cldr.unicode.org) annotations (CLDR 49),
+  licensed under the [Unicode License v3](https://www.unicode.org/license.txt).
+  See [`shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt`](shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt).
+
+The scripts used to generate these resources are in [`tools/openmoji/`](tools/openmoji/README.md).
+
 ---
 
 *Keywords: AAC, augmentative and alternative communication, Unterstützte Kommunikation, UK, talker,

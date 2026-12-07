@@ -77,6 +77,9 @@ interface ContentExchange {
 
     /** Datei wählen und den aktuellen Stand exportieren. Liefert den Dateinamen oder `null` bei Abbruch. */
     suspend fun pickAndExport(content: Content): String?
+
+    /** Ein Bild (JPEG oder PNG) wählen, z. B. ein Foto für eine Person. `null` bei Abbruch. */
+    suspend fun pickImage(): ByteArray?
 }
 
 /** Zustand der Sprachausgabe (ADR 0014). */
@@ -103,6 +106,9 @@ interface Sounds {
 interface ImageLoader {
     suspend fun loadContentImage(path: String, maxPx: Int): ImageBitmap?
     suspend fun loadEmoji(emoji: String, maxPx: Int): ImageBitmap?
+
+    /** Nach Import oder Editor: gespeicherte Bilder neu laden (Dateinamen können wiederverwendet werden). */
+    fun clearContentImages()
 }
 
 interface Device {

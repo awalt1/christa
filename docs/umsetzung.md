@@ -26,11 +26,11 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 3. Oberfläche
 
-- [ ] Bildschirmaufbau: Kopfleiste, ein- und ausklappbares Panel, Kachelraster, Blättern rechts (ADR 0013)
-- [ ] Kacheln: helle Fläche, farbiger Rand, Motiv, Beschriftung mit „…“ (ADR 0018, 0020)
-- [ ] Auslösung beim Berühren mit Sperrzeit, Aufleuchten, Klick-Ton (ADR 0012)
-- [ ] Verlauf und „Nochmal sagen“, Rückkehr zur Startseite nach dem Satz
-- [ ] Zugang zu den Optionen: Zahnrad etwa 3 Sekunden halten
+- [x] Bildschirmaufbau: Kopfleiste, ein- und ausklappbares Panel, Kachelraster, Blättern rechts (ADR 0013)
+- [x] Kacheln: helle Fläche, farbiger Rand, Motiv, Beschriftung mit „…“ (ADR 0018, 0020)
+- [x] Auslösung beim Berühren mit Sperrzeit, Aufleuchten, Klick-Ton (ADR 0012)
+- [x] Verlauf und „Nochmal sagen“, Rückkehr zur Startseite nach dem Satz
+- [x] Zugang zu den Optionen: Zahnrad etwa 3 Sekunden halten
 
 ## 4. Plattformfunktionen
 
@@ -38,15 +38,15 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [ ] Klingel (Gong mit Gerätelautstärke) und Notfall (lautes Signal, fester Satz, Lautstärke anheben und sicher
   zurücksetzen)
 - [ ] Display bleibt an, Absturzprotokoll und Neustart (ADR 0014)
-- [ ] Bilder laden in Zielgröße, Platzhalter bei Fehlern
-- [ ] Emojis mit OpenMoji-Grafiken zeichnen (ADR 0008)
+- [x] Bilder laden in Zielgröße, Platzhalter bei Fehlern
+- [x] Emojis mit OpenMoji-Grafiken zeichnen (ADR 0008)
 
 ## 5. Optionen (Admin-Bereich)
 
-- [ ] Einstellungen: Teilschritte, Sperrzeit, Kachelgröße, Klick-Ton, Vibration
-- [ ] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
-- [ ] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
-- [ ] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
+- [x] Einstellungen: Teilschritte, Sperrzeit, Kachelgröße, Klick-Ton, Vibration
+- [x] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
+- [~] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
+- [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
 - [ ] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
 - [ ] Update über GitHub Releases (ADR 0010)
 

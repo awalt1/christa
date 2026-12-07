@@ -1,27 +1,32 @@
 package io.github.awalt1.christa
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import io.github.awalt1.christa.platform.AppServices
+import io.github.awalt1.christa.ui.Look
+import io.github.awalt1.christa.ui.MainScreen
+import io.github.awalt1.christa.ui.options.OptionsScreen
 
 /** Einstiegspunkt der Oberfläche, gemeinsam für Android und Desktop. */
 @Composable
-fun App() {
-    MaterialTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text("christa", style = MaterialTheme.typography.displayLarge)
-                Text("Grundgerüst läuft (${platformName()})", style = MaterialTheme.typography.titleLarge)
+fun App(services: AppServices) {
+    val scope = rememberCoroutineScope()
+    val controller = remember { AppController(services, scope).also { it.start() } }
+    MaterialTheme(colorScheme = lightColorScheme()) {
+        Box(Modifier.fillMaxSize().background(Look.background)) {
+            // Bis der Inhalt geladen ist, bleibt die Fläche ruhig und leer, ohne Ladedialog.
+            if (controller.loaded) {
+                when (controller.screen) {
+                    Screen.OPTIONS -> OptionsScreen(controller)
+                    else -> MainScreen(controller)
+                }
             }
         }
     }

@@ -142,7 +142,7 @@ class ZipPackages(private val storage: FileAppStorage) {
      */
     private fun findRoot(raw: Path): Path {
         if (raw.resolve(DataLayout.CONTENT_YAML).isRegularFile()) return raw
-        val dirs = Files.list(raw).use { s -> s.toList() }.filter { it.isDirectory() && it.name != "__MACOSX" }
+        val dirs = Files.list(raw).use { s -> s.iterator().asSequence().toList() }.filter { it.isDirectory() && it.name != "__MACOSX" }
         val candidates = dirs.filter { it.resolve(DataLayout.CONTENT_YAML).isRegularFile() }
         if (candidates.size == 1) return candidates[0]
         throw ImportRejected(Issue(null, "Im Paket fehlt die Datei content.yaml."))
@@ -155,7 +155,7 @@ class ZipPackages(private val storage: FileAppStorage) {
     private fun buildImages(content: Content, root: Path, out: Path, warnings: MutableList<Issue>): Content {
         Files.createDirectories(out)
         val allFiles: List<String> = Files.walk(root).use { s ->
-            s.toList().filter { it.isRegularFile() }.map { root.relativize(it).toString().replace('\\', '/') }
+            s.iterator().asSequence().toList().filter { it.isRegularFile() }.map { root.relativize(it).toString().replace('\\', '/') }
         }
         val byLower = allFiles.groupBy { it.lowercase() }
         val exact = allFiles.toHashSet()
@@ -200,7 +200,7 @@ class ZipPackages(private val storage: FileAppStorage) {
     }
 
     private fun checkFreeSpace(out: Path) {
-        val needed = Files.walk(out).use { s -> s.toList().filter { it.isRegularFile() }.sumOf { Files.size(it) } }
+        val needed = Files.walk(out).use { s -> s.iterator().asSequence().toList().filter { it.isRegularFile() }.sumOf { Files.size(it) } }
         val free = runCatching { Files.getFileStore(storage.dataDir).usableSpace }.getOrDefault(Long.MAX_VALUE)
         if (free < needed + ZipLimits.FREE_SPACE_RESERVE) {
             throw ImportRejected(Issue(null, "Nicht genug freier Speicher für den Import."))

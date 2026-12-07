@@ -179,7 +179,7 @@ class FileAppStorage(
         val dir = contentDir.resolve(DataLayout.IMAGES)
         if (!dir.isDirectory()) return@withContext
         val used = content.imagePaths()
-        Files.walk(dir).use { s -> s.toList() }
+        Files.walk(dir).use { s -> s.iterator().asSequence().toList() }
             .filter { it.isRegularFile() }
             .forEach { f ->
                 val rel = contentDir.relativize(f).toString().replace('\\', '/')

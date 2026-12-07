@@ -171,6 +171,8 @@ class ContentParserTest {
         assertEquals(1, Emoji.split("1️⃣").emojis.size)
         assertTrue(Emoji.split("Tee").hadOtherText)
         assertEquals("1F37D", Emoji.hexcode("🍽️"))
+        assertEquals("0031-20E3", Emoji.hexcode("1️⃣"))
+        assertEquals("0031-FE0F-20E3", Emoji.hexcode("1️⃣", keepVariationSelector = true))
         assertEquals("1F468-200D-1F469-200D-1F467", Emoji.hexcode("👨‍👩‍👧"))
     }
 }
