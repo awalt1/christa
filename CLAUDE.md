@@ -155,9 +155,11 @@ Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Androi
 
 ## Nächste Schritte
 
-1. Kern bauen: Datenmodell, YAML einlesen und prüfen, Kachelraster, Pfad und Satz, Sprachausgabe.
-   Dazu ein kleines, erfundenes Testpaket.
-2. Standardinhalt: Entwurf ([`docs/standardinhalt.md`](docs/standardinhalt.md)) als Paket (YAML) anlegen.
+Kern, Standardinhalt, Oberfläche, Optionen und Android-Anbindung sind gebaut, der Stand steht in
+[`docs/umsetzung.md`](docs/umsetzung.md) samt offenen Fragen.
+
+1. Offene Fragen in `docs/umsetzung.md` klären, ADR 0024 entscheiden.
+2. Erstes Release `v0.1.0` bauen, signieren und veröffentlichen (Release-Skript), damit das Update getestet werden kann.
 3. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
 
 Die Geräteprüfung ist erledigt: Die deutsche Offline-Stimme ist für den Anfang gut genug, USB-Debugging ist
