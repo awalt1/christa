@@ -18,7 +18,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 2. Speicher und Austausch (JVM, gemeinsam für Android und Desktop)
 
-- [ ] Datenordner je Plattform (`expect`/`actual`), Aufbau nach ADR 0011/0022
+- [x] Datenordner je Plattform (`expect`/`actual`), Aufbau nach ADR 0011/0022
 - [x] Atomares Schreiben einzelner Dateien, Ordner-Austausch `content.new/` → `content/` mit Wiederherstellung
 - [x] Erststart mit Standardinhalt, defekte Dateien beiseitelegen (`.broken`), ADR 0014
 - [x] Einstellungen (`settings.yaml`) und Verlauf (`history.yaml`, 50 Einträge, im Hintergrund schreiben)
@@ -34,10 +34,10 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 4. Plattformfunktionen
 
-- [ ] Sprachausgabe: Android `TextToSpeech`, Desktop-Ersatz; Ausfall ohne Dialog, Symbol in der Kopfleiste (ADR 0014)
-- [ ] Klingel (Gong mit Gerätelautstärke) und Notfall (lautes Signal, fester Satz, Lautstärke anheben und sicher
+- [x] Sprachausgabe: Android `TextToSpeech`, Desktop-Ersatz; Ausfall ohne Dialog, Symbol in der Kopfleiste (ADR 0014)
+- [x] Klingel (Gong mit Gerätelautstärke) und Notfall (lautes Signal, fester Satz, Lautstärke anheben und sicher
   zurücksetzen)
-- [ ] Display bleibt an, Absturzprotokoll und Neustart (ADR 0014)
+- [x] Display bleibt an, Absturzprotokoll und Neustart (ADR 0014)
 - [x] Bilder laden in Zielgröße, Platzhalter bei Fehlern
 - [x] Emojis mit OpenMoji-Grafiken zeichnen (ADR 0008)
 
@@ -45,7 +45,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 - [x] Einstellungen: Teilschritte, Sperrzeit, Kachelgröße, Klick-Ton, Vibration
 - [x] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
-- [~] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
+- [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
 - [ ] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
 - [ ] Update über GitHub Releases (ADR 0010)

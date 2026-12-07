@@ -29,6 +29,10 @@ kotlin {
             api(libs.kotlinx.coroutines.core)
             implementation(libs.kaml)
         }
+        androidMain.dependencies {
+            // Dateiauswahl über den System-Dialog (registerForActivityResult), bereits Teil der App.
+            implementation(libs.androidx.activity.compose)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }

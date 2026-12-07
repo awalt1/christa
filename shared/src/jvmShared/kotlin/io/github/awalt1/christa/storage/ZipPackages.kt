@@ -100,6 +100,7 @@ class ZipPackages(private val storage: FileAppStorage) {
     fun discard(token: String) {
         prepared.remove(token)
         runCatching { AtomicFiles.deleteRecursively(tmpRoot.resolve(token)) }
+        if (prepared.isEmpty()) runCatching { Files.deleteIfExists(tmpRoot) }
     }
 
     /** Entpackt mit Zip-Slip-Schutz und Größengrenzen. Verbotene Pfade lehnen das ganze Paket ab. */

@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Kurze Vibration beim Antippen (ADR 0012). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Sprachausgabe: Android 11+ verlangt die Angabe, dass die App TTS-Dienste nutzt. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <!-- allowBackup=false: keine Cloud-Sicherung (ADR 0011). -->
     <application
         android:allowBackup="false"
@@ -8,9 +18,11 @@
         android:supportsRtl="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
-        <!-- Fest im Querformat, keine automatische Drehung (ADR 0005). -->
+        <!-- Fest im Querformat, keine automatische Drehung (ADR 0005).
+             configChanges: Die Activity wird bei diesen Änderungen nicht neu aufgebaut, der Pfad bleibt erhalten. -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density|fontScale"
             android:exported="true"
             android:screenOrientation="landscape">
             <intent-filter>
