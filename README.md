@@ -6,8 +6,8 @@ christa helps people who can no longer speak reliably, and who have limited fine
 The user picks a statement from a shallow grid of large picture-and-text tiles, and the tablet speaks it aloud.
 As a rule, a complete sentence is reachable within 2–3 taps (more in rare, special cases).
 
-> **Status: early development.** The concept is settled in the architecture decision records; the app itself is being
-> built now and is not usable yet. See [Documentation](#documentation) for the current state.
+> **Status: early testing.** The first release (`v0.1.0`) is available and is now being tested on the target device.
+> Expect changes. See [Documentation](#documentation) for the current state.
 
 ## Goals
 
@@ -18,9 +18,10 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 - **100 % offline:** content, images, settings and speech output stay on the device. No backend, no account, no tracking.
 - **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet.
   Family members, friends and pets are set up once and appear automatically wherever a sentence needs them.
-  YAML export/import (English keys) for backup and editing on a PC.
-- **Simple distribution:** install the APK directly (USB/ADB or a local file). The app can optionally check
-  GitHub Releases for updates. No app store required.
+  ZIP export/import (YAML with English keys, plus images) for backup and editing on a PC
+  ([guide, German](docs/inhalt-pflegen.md)).
+- **Simple distribution:** install the APK directly from GitHub Releases. The app can check GitHub Releases for
+  updates on request. No app store required.
 - **German and English:** the language is chosen on first start (and can be changed in the options). It covers the
   user interface, the fixed sentences and the speech output. The default vocabulary is maintained in German and
   comes with an English translation.
@@ -30,8 +31,31 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 - Android 10 (API 29) and later, optimized for 10" tablets. The reference device is a Lenovo Yoga Smart Tab (YT-X705F).
 - Speech output uses Android's built-in text-to-speech engine with an offline voice for the chosen language
   (German or English).
-- Planned tech stack: Kotlin Multiplatform with Compose Multiplatform (Android and Desktop targets, iOS possible later;
+- Tech stack: Kotlin Multiplatform with Compose Multiplatform (Android and Desktop targets, iOS possible later;
   decided in an ADR).
+
+## Installation
+
+christa is not in an app store. It is installed directly from an APK file.
+
+1. On the tablet, open [github.com/awalt1/christa/releases](https://github.com/awalt1/christa/releases) in the browser.
+2. Under **Assets** of the latest release, tap `christa-X.Y.Z.apk` to download it.
+   (Alternatively, download it on a PC and copy it to the tablet's `Download` folder via USB cable.)
+3. Open the downloaded file. On the first install, Android asks whether the browser (or file manager) may
+   **install unknown apps**: allow it, go back and tap **Install**.
+4. Start christa and choose the language. The app comes with a generic default vocabulary and works fully offline.
+5. Make sure an offline voice for the chosen language is installed (Android settings, *Text-to-speech output*;
+   the exact path depends on the device).
+
+**Options (admin mode):** press and hold the gear icon for about 3 seconds. There you can adjust the tile size and
+touch settings, set up people and pets, edit tiles, and import or export the content.
+
+**Updates:** in the options, open *About* > *Check for updates* (needs Wi-Fi briefly). The app downloads the new APK
+and hands it to Android's install dialog; content and settings are kept. On the first update, Android asks once
+whether christa may install apps: allow it. Exporting the content beforehand is still a good idea.
+
+**Editing content on a PC:** export the content as a ZIP package, edit `content.yaml` and the images, and import the
+package again. Step-by-step guide and format reference (German): [`docs/inhalt-pflegen.md`](docs/inhalt-pflegen.md).
 
 ## Documentation
 
@@ -39,6 +63,7 @@ The project documentation is written in German:
 
 - [`CLAUDE.md`](CLAUDE.md): project overview, constraints and open questions
 - [`docs/projektbeschreibung.md`](docs/projektbeschreibung.md): the original project description
+- [`docs/inhalt-pflegen.md`](docs/inhalt-pflegen.md): editing content on a PC (export, YAML format, import)
 - [`docs/standardinhalt.md`](docs/standardinhalt.md): structure and vocabulary of the default content (draft)
 - [`docs/adr/`](docs/adr/README.md): architecture decision records
 
