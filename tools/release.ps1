@@ -6,10 +6,13 @@
   Ablauf:
     1. Prüft: sauberer Arbeitsstand auf main, alles gepusht, gh angemeldet, Tag noch frei,
        versionCode größer als beim letzten Release.
-    2. Führt die Tests aus und baut das Release-APK (signiert mit dem einen Schlüssel aus
+    2. Stoppt die Gradle-Daemons, löscht androidApp/build (OneDrive sperrt dort sonst gern Dateien),
+       führt die Tests aus und baut das Release-APK (signiert mit dem einen Schlüssel aus
        ~/.gradle/gradle.properties).
     3. Prüft die Signatur mit apksigner und legt das APK als dist/christa-X.Y.Z.apk ab.
-    4. Nach Rückfrage: Tag vX.Y.Z setzen und pushen, GitHub-Release mit dem APK anlegen.
+    4. Nach Rückfrage (oder sofort mit -Yes): Tag vX.Y.Z setzen und pushen, GitHub-Release mit dem APK
+       anlegen. Die Beschreibung geht immer als Datei an gh (--notes-file), damit Anführungszeichen und
+       Umlaute unter Windows PowerShell 5.1 heil ankommen.
 
   Version und versionCode stehen in androidApp/build.gradle.kts (versionName, versionCode).
   Vor einem Release beide erhöhen und committen.
@@ -20,13 +23,22 @@
 .PARAMETER Notes
   Text für die Release-Beschreibung (sonst ein kurzer Standardtext).
 
+.PARAMETER NotesFile
+  Datei mit der Release-Beschreibung (Markdown, UTF-8). Hat Vorrang vor -Notes.
+
+.PARAMETER Yes
+  Ohne Rückfrage veröffentlichen, z. B. wenn das Skript ohne Terminal läuft.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\release.ps1 -DryRun
   powershell -ExecutionPolicy Bypass -File tools\release.ps1 -Notes "Erste Version für den Test auf dem Tablet."
+  powershell -ExecutionPolicy Bypass -File tools\release.ps1 -NotesFile notes.md -Yes
 #>
 param(
     [switch]$DryRun,
-    [string]$Notes = ""
+    [string]$Notes = "",
+    [string]$NotesFile = "",
+    [switch]$Yes
 )
 
 $ErrorActionPreference = "Stop"
@@ -71,7 +83,12 @@ if ($ahead -gt 0) { Stop-Release "main ist $ahead Commits voraus. Erst 'git push
 if ($behind -gt 0) { Stop-Release "main ist $behind Commits hinter origin/main. Erst 'git pull'." }
 if (git tag --list $tag) { Stop-Release "Tag $tag gibt es schon. versionName in androidApp/build.gradle.kts erhöhen." }
 
-# ---- gh prüfen ----
+# ---- Beschreibung prüfen ----
+if ($NotesFile -and -not (Test-Path $NotesFile)) { Stop-Release "Datei für die Beschreibung nicht gefunden: $NotesFile" }
+
+# ---- gh prüfen (auch wenn der Installationsordner nicht im PATH steht) ----
+$ghDir = "C:\Program Files\GitHub CLI"
+if (-not (Get-Command gh -ErrorAction SilentlyContinue) -and (Test-Path "$ghDir\gh.exe")) { $env:Path = "$ghDir;$env:Path" }
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     Stop-Release "GitHub CLI 'gh' fehlt. Installieren mit: winget install GitHub.cli  (danach: gh auth login)"
 }
@@ -88,6 +105,13 @@ if ($lastTag) {
 }
 
 # ---- Testen und bauen ----
+Write-Host "Gradle-Daemons stoppen, androidApp/build löschen ..." -ForegroundColor Cyan
+& .\gradlew.bat --stop | Out-Null
+Start-Sleep -Seconds 2
+if (Test-Path "androidApp\build") {
+    try { Remove-Item -Recurse -Force "androidApp\build" -ErrorAction Stop }
+    catch { Stop-Release "androidApp\build ließ sich nicht löschen (OneDrive oder Android Studio greift darauf zu?): $_" }
+}
 Write-Host "Tests und Release-Build ..." -ForegroundColor Cyan
 Invoke-Native ".\gradlew.bat" @("--console=plain", ":shared:desktopTest", ":androidApp:assembleRelease")
 $apk = "androidApp\build\outputs\apk\release\androidApp-release.apk"
@@ -119,11 +143,21 @@ if ($DryRun) {
 # ---- Veröffentlichen ----
 Write-Host ""
 Write-Host "Das Release $tag wird ÖFFENTLICH auf GitHub angelegt (Repository awalt1/christa)." -ForegroundColor Yellow
-$answer = Read-Host "Fortfahren? (ja/nein)"
-if ($answer -ne "ja") { Stop-Release "Vom Benutzer abgebrochen." }
+if (-not $Yes) {
+    $answer = Read-Host "Fortfahren? (ja/nein)"
+    if ($answer -ne "ja") { Stop-Release "Vom Benutzer abgebrochen." }
+}
 
-if (-not $Notes) { $Notes = "christa $version`n`nInstallation: APK auf das Tablet laden und öffnen, oder in der App unter Optionen > Info > Nach Update suchen." }
+# Beschreibung immer als Datei übergeben (UTF-8 ohne BOM): Windows PowerShell 5.1 zerlegt Argumente mit
+# Anführungszeichen sonst falsch.
+if ($NotesFile) {
+    $notesPath = (Resolve-Path $NotesFile).Path
+} else {
+    if (-not $Notes) { $Notes = "christa $version`n`nInstallation: APK auf das Tablet laden und öffnen, oder in der App unter Optionen > Info > Nach Update suchen." }
+    $notesPath = Join-Path $env:TEMP "christa-release-notes-$version.md"
+    [System.IO.File]::WriteAllText($notesPath, $Notes, (New-Object System.Text.UTF8Encoding($false)))
+}
 Invoke-Native "git" @("tag", "-a", $tag, "-m", "christa $version")
 Invoke-Native "git" @("push", "origin", $tag)
-Invoke-Native "gh" @("release", "create", $tag, $out, "--title", "christa $version", "--notes", $Notes)
+Invoke-Native "gh" @("release", "create", $tag, $out, "--title", "christa $version", "--notes-file", $notesPath)
 Write-Host "Fertig: Release $tag veröffentlicht." -ForegroundColor Green
