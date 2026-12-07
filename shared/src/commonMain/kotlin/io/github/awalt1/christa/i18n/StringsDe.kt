@@ -121,9 +121,10 @@ object StringsDe : Strings {
     override val restoreButton = "Standardinhalt wiederherstellen …"
     override val restoreTitle = "Standardinhalt wiederherstellen?"
     override fun restoreText(language: Language) =
-        "Der aktuelle Inhalt (Kacheln und Personen) in der Sprache „${language.nativeName}“ wird durch den " +
-            "mitgelieferten Standardinhalt ersetzt. Der Inhalt der anderen Sprache bleibt unverändert. " +
-            "Vorher exportieren, wenn er erhalten bleiben soll."
+        "Die Kacheln in der Sprache „${language.nativeName}“ werden durch den mitgelieferten Standardinhalt " +
+            "ersetzt, eigene Änderungen an Kacheln gehen dabei verloren. Die Personen bleiben mit Namen und Fotos " +
+            "erhalten. Der Inhalt der anderen Sprache bleibt unverändert. Vorher exportieren, wenn die Kacheln " +
+            "erhalten bleiben sollen."
     override val restored = "Standardinhalt wiederhergestellt."
     override fun imported(tiles: Int, people: Int) = "Importiert: $tiles Kacheln, $people Personen."
     override val importConfirmTitle = "Paket importieren?"

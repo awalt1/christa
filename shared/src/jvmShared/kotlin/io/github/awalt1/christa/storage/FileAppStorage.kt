@@ -182,9 +182,17 @@ class FileAppStorage(
         AtomicFiles.writeText(contentDir.resolve(DataLayout.CONTENT_YAML), ContentWriter.write(content))
     }
 
-    override suspend fun restoreDefaultContent(language: Language): Content = withContext(Dispatchers.IO) {
-        val content = parseDefault(language)
-        installContent(content, imageSource = null)
+    override suspend fun restoreDefaultContent(language: Language, keepPeople: Boolean): Content = withContext(Dispatchers.IO) {
+        val default = parseDefault(language)
+        // Personen des aktuellen Stands übernehmen (ADR 0031). Ist er unlesbar, gelten die Personen des Standards.
+        val current = if (keepPeople) (readContent(language) as? ParseResult.Ok)?.content else null
+        if (current == null) {
+            installContent(default, imageSource = null)
+            return@withContext default
+        }
+        val content = default.copy(people = current.people)
+        // Fotos der Personen aus dem bisherigen Stand kopieren, bevor er ausgetauscht wird.
+        installContent(content, imageSource = { rel -> resolveImage(rel)?.takeIf { it.isRegularFile() } })
         content
     }
 

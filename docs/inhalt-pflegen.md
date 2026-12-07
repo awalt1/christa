@@ -182,7 +182,9 @@ Mit `only: humans` oder `only: animals` erscheint die Kachel nur für Menschen b
 - **Neue ids:** sprechend und eindeutig wählen, z. B. `drinks-want-tea`. Doppelte oder ungültige ids ersetzt die App
   mit Warnung durch neue.
 - **Zurück zum Ausgangszustand:** Optionen > Import & Export > **Standardinhalt wiederherstellen …** spielt den
-  mitgelieferten Inhalt wieder ein (ersetzt ebenfalls alles).
+  mitgelieferten Kachelbaum wieder ein. Eigene Änderungen an Kacheln gehen dabei verloren, die **Personen bleiben**
+  mit Namen und Fotos erhalten ([ADR 0031](adr/0031-wiederherstellen-behaelt-personen.md)). So kommt auch ein
+  überarbeiteter Standardinhalt aus einer neuen App-Version aufs Gerät.
 - **Am PC ausprobieren:** Wer das Projekt baut, kann das Paket auch in der Desktop-Version importieren
   (`gradlew :desktopApp:run`) und dort ansehen, bevor es aufs Tablet geht.
 - Ein umfangreiches Beispiel ist der Standardinhalt in

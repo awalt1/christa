@@ -52,8 +52,12 @@ interface AppStorage {
     /** Speichert den Inhalt aus dem Editor atomar. Wirft bei Schreibfehlern (Meldung im Admin-Bereich). */
     suspend fun saveContent(content: Content)
 
-    /** Ersetzt den Inhalt durch den mitgelieferten Standardinhalt in [language] (Admin-Bereich, Sprachwahl beim Erststart). */
-    suspend fun restoreDefaultContent(language: Language): Content
+    /**
+     * Ersetzt den Inhalt durch den mitgelieferten Standardinhalt in [language] (Admin-Bereich, Sprachwahl beim Erststart).
+     * Mit [keepPeople] bleiben die Personen des aktuellen Stands samt Fotos erhalten, nur die Kacheln werden ersetzt
+     * (ADR 0031).
+     */
+    suspend fun restoreDefaultContent(language: Language, keepPeople: Boolean = false): Content
 
     /**
      * Wechselt den Inhaltsstand von [from] zu [to] (ADR 0030): Der aktuelle Stand wird für [from] beiseitegelegt,

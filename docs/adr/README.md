@@ -77,3 +77,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0028](0028-freitext-tastatur-mit-wortvorschlaegen.md) | Freitext über „anderes…“ mit großer Tastatur und Wortvorschlägen | Akzeptiert |
 | [0029](0029-panel-reihenfolge-und-tastatur.md) | Panel mit Notfall oben und Startseite unten, verkürzt auf der Tastatur | Akzeptiert |
 | [0030](0030-inhaltsstand-je-sprache.md) | Eigener Inhaltsstand je Sprache | Akzeptiert, ersetzt Teile von 0025 |
+| [0031](0031-wiederherstellen-behaelt-personen.md) | „Standardinhalt wiederherstellen“ behält die Personen | Akzeptiert |

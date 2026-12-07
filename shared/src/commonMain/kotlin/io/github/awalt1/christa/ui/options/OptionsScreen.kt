@@ -348,7 +348,7 @@ private fun ContentSection(c: AppController) {
                 Button(onClick = {
                     confirmRestore = false
                     run {
-                        c.replaceContent(c.services.storage.restoreDefaultContent(c.settings.effectiveLanguage))
+                        c.replaceContent(c.services.storage.restoreDefaultContent(c.settings.effectiveLanguage, keepPeople = true))
                         message = str.restored
                     }
                 }) { Text(str.replace) }

@@ -124,8 +124,9 @@ object StringsEn : Strings {
     override val restoreButton = "Restore default content …"
     override val restoreTitle = "Restore default content?"
     override fun restoreText(language: Language) =
-        "The current ${language.nativeName} content (tiles and people) will be replaced by the built-in default " +
-            "content. The content of the other language is not touched. Export first if you want to keep it."
+        "The ${language.nativeName} tiles will be replaced by the built-in default content, your own changes to " +
+            "tiles will be lost. People are kept with their names and photos. The content of the other language is " +
+            "not touched. Export first if you want to keep the tiles."
     override val restored = "Default content restored."
     override fun imported(tiles: Int, people: Int) = "Imported: $tiles tiles, $people people."
     override val importConfirmTitle = "Import package?"

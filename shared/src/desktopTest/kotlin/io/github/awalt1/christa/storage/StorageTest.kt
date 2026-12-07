@@ -74,6 +74,29 @@ class StorageTest {
     }
 
     @Test
+    fun restoreKeepsPeopleAndTheirPhotos() {
+        val st = storage()
+        val de = st.load().content
+        runBlocking {
+            val photo = st.importImage(png(40, 30), "oma")!!
+            val oma = de.people[0].copy(name = "Oma Erna", motif = io.github.awalt1.christa.content.Motif(image = photo))
+            st.saveContent(de.copy(people = listOf(oma), tiles = de.tiles.drop(1)))
+
+            // Aus den Optionen: Kacheln wie im Standard, Personen und Foto bleiben.
+            val restored = st.restoreDefaultContent(Language.DE, keepPeople = true)
+            assertEquals(de.tiles, restored.tiles)
+            assertEquals(listOf(oma), restored.people)
+            assertTrue(st.resolveImage(photo)!!.exists())
+            assertEquals(listOf(oma), storage().load().content.people)
+
+            // Ohne keepPeople (Sprachwahl beim Erststart): alles wie im Standard.
+            val plain = st.restoreDefaultContent(Language.DE)
+            assertEquals(de.people, plain.people)
+            assertFalse(st.resolveImage(photo)!!.exists())
+        }
+    }
+
+    @Test
     fun eachLanguageKeepsItsOwnContent() {
         val st = FileAppStorage(dir, { TEST_YAML }, CoroutineScope(Dispatchers.Unconfined))
         val de = st.load().content
