@@ -1,6 +1,6 @@
 # 0028: Freitext über die Kachel „anderes…“ mit großer Tastatur und Wortvorschlägen
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-07
 - **Beteiligte:** AW
 
@@ -62,15 +62,52 @@ Wir nutzen **Option 1**. Bewährt sich die Tastatur im Test nicht, bleibt Option
 - Nach jeder Änderung sind die Vorschläge kurz gesperrt, damit kein gerade nachgerutschtes Wort ausgelöst wird.
   Es wird nie automatisch ersetzt, gesprochen wird nur, was gewählt oder getippt wurde.
 - Quellen, gemischt nach Gewicht:
-  1. eine allgemeine deutsche **Häufigkeitsliste** als Asset. Eine Quelle mit Namensnennung (CC BY, CC BY-SA) ist
-     zulässig. Die Wahl und Lizenzprüfung erfolgt bei der Umsetzung, Nennung wie bei OpenMoji (ADR 0008).
+  1. eine allgemeine deutsche **Häufigkeitsliste** als Asset (siehe unten)
   2. die Wörter aus dem aktuellen Inhalt und die Namen aus `people`, mit Vorrang
   3. **Wortpaare** für das nächste Wort aus dem Inhalt (dem Standardinhalt bzw. der importierten `content.yaml`)
   4. was die Person selbst **gesprochen** hat (Wörter und Wortpaare)
-- Gelernt wird nur aus gesprochenen Sätzen, damit Tippfehler nicht in den Wortschatz gelangen. Das Gelernte liegt als
-  YAML im privaten App-Speicher (ADR 0011), bleibt **auf dem Gerät** und ist nicht Teil des Exports. Im Admin-Modus
-  lässt es sich zurücksetzen.
-- Englisch bekommt eine eigene Häufigkeitsliste, darf aber später folgen. Deutsch hat Vorrang (ADR 0025).
+- Englisch bekommt eine eigene Häufigkeitsliste aus denselben Quellen, darf aber später folgen. Deutsch hat Vorrang
+  (ADR 0025).
+
+### Häufigkeitsliste
+
+Betrachtet wurden Häufigkeiten aus Untertiteln ([FrequencyWords](https://github.com/hermitdave/FrequencyWords),
+OpenSubtitles 2018, CC BY-SA 4.0), die [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download)
+(CC BY) und Hunspell-Wörterbücher (igerman98, GPL, aber ohne Häufigkeiten). Die Untertitel bilden **gesprochene
+Alltagssprache** ab („ich“, „du“, „mir“ ganz oben), passen also am besten zur Unterstützten Kommunikation, sind aber
+durchgehend kleingeschrieben. Die Leipzig-Korpora sind Schriftsprache (Nachrichten), kennen aber die richtige
+Groß- und Kleinschreibung. Ein Test mit dem kleinen Leipzig-Korpus (100.000 Sätze) ergab schon für 4.733 der 5.000
+häufigsten Untertitel-Wörter die Schreibung („Kaffee“, „Rollstuhl“, „Übelkeit“, aber „möchte“).
+
+Wir kombinieren beide:
+
+- **Häufigkeit und Reihenfolge** aus FrequencyWords 2018, Deutsch (`de_50k`).
+- **Schreibung** aus dem Leipzig-Korpus `deu_news_2023_1M`: je Wort die häufigste Schreibweise. Wörter, die dort
+  fehlen, fallen weg. Das filtert zugleich Untertitel-Rauschen (Tippfehler, Filmnamen).
+- Ergebnis: eine Liste mit rund 30.000–40.000 Wörtern (etwa 0,5 MB) als Asset. Sie steht als abgeleitetes Werk unter
+  **CC BY-SA 4.0** (mit GPL-3.0 vereinbar, wie OpenMoji in ADR 0008).
+- Ein Skript in `tools/` erzeugt die Liste. Die Rohdaten kommen nicht ins Repository, nur das Ergebnis.
+- Namensnennung für beide Quellen in der App (Lizenzen) und in der README, für Leipzig mit dem dort erbetenen Zitat
+  (Goldhahn, Eckart, Quasthoff, LREC 2012).
+- Es kommt keine Bibliothek hinzu, nur eine Datei (ADR 0023).
+
+### Gelerntes
+
+- Gelernt wird nur aus gesprochenen **Freitexten**, damit Tippfehler nicht in den Wortschatz gelangen.
+- Das Gelernte liegt in `learned.yaml` im privaten App-Speicher (ADR 0011, Name nach ADR 0022) und enthält:
+  - Wörter mit Anzahl und letzter Nutzung
+  - Wortpaare mit Anzahl
+  - die gesprochenen **Freitexte** mit Anzahl, erster und letzter Nutzung und dem **Pfad**, von dem aus „anderes…“
+    geöffnet wurde. Der Pfad zeigt, auf welcher Ebene eine Kachel gefehlt hat.
+  - Die Datei ist in der Größe begrenzt (z. B. die letzten 1.000 verschiedenen Freitexte), seltene alte Einträge
+    fallen zuerst weg.
+- **Exportierbar:** Im Admin-Modus speichert „Gelerntes exportieren“ die Datei an einen gewählten Ort, auf demselben
+  Weg wie der Inhaltsexport (ADR 0006). Sie ist **nicht Teil des Inhaltspakets**, damit ein weitergegebenes Paket
+  keine persönlichen Sätze enthält und ein Import das Gelernte nicht verändert. Zweck: Auswertung, um fehlende
+  Kacheln zu erkennen und den Standardinhalt zu verbessern. Die Auswertung geschieht außerhalb des Repositorys
+  (`/private/`), ins Repository fließen nur verallgemeinerte Kacheln.
+- Im Admin-Modus lässt sich das Gelernte zurücksetzen.
+- Das Schema hat eine eigene `schema`-Version, damit Auswertungen auch ältere Exporte lesen können.
 
 ### Sprechen und danach
 
@@ -82,11 +119,14 @@ Wir nutzen **Option 1**. Bewährt sich die Tastatur im Test nicht, bleibt Option
 ## Konsequenzen
 
 - Positiv: Jede Aussage ist möglich, auch wenn der Inhalt sie nicht kennt. Der Einstieg ist überall an derselben
-  Stelle. Der Pfadsatz spart Tipparbeit, die Vorschläge lernen mit.
+  Stelle. Der Pfadsatz spart Tipparbeit, die Vorschläge lernen mit. Der Export des Gelernten zeigt, wo der Inhalt Lücken hat.
 - Negativ / in Kauf genommen: Jede Ebene bekommt eine Kachel mehr, auf manchen Ebenen entsteht dadurch eine zusätzliche
-  Seite. Das APK wird um die Häufigkeitsliste größer. Die Tasten sind kleiner als Kacheln.
+  Seite. Das APK wird um die Häufigkeitsliste größer. Die Tasten sind kleiner als Kacheln. `learned.yaml` enthält
+  persönliche Sätze. Anders als der Verlauf (ADR 0011) verlässt es auf Wunsch das Gerät, der Export muss also privat
+  bleiben.
 - Folgearbeiten:
-  - Häufigkeitsliste auswählen, Lizenz prüfen, Größe begrenzen, Namensnennung ergänzen.
+  - Skript für die Häufigkeitsliste schreiben, Liste erzeugen, Namensnennung in App und README ergänzen.
+  - Werkzeug oder Anleitung zum Auswerten von `learned.yaml` (welche Freitexte von welchen Ebenen kommen).
   - Im Prototyp prüfen: Treffsicherheit der Tasten, Sperrzeit der Tastatur, Sperre der Vorschläge.
   - Später denkbar: häufige Freitexte im Admin-Modus als Kachel übernehmen, Ziffernseite, Modus „Anfangsbuchstabe
     groß zeigen“ für das Gegenüber.

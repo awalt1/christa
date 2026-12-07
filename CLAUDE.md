@@ -107,6 +107,11 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Kacheln mit `{name}`/`{dative}`/`{accusative}` erscheinen einmal je Person, darunter gilt die gewählte Person
   (Personenseite). Es werden immer alle Personen gezeigt, `only: humans`/`only: animals` filtert. Das Standardpaket
   enthält nur Kürzel als Platzhalter ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md)).
+- **Freitext:** Die App fügt am Ende jeder Ebene die Kachel „anderes…“ ein. Sie öffnet eine große QWERTZ-Tastatur,
+  in der der bisherige Pfadsatz schon steht, mit Autovervollständigung und Vorschlag fürs nächste Wort. Die Wortliste
+  kombiniert Untertitel-Häufigkeiten (FrequencyWords, CC BY-SA 4.0) mit der Schreibung aus den Leipzig-Korpora (CC BY).
+  Gelerntes liegt in `learned.yaml` und lässt sich zur Auswertung getrennt vom Inhalt exportieren
+  ([ADR 0028](docs/adr/0028-freitext-tastatur-mit-wortvorschlaegen.md)).
 
 ## Offene Punkte
 
@@ -116,10 +121,6 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - Bedienung, Sprachausgabe, Klingel und Notfall: entschieden in [ADR 0012](docs/adr/0012-bedienung-und-sprachausgabe.md)
   (Status `Akzeptiert`). Auslösemodus, Haltedauer und Lautstärken werden im Prototyp mit der Person getestet.
-- Freie Sätze: Kachel „anderes…“ am Ende jeder Ebene, große QWERTZ-Tastatur mit Pfadsatz als Anfang,
-  Autovervollständigung und Vorschlag fürs nächste Wort. Entwurf in
-  [ADR 0028](docs/adr/0028-freitext-tastatur-mit-wortvorschlaegen.md) (Status `Vorgeschlagen`), offen ist die Wahl
-  der Häufigkeitsliste.
 
 ### A. UX und Menüführung
 

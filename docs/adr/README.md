@@ -74,4 +74,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0025](0025-zweisprachigkeit.md) | Zweisprachig: Deutsch und Englisch | Akzeptiert |
 | [0026](0026-blaetterleisten-mit-vorschau.md) | Blätterleisten oben und unten mit Vorschau | Akzeptiert |
 | [0027](0027-panel-immer-sichtbar.md) | Linkes Panel immer sichtbar, nicht einklappbar | Akzeptiert |
-| [0028](0028-freitext-tastatur-mit-wortvorschlaegen.md) | Freitext über „anderes…“ mit großer Tastatur und Wortvorschlägen | Vorgeschlagen |
+| [0028](0028-freitext-tastatur-mit-wortvorschlaegen.md) | Freitext über „anderes…“ mit großer Tastatur und Wortvorschlägen | Akzeptiert |
