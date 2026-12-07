@@ -20,8 +20,6 @@ object StringsEn : Strings {
     override val emergencyStop = "Stop"
     override val yes = "Yes"
     override val no = "No"
-    override val panelCollapse = "Collapse panel"
-    override val panelExpand = "Expand panel"
     override val pageUp = "Previous page"
     override val pageDown = "Next page"
     override val noTiles = "No tiles available."

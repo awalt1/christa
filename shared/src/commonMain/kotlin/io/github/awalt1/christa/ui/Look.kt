@@ -13,8 +13,7 @@ object Look {
     val headerHeight = 108.dp          // ~2,7 cm
     val headerButtonWidth = 132.dp     // „Nochmal sagen“, „Zurück“: Klickfläche größer als das Symbol
     val gearWidth = 64.dp              // Zahnrad: klein, nur für Bezugspersonen
-    val panelWidth = 184.dp            // ~3 cm
-    val panelCollapsedWidth = 50.dp    // ~0,8 cm
+    val panelWidth = 184.dp            // ~3 cm, fest sichtbar (ADR 0027)
     val pagingBarMin = 80.dp           // ~1,3 cm; die Blätterleisten bekommen zusätzlich die Resthöhe (ADR 0026)
     const val previewAlpha = 0.35f     // Deckkraft der angedeuteten Kachelreihe in den Blätterleisten
     val gap = 12.dp

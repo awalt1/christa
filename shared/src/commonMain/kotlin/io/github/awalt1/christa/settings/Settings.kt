@@ -21,8 +21,6 @@ data class Settings(
     val lockMs: Int = 600,
     /** Kachelgröße als Zahl der Spalten im Querformat (ADR 0005, 0013). */
     val columns: Int = 4,
-    /** Linkes Panel ausgeklappt (ADR 0013). */
-    val panelExpanded: Boolean = true,
     /** Kurzer Klick-Ton beim Antippen (ADR 0012). */
     val clickSound: Boolean = true,
     /** Vibration beim Antippen, falls das Gerät sie bietet (ADR 0012). */
@@ -74,7 +72,6 @@ object SettingsCodec {
             partialSteps = b("partial_steps", d.partialSteps),
             lockMs = i("lock_ms", d.lockMs, Settings.LOCK_RANGE),
             columns = i("columns", d.columns, Settings.COLUMNS_RANGE),
-            panelExpanded = b("panel_expanded", d.panelExpanded),
             clickSound = b("click_sound", d.clickSound),
             vibration = b("vibration", d.vibration),
             speechRate = s("speech_rate")?.toFloatOrNull()?.takeIf { it in Settings.RATE_MIN..Settings.RATE_MAX } ?: d.speechRate,
@@ -90,7 +87,6 @@ object SettingsCodec {
         append("partial_steps: ").append(s.partialSteps).append('\n')
         append("lock_ms: ").append(s.lockMs).append('\n')
         append("columns: ").append(s.columns).append('\n')
-        append("panel_expanded: ").append(s.panelExpanded).append('\n')
         append("click_sound: ").append(s.clickSound).append('\n')
         append("vibration: ").append(s.vibration).append('\n')
         append("speech_rate: ").append(s.speechRate).append('\n')

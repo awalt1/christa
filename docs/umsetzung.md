@@ -26,7 +26,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 3. Oberfläche
 
-- [x] Bildschirmaufbau: Kopfleiste, ein- und ausklappbares Panel, Kachelraster (ADR 0013)
+- [x] Bildschirmaufbau: Kopfleiste, Panel links (immer sichtbar, ADR 0027), Kachelraster (ADR 0013)
 - [x] Blätterleisten oben und unten mit angeschnittener Nachbarreihe, seitenweise (ADR 0026)
 - [x] Kacheln: helle Fläche, farbiger Rand, Motiv, Beschriftung mit „…“ (ADR 0018, 0020)
 - [x] Auslösung beim Berühren mit Sperrzeit, Aufleuchten, Klick-Ton (ADR 0012)

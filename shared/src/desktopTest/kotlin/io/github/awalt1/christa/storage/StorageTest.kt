@@ -124,7 +124,7 @@ class StorageTest {
     fun settingsAndHistoryRoundTrip() {
         val st = storage()
         st.load()
-        val settings = Settings(partialSteps = false, lockMs = 800, columns = 3, panelExpanded = false, speechRate = 0.8f)
+        val settings = Settings(partialSteps = false, lockMs = 800, columns = 3, speechRate = 0.8f)
         st.saveSettings(settings)
         st.saveHistory(History().add("Ich habe Durst.", "2026-12-07T08:00:00Z").add("Ja \"genau\"", "t"))
         val again = storage().load()

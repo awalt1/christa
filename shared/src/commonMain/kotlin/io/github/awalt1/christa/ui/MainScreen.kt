@@ -155,40 +155,25 @@ private fun Gear(c: AppController) {
 
 @Composable
 private fun Panel(c: AppController) {
-    val expanded = c.settings.panelExpanded
+    // Immer sichtbar, nicht einklappbar: Ein Griff ließe sich aus Versehen treffen (ADR 0027).
     val emergency by c.services.sounds.emergencyActive.collectAsState()
-    Row(Modifier.fillMaxHeight().width(if (expanded) Look.panelWidth else Look.panelCollapsedWidth)) {
-        if (expanded) {
-            Column(
-                Modifier.weight(1f).fillMaxHeight().padding(start = Look.gap),
-                verticalArrangement = Arrangement.spacedBy(Look.gap),
-            ) {
-                val m = Modifier.weight(1f).fillMaxWidth()
-                val s = c.strings
-                PanelButton(c, "home", s.home, "🏠", m) { c.home() }
-                PanelButton(c, "history", s.history, "🕘", m) { c.openHistory() }
-                PanelButton(c, "bell", s.bell, "🔔", m) { c.bell() }
-                PanelButton(
-                    c, "emergency", if (emergency) s.emergencyStop else s.emergency, "🚨", m,
-                    background = if (emergency) Look.emergencyActive else Look.surface,
-                    border = Look.emergency,
-                    textColor = if (emergency) Color.White else Look.emergency,
-                ) { c.toggleEmergency() }
-                PanelButton(c, "yes", s.yes, "👍", m) { c.yes() }
-                PanelButton(c, "no", s.no, "👎", m) { c.no() }
-            }
-        }
-        // Griff zum Ein- und Ausklappen; der Zustand bleibt gespeichert (ADR 0013).
-        FlatButton(
-            c, "panel", if (expanded) c.strings.panelCollapse else c.strings.panelExpand,
-            Modifier.width(if (expanded) 34.dp else Look.panelCollapsedWidth - 8.dp).fillMaxHeight()
-                .padding(start = if (expanded) 6.dp else Look.gap),
-            background = Look.background,
-            border = Color.Transparent,
-            action = { c.togglePanel() },
-        ) {
-            Chevron(pointsRight = !expanded)
-        }
+    Column(
+        Modifier.fillMaxHeight().width(Look.panelWidth).padding(start = Look.gap),
+        verticalArrangement = Arrangement.spacedBy(Look.gap),
+    ) {
+        val m = Modifier.weight(1f).fillMaxWidth()
+        val s = c.strings
+        PanelButton(c, "home", s.home, "🏠", m) { c.home() }
+        PanelButton(c, "history", s.history, "🕘", m) { c.openHistory() }
+        PanelButton(c, "bell", s.bell, "🔔", m) { c.bell() }
+        PanelButton(
+            c, "emergency", if (emergency) s.emergencyStop else s.emergency, "🚨", m,
+            background = if (emergency) Look.emergencyActive else Look.surface,
+            border = Look.emergency,
+            textColor = if (emergency) Color.White else Look.emergency,
+        ) { c.toggleEmergency() }
+        PanelButton(c, "yes", s.yes, "👍", m) { c.yes() }
+        PanelButton(c, "no", s.no, "👎", m) { c.no() }
     }
 }
 
@@ -248,22 +233,6 @@ fun FlatButton(
             .onTouchDown(label, enabled) { c.trigger(key, action) },
         contentAlignment = Alignment.Center,
     ) { content() }
-}
-
-@Composable
-private fun Chevron(pointsRight: Boolean) {
-    Canvas(Modifier.size(width = 18.dp, height = 40.dp)) {
-        val w = size.width
-        val h = size.height
-        val p = Path().apply {
-            if (pointsRight) {
-                moveTo(w * 0.2f, h * 0.1f); lineTo(w * 0.8f, h * 0.5f); lineTo(w * 0.2f, h * 0.9f)
-            } else {
-                moveTo(w * 0.8f, h * 0.1f); lineTo(w * 0.2f, h * 0.5f); lineTo(w * 0.8f, h * 0.9f)
-            }
-        }
-        drawPath(p, Look.textMuted, style = Stroke(4.dp.toPx()))
-    }
 }
 
 // ---- Kachelfläche ----

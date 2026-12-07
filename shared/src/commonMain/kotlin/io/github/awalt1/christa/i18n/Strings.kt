@@ -24,8 +24,6 @@ interface Strings {
     val emergencyStop: String
     val yes: String
     val no: String
-    val panelCollapse: String
-    val panelExpand: String
     val pageUp: String
     val pageDown: String
     val noTiles: String

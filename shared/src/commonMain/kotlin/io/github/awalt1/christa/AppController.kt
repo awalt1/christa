@@ -217,8 +217,6 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
         }
     }
 
-    fun togglePanel() = updateSettings(settings.copy(panelExpanded = !settings.panelExpanded))
-
     fun openHistory() {
         screen = Screen.HISTORY
     }
