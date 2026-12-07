@@ -59,8 +59,15 @@ object StringsDe : Strings {
 
     override val language = "Sprache"
     override val languageHint =
-        "Sprache der Bedienung und der Sprachausgabe. Die Kacheln bleiben, wie sie sind. Den Standardinhalt in der " +
-            "gewählten Sprache gibt es unter „Import & Export“."
+        "Sprache der Bedienung und der Sprachausgabe. Beim Wechsel wird gefragt, ob auch der Standardinhalt in der " +
+            "neuen Sprache geladen werden soll."
+    override val languageContentTitle = "Standardinhalt auf Deutsch laden?"
+    override fun languageContentText(language: Language) =
+        "Die Bedienung ist jetzt auf ${language.nativeName}. Sollen auch die Kacheln durch den mitgelieferten " +
+            "Standardinhalt in dieser Sprache ersetzt werden? Eigene Kacheln und Personen gehen dabei verloren, " +
+            "vorher exportieren, wenn sie erhalten bleiben sollen."
+    override val languageContentLoad = "Standardinhalt laden"
+    override val languageContentKeep = "Kacheln behalten"
     override val partialStepsTitle = "Teilschritte sprechen"
     override val partialStepsHint =
         "Beim Antippen einer weiterführenden Kachel ihren Baustein sprechen. Am Ende wird immer der ganze Satz gesprochen."

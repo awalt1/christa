@@ -30,12 +30,14 @@ Wir nutzen **Option 2** (`io.github.awalt1.christa.i18n`: `Language`, `Strings`,
   Gefragt wird nur bei einer frischen Installation. Bestehende Installationen ohne Einstellung gelten als Deutsch und
   werden nicht gefragt, damit die Person nach einem Update nicht auf eine Auswahl stößt.
 - **Umstellen in den Optionen** (Einstellungen → Sprache), sofort wirksam. `settings.yaml` speichert `language: de|en`.
+  Danach fragt die App (in der neuen Sprache), ob auch der Standardinhalt dieser Sprache geladen werden soll
+  („Standardinhalt laden“ oder „Kacheln behalten“). Das betrifft nur den Admin-Bereich, nie die Person.
 - **Was die Sprache umfasst:** die gesamte Bedienung und den Admin-Bereich, die festen Sätze (Ja, Nein, Notfallsatz,
   Testsatz), die Meldungen der Prüfung, des Imports und des Updates, die Emoji-Suche und die Stimme der Sprachausgabe
   (Englisch: erst britisch, dann amerikanisch, je nachdem, was installiert ist).
-- **Inhalt:** Die Kacheln gehören dem Nutzer und werden beim Sprachwechsel nie angefasst. Den Standardinhalt gibt es je
+- **Inhalt:** Die Kacheln gehören dem Nutzer und werden beim Sprachwechsel nur nach Rückfrage ersetzt. Den Standardinhalt gibt es je
   Sprache (`default-content/de/`, `default-content/en/`). Beim ersten Start wird der Inhalt der gewählten Sprache
-  eingespielt, später nur auf Wunsch über „Standardinhalt wiederherstellen“ in der eingestellten Sprache.
+  eingespielt, später nur auf Wunsch (Rückfrage beim Sprachwechsel oder „Standardinhalt wiederherstellen“).
 - **Englischer Standardinhalt:** eine Übersetzung des deutschen mit demselben Baum (gleiche ids, Motive, Farben).
   Wo englische Satzbildung entlang des Pfads nicht aufgeht (z. B. „Das Fenster“ + „auf, bitte.“), steht an der
   letzten Kachel ein ganzer Satz (`sentence`, [ADR 0015](0015-kacheln-ohne-sprachausgabe.md)). Platzhalter sind nur

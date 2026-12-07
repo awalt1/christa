@@ -62,8 +62,14 @@ object StringsEn : Strings {
 
     override val language = "Language"
     override val languageHint =
-        "Language of the menus and the speech output. The tiles stay as they are. The default content in the chosen " +
-            "language is available under “Import & export”."
+        "Language of the menus and the speech output. When switching, you are asked whether to load the default " +
+            "content in the new language as well."
+    override val languageContentTitle = "Load English default content?"
+    override fun languageContentText(language: Language) =
+        "The menus are now in ${language.nativeName}. Should the tiles also be replaced by the built-in default " +
+            "content in this language? Your own tiles and people will be lost, so export first if you want to keep them."
+    override val languageContentLoad = "Load default content"
+    override val languageContentKeep = "Keep tiles"
     override val partialStepsTitle = "Speak partial steps"
     override val partialStepsHint =
         "When a tile that opens a new level is tapped, speak its phrase. At the end, the whole sentence is always spoken."

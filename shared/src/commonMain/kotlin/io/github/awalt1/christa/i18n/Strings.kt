@@ -64,6 +64,10 @@ interface Strings {
     // ---- Einstellungen ----
     val language: String
     val languageHint: String
+    val languageContentTitle: String
+    fun languageContentText(language: Language): String
+    val languageContentLoad: String
+    val languageContentKeep: String
     val partialStepsTitle: String
     val partialStepsHint: String
     val clickSoundTitle: String
