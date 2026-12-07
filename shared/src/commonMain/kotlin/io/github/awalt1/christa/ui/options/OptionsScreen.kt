@@ -151,6 +151,12 @@ private fun SettingsSection(c: AppController) {
             str.speechRateTitle, "${(s.speechRate * 100).roundToInt()} %",
             s.speechRate, Settings.RATE_MIN..Settings.RATE_MAX, steps = 14,
         ) { set(s.copy(speechRate = (it * 10).roundToInt() / 10f)) }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = { c.services.speech.speak(str.speechTestSentence, s.speechRate) }) { Text(str.testSpeech) }
+            if (c.services.speech.canOpenSettings) {
+                OutlinedButton(onClick = { c.services.speech.openSettings() }) { Text(str.voiceSettings) }
+            }
+        }
         SliderRow(
             str.gearHoldTitle, str.gearHoldValue(s.optionsHoldMs / 1000.0),
             s.optionsHoldMs.toFloat(), Settings.HOLD_RANGE.first.toFloat()..Settings.HOLD_RANGE.last.toFloat(), steps = 17,
@@ -172,7 +178,6 @@ private fun SettingsSection(c: AppController) {
                 set(s.copy(emergencySentence = custom))
                 sentence = custom ?: str.defaultEmergencySentence
             }) { Text(str.applySentence) }
-            OutlinedButton(onClick = { c.services.speech.speak(str.speechTestSentence, s.speechRate) }) { Text(str.testSpeech) }
             OutlinedButton(onClick = { c.services.sounds.bell() }) { Text(str.testBell) }
         }
     }

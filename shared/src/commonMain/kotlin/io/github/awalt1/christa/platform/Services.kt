@@ -98,6 +98,12 @@ interface Speech {
     fun setLanguage(language: Language)
     fun speak(text: String, rate: Float)
     fun stop()
+
+    /** Ob [openSettings] die Einstellungen der Sprachausgabe des Systems öffnen kann. */
+    val canOpenSettings: Boolean get() = false
+
+    /** Öffnet die Systemeinstellungen für Engine und Stimme. Danach wird die Sprachausgabe neu verbunden. */
+    fun openSettings() {}
 }
 
 /** Töne: Klick, Klingel, Notfallsignal (ADR 0012). */

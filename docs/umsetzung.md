@@ -45,6 +45,8 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 ## 5. Optionen (Admin-Bereich)
 
 - [x] Einstellungen: Teilschritte, Sperrzeit, Kachelgröße, Klick-Ton, Vibration
+- [x] Stimme: „Stimme ändern …“ öffnet die Sprachausgabe-Einstellungen von Android (Engine und Stimme wählen),
+  bei der Rückkehr verbindet sich die App neu mit der dort eingestellten Engine; daneben „Sprachausgabe testen“
 - [x] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
 - [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen

@@ -87,6 +87,7 @@ object StringsDe : Strings {
     override val emergencySentenceLabel = "Notfall-Satz"
     override val applySentence = "Satz übernehmen"
     override val testSpeech = "Sprachausgabe testen"
+    override val voiceSettings = "Stimme ändern …"
     override val testBell = "Klingel testen"
 
     override val contentIntro =

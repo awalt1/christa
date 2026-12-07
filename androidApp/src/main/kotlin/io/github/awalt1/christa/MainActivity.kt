@@ -22,6 +22,11 @@ class MainActivity : ComponentActivity() {
         setContent { App(platform.services) }
     }
 
+    override fun onResume() {
+        super.onResume()
+        platform.onResume()
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) hideSystemBars()

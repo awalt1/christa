@@ -84,6 +84,7 @@ interface Strings {
     val emergencySentenceLabel: String
     val applySentence: String
     val testSpeech: String
+    val voiceSettings: String
     val testBell: String
 
     // ---- Import & Export ----

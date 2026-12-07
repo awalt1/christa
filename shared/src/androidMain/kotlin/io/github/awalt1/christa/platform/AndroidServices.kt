@@ -60,6 +60,8 @@ class AndroidServices(activity: ComponentActivity) {
         updater = AndroidUpdater(ctx),
     )
 
+    fun onResume() = speech.onResume()
+
     fun shutdown() {
         sounds.stopEmergency()
         speech.shutdown()
@@ -96,7 +98,7 @@ class AndroidServices(activity: ComponentActivity) {
  * Android-TextToSpeech mit der Stimme der eingestellten Sprache (ADR 0025).
  * Initialisierung asynchron, Kacheln sind sofort bedienbar (ADR 0014).
  */
-class AndroidSpeech(ctx: Context) : Speech {
+class AndroidSpeech(private val ctx: Context) : Speech {
     private val _state = MutableStateFlow(SpeechState.INITIALIZING)
     override val state: StateFlow<SpeechState> = _state
     private var tts: TextToSpeech? = null
@@ -107,9 +109,25 @@ class AndroidSpeech(ctx: Context) : Speech {
     @Volatile
     private var language: Language = Language.DEFAULT
 
+    /** Nach dem Besuch der Systemeinstellungen beim nächsten Fortsetzen neu verbinden. */
+    private var reconnectOnResume = false
+
+    @Volatile
+    private var connection = 0
+
     init {
+        connect()
+    }
+
+    /** Verbindet mit der aktuellen Standard-Engine des Systems. */
+    private fun connect() {
+        ready = false
+        _state.value = SpeechState.INITIALIZING
+        val generation = ++connection
         tts = runCatching {
             TextToSpeech(ctx) { status ->
+                // Eine ältere Verbindung, die inzwischen ersetzt wurde, meldet sich nicht mehr.
+                if (generation != connection) return@TextToSpeech
                 if (status != TextToSpeech.SUCCESS) {
                     _state.value = SpeechState.UNAVAILABLE
                     return@TextToSpeech
@@ -121,6 +139,28 @@ class AndroidSpeech(ctx: Context) : Speech {
             _state.value = SpeechState.UNAVAILABLE
             null
         }
+    }
+
+    override val canOpenSettings: Boolean get() = true
+
+    /** Erst direkt die Sprachausgabe-Einstellungen, falls das Gerät sie so nicht anbietet, die allgemeinen. */
+    override fun openSettings() {
+        val opened = listOf(TTS_SETTINGS, android.provider.Settings.ACTION_SETTINGS).any { action ->
+            runCatching { ctx.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+        }
+        if (opened) reconnectOnResume = true
+    }
+
+    /**
+     * Aufruf aus `onResume` der Activity. Wurde in den Einstellungen Engine oder Stimme gewechselt, gilt das erst
+     * für eine neue Verbindung, deshalb wird die alte geschlossen und neu verbunden.
+     */
+    fun onResume() {
+        if (!reconnectOnResume) return
+        reconnectOnResume = false
+        runCatching { tts?.shutdown() }
+        tts = null
+        connect()
     }
 
     override fun setLanguage(language: Language) {
@@ -159,6 +199,11 @@ class AndroidSpeech(ctx: Context) : Speech {
     fun shutdown() {
         runCatching { tts?.shutdown() }
         tts = null
+    }
+
+    private companion object {
+        /** Systemeinstellungen der Sprachausgabe (keine öffentliche Konstante im SDK). */
+        const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
     }
 }
 
