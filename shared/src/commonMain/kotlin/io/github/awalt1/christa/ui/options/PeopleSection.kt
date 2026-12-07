@@ -148,6 +148,8 @@ private fun PersonDialog(c: AppController, original: Person, isNew: Boolean, onC
 
     AlertDialog(
         onDismissRequest = onCancel,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.88f),
         title = { Text(if (isNew) "Person hinzufügen" else "Person bearbeiten") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {

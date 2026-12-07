@@ -109,7 +109,13 @@ interface ImageLoader {
 
     /** Nach Import oder Editor: gespeicherte Bilder neu laden (Dateinamen können wiederverwendet werden). */
     fun clearContentImages()
+
+    /** Alle wählbaren Emojis mit deutschen Suchbegriffen (ADR 0007, 0008). */
+    suspend fun emojiCatalog(): List<EmojiEntry>
 }
+
+/** Ein Emoji der Auswahl: Text, OpenMoji-Gruppe und deutsche Suchbegriffe (Unicode CLDR). */
+data class EmojiEntry(val emoji: String, val group: String, val keywords: String)
 
 interface Device {
     fun vibrate()

@@ -52,6 +52,29 @@ class JvmImageLoader(private val storage: FileAppStorage) : ImageLoader {
         synchronized(cache) { cache.keys.removeAll { it.startsWith("img:") } }
     }
 
+    @Volatile
+    private var catalog: List<io.github.awalt1.christa.platform.EmojiEntry>? = null
+
+    /**
+     * Emoji-Auswahl aus `openmoji/index.tsv`. Hauttöne und Bestandteile (z. B. Haarfarben einzeln) bleiben
+     * außen vor, damit die Auswahl übersichtlich bleibt.
+     */
+    override suspend fun emojiCatalog(): List<io.github.awalt1.christa.platform.EmojiEntry> {
+        catalog?.let { return it }
+        val list = withContext(Dispatchers.IO) {
+            val text = JvmImageLoader::class.java.getResourceAsStream("/openmoji/index.tsv")?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+            text.lineSequence().mapNotNull { line ->
+                val f = line.split('\t')
+                if (f.size < 5) return@mapNotNull null
+                val hex = f[1]
+                if (f[2] == "component" || Regex("1F3F[B-F]").containsMatchIn(hex)) return@mapNotNull null
+                io.github.awalt1.christa.platform.EmojiEntry(f[0], f[2], f[4].lowercase())
+            }.toList()
+        }
+        catalog = list
+        return list
+    }
+
     companion object {
         const val MAX_ENTRIES = 600
     }

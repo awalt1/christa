@@ -47,7 +47,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
 - [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
-- [ ] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
+- [x] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
 - [ ] Update über GitHub Releases (ADR 0010)
 
 ## 6. Standardinhalt
@@ -77,3 +77,13 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 9. **Paket als gezippter Ordner:** Der Import akzeptiert zusätzlich ein Paket, dessen `content.yaml` in genau einem
    Unterordner liegt (so entsteht es, wenn man am PC einen Ordner zippt). Das ist eine kleine Erweiterung von ADR 0006.
 10. **Verlauf ohne Doppelte:** Wird ein Satz erneut gesprochen, rückt er im Verlauf nach vorn, statt doppelt zu stehen.
+11. **Notfallsatz:** Vorgabe ist „Hilfe! Bitte komm sofort zu mir!“, änderbar unter Einstellungen. Passt die Formulierung?
+12. **Ja und Nein** werden gesprochen, aber nicht im Verlauf gespeichert (sie wären dort ohne Frage wertlos).
+13. **Kein Wischen zum Blättern:** Wischen verträgt sich nicht mit der Auslösung beim Berühren (der erste Kontakt
+    löst schon die Kachel aus). Geblättert wird nur über die großen Pfeile.
+14. **Sprachausgabe am PC:** Die Desktop-Fassung spricht über die Windows-Stimme (SAPI), nur zum Entwickeln.
+15. **Kachel-Editor:** Neue Kacheln bekommen ihre id aus der Beschriftung. Beim Anlegen übernimmt der gesprochene Text
+    die Beschriftung, bis man ihn ändert. Rot steht nicht in der Farbauswahl (bleibt dem Notfall vorbehalten).
+16. **Emoji-Auswahl:** Hauttöne und Einzelbestandteile sind ausgeblendet, damit die Auswahl übersichtlich bleibt.
+17. **Hinweis „Vollbildmodus“:** Android zeigt beim ersten Start einmal den System-Hinweis zum Vollbild. Er muss einmal mit
+    „Ok“ bestätigt werden (auf dem Tablet am besten durch dich bei der Einrichtung).
