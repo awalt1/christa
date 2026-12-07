@@ -26,8 +26,25 @@ kotlin {
             api(libs.compose.ui)
             implementation(libs.compose.material3)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
-            implementation(libs.kotlinx.coroutines.core)
+            api(libs.kotlinx.coroutines.core)
             implementation(libs.kaml)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+
+        // Gemeinsamer Code für die beiden JVM-Ziele: Dateien, atomares Schreiben, ZIP (ADR 0023).
+        val jvmShared by creating {
+            dependsOn(commonMain.get())
+        }
+        androidMain.get().dependsOn(jvmShared)
+        val desktopMain by getting {
+            dependsOn(jvmShared)
+        }
+        val desktopTest by getting {
+            dependencies {
+                implementation(libs.kotlin.test)
+            }
         }
     }
 }
