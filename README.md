@@ -9,6 +9,14 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 > **Status: early testing.** The first release (`v0.1.0`) is available and is now being tested on the target device.
 > Expect changes. See [Documentation](#documentation) for the current state.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/home.png" alt="Home page with eight topic tiles and the side panel (Home, History, Bell, Emergency, Yes, No)" width="32%">
+  <img src="docs/screenshots/conversation.png" alt="Conversation topic with sub-tiles and the page bar showing a preview of the next row" width="32%">
+  <img src="docs/screenshots/options-people.png" alt="Options: managing people and animals used in sentences" width="32%">
+</p>
+
 ## Goals
 
 - **Built for limited motor control:** large, configurable tiles (about 6–8 per page), activation tuned against
