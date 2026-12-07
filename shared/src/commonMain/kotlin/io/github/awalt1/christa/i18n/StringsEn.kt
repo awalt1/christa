@@ -180,7 +180,8 @@ object StringsEn : Strings {
             "Source code: https://github.com/awalt1/christa"
     override val emojiCredits =
         "Emoji graphics: OpenMoji (https://openmoji.org), license CC BY-SA 4.0, scaled down. Emoji search terms: " +
-            "Unicode CLDR, Unicode License v3."
+            "Unicode CLDR, Unicode License v3. Word suggestions: derived from FrequencyWords (Hermit Dave, OpenSubtitles, " +
+            "CC BY-SA 4.0) and the Leipzig Corpora Collection (CC BY), license CC BY-SA 4.0."
     override val emergencyNote = "The emergency button does not alert anyone. It only plays a loud signal and speaks a sentence."
     override val brokenContentNote =
         "Note: Unreadable content was set aside in the app storage as “content.broken” and replaced by the default " +

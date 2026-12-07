@@ -1,0 +1,23 @@
+Word frequency lists for the keyboard suggestions of christa (de.txt, en.txt)
+==========================================================================
+
+These lists are derived works, licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+They were generated with tools/wordlist/build-wordlist.mjs from:
+
+1. FrequencyWords by Hermit Dave, 2018 lists (de_50k, en_50k), based on OpenSubtitles
+   https://github.com/hermitdave/FrequencyWords
+   Content licensed under CC BY-SA 4.0.
+   Used for: word frequencies and ranking.
+
+2. Leipzig Corpora Collection, corpora deu_news_2023_1M and eng_news_2023_1M
+   https://wortschatz.uni-leipzig.de/en/download
+   Licensed under Creative Commons CC BY.
+   D. Goldhahn, T. Eckart & U. Quasthoff: Building Large Monolingual Dictionaries at the Leipzig Corpora
+   Collection: From 100 to 200 Languages. In: Proceedings of the 8th International Language Resources and
+   Evaluation (LREC'12), 2012.
+   Used for: capitalization of each word and filtering.
+
+Changes: words merged from both sources, capitalization taken from the corpus, frequencies split between
+spellings (e.g. "Essen"/"essen"), fragments and noise removed, list cut to the 40,000 most frequent entries.

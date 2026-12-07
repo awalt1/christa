@@ -177,7 +177,8 @@ object StringsDe : Strings {
         "App für Unterstützte Kommunikation. Copyright (C) 2026 awalt1. Lizenz: GNU GPL 3.0. Quellcode: https://github.com/awalt1/christa"
     override val emojiCredits =
         "Emoji-Grafiken: OpenMoji (https://openmoji.org), Lizenz CC BY-SA 4.0, verkleinert. Emoji-Suchbegriffe: " +
-            "Unicode CLDR, Unicode License v3."
+            "Unicode CLDR, Unicode License v3. Wortvorschläge: abgeleitet aus FrequencyWords (Hermit Dave, OpenSubtitles, " +
+            "CC BY-SA 4.0) und der Leipzig Corpora Collection (CC BY), Lizenz CC BY-SA 4.0."
     override val emergencyNote = "Der Notfall-Knopf alarmiert niemanden. Er spielt nur ein lautes Signal und spricht einen Satz."
     override val brokenContentNote =
         "Hinweis: Ein unlesbarer Inhalt wurde im App-Speicher als „content.broken“ beiseitegelegt und durch den " +

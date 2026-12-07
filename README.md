@@ -94,7 +94,15 @@ christa is free software, licensed under the [GNU General Public License v3.0](L
   licensed under the [Unicode License v3](https://www.unicode.org/license.txt).
   See [`shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt`](shared/src/commonMain/resources/openmoji/CLDR-LICENSE.txt).
 
-The scripts used to generate these resources are in [`tools/openmoji/`](tools/openmoji/README.md).
+- **Word frequency lists for keyboard suggestions:** derived from
+  [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (2018 lists, based on OpenSubtitles,
+  CC BY-SA 4.0) and the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download)
+  (news 2023 corpora, CC BY; Goldhahn, Eckart & Quasthoff, LREC 2012), licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  See [`shared/src/commonMain/resources/wordlist/LICENSE.txt`](shared/src/commonMain/resources/wordlist/LICENSE.txt).
+
+The scripts used to generate these resources are in [`tools/openmoji/`](tools/openmoji/README.md) and
+[`tools/wordlist/`](tools/wordlist/README.md).
 
 ---
 
