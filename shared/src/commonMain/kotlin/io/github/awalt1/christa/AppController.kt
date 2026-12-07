@@ -11,6 +11,15 @@ import io.github.awalt1.christa.content.TileTree
 import io.github.awalt1.christa.content.VisibleTile
 import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.i18n.Strings
+import io.github.awalt1.christa.keyboard.FreeText
+import io.github.awalt1.christa.keyboard.KeyboardLayout
+import io.github.awalt1.christa.keyboard.Learned
+import io.github.awalt1.christa.keyboard.LearnedCodec
+import io.github.awalt1.christa.keyboard.WordFreq
+import io.github.awalt1.christa.keyboard.WordPredictor
+import io.github.awalt1.christa.content.Motif
+import io.github.awalt1.christa.content.Placeholders
+import io.github.awalt1.christa.content.Tile
 import io.github.awalt1.christa.platform.AppServices
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
@@ -21,7 +30,7 @@ import kotlinx.coroutines.withContext
 import kotlin.time.TimeSource
 
 /** Bildschirme der App. Keine Navigationsbibliothek, der Zustand ist selbst die Navigation (ADR 0023). */
-enum class Screen { MAIN, HISTORY, OPTIONS }
+enum class Screen { MAIN, HISTORY, OPTIONS, KEYBOARD }
 
 /**
  * Zustand und Abläufe der App. Gemeinsam für Android und Desktop, ohne Bezug zur Darstellung.
@@ -68,6 +77,25 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
 
     private var lastTrigger: TimeSource.Monotonic.ValueTimeMark? = null
 
+    // ---- Tastatur (ADR 0028) ----
+
+    /** Text der Tastatur. Bleibt beim Verlassen als Entwurf erhalten, bis er gesprochen oder gelöscht wird. */
+    var freeText by mutableStateOf(FreeText())
+        private set
+
+    /** Umlaut-Taste gedrückt: Die nächste Taste a, o, u oder s schreibt ä, ö, ü oder ß. */
+    var umlaut by mutableStateOf(false)
+        private set
+    var learned by mutableStateOf(Learned())
+        private set
+    var predictor by mutableStateOf(WordPredictor.EMPTY)
+        private set
+
+    /** Pfad, von dem aus die Tastatur geöffnet wurde (für das Gelernte und für „Zurück“). */
+    private var keyboardOrigin = SentencePath()
+    private var lastTextChange: TimeSource.Monotonic.ValueTimeMark? = null
+    private val wordLists = HashMap<Language, List<WordFreq>>()
+
     fun start() {
         scope.launch {
             val s = withContext(Dispatchers.Default) { runCatching { services.storage.load() }.getOrNull() }
@@ -75,12 +103,30 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
                 applyContent(s.content)
                 settings = s.settings
                 history = s.history
+                learned = s.learned
                 brokenContentKept = s.brokenContentKept
                 loadWarnings = s.warnings
                 needsLanguageChoice = s.firstStart && s.settings.language == null
             }
             runCatching { services.speech.setLanguage(settings.effectiveLanguage, settings.voiceFor(settings.effectiveLanguage)) }
             loaded = true
+            rebuildPredictor()
+        }
+    }
+
+    /** Baut die Wortvorschläge neu (Inhalt, Sprache oder Gelerntes geändert), im Hintergrund. */
+    private fun rebuildPredictor() {
+        val language = settings.effectiveLanguage
+        val c = content
+        val l = learned
+        scope.launch {
+            val p = withContext(Dispatchers.Default) {
+                runCatching {
+                    val base = wordLists.getOrPut(language) { services.storage.loadWordList(language) }
+                    WordPredictor.build(base, c, l)
+                }.getOrNull()
+            }
+            if (p != null) predictor = p
         }
     }
 
@@ -103,8 +149,10 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
 
     /** Sprache der Bedienung und der Sprachausgabe ändern; der Inhalt bleibt unverändert (ADR 0025). */
     fun setLanguage(language: Language) {
+        val changed = language != settings.effectiveLanguage
         updateSettings(settings.copy(language = language))
         runCatching { services.speech.setLanguage(language, settings.voiceFor(language)) }
+        if (changed && loaded) rebuildPredictor()
     }
 
     /**
@@ -125,6 +173,7 @@ ull = Standard des Systems), speichern
         tree = TileTree(c)
         path = SentencePath()
         page = 0
+        if (loaded) rebuildPredictor()
     }
 
     // ---- Auslösung ----
@@ -133,10 +182,10 @@ ull = Standard des Systems), speichern
      * Jede Auslösung in der Alltagsansicht läuft hier durch: Sperrzeit gegen Doppelauslösung, dann Rückmeldung
      * (Aufleuchten, Klick-Ton, Vibration, ADR 0012). Liefert `false`, wenn die Berührung gesperrt war.
      */
-    fun trigger(key: String, action: () -> Unit): Boolean {
+    fun trigger(key: String, lockMs: Int = settings.lockMs, action: () -> Unit): Boolean {
         val now = TimeSource.Monotonic.markNow()
         val last = lastTrigger
-        if (last != null && (now - last).inWholeMilliseconds < settings.lockMs) return false
+        if (last != null && (now - last).inWholeMilliseconds < lockMs) return false
         lastTrigger = now
         flashKey = key
         flashCounter++
@@ -148,9 +197,22 @@ ull = Standard des Systems), speichern
 
     // ---- Kacheln, Pfad, Satz ----
 
-    val visibleLevel: List<VisibleTile> get() = path.visibleLevel(tree, content)
+    /** Sichtbare Kacheln der Ebene, am Ende die Kachel „anderes…“, falls eingeschaltet (ADR 0028). */
+    val visibleLevel: List<VisibleTile>
+        get() {
+            val tiles = path.visibleLevel(tree, content)
+            if (!settings.otherTile) return tiles
+            // In der Farbe des Themas, wie die übrigen Kacheln der Ebene.
+            val color = path.steps.lastOrNull { it.tile.color != null }?.tile?.color
+            val other = Tile(id = OTHER_KEY, label = strings.otherTile, motif = Motif(emoji = "⌨️"), color = color)
+            return tiles + VisibleTile(other, path.person, OTHER_KEY, TileTree.withEllipsis(strings.otherTile), other.motif, opensLevel = false)
+        }
 
     fun tapTile(tile: VisibleTile) {
+        if (tile.key == OTHER_KEY) {
+            openKeyboard()
+            return
+        }
         when (val r = path.tap(tile)) {
             is TapResult.Opened -> {
                 path = r.path
@@ -183,6 +245,7 @@ ull = Standard des Systems), speichern
     }
 
     fun home() {
+        leaveKeyboard()
         path = SentencePath()
         page = 0
         screen = Screen.MAIN
@@ -230,6 +293,7 @@ ull = Standard des Systems), speichern
     }
 
     fun openHistory() {
+        leaveKeyboard()
         screen = Screen.HISTORY
     }
 
@@ -257,6 +321,122 @@ ull = Standard des Systems), speichern
         services.storage.saveSettings(s)
     }
 
+    fun clearLearned() {
+        learned = Learned()
+        services.storage.saveLearned(learned)
+        rebuildPredictor()
+    }
+
+    /** Exportiert das Gelernte als ZIP (ADR 0028). Liefert den Dateinamen oder `null` bei Abbruch. */
+    suspend fun exportLearned(): String? = services.exchange.pickAndExportLearned(LearnedCodec.write(learned))
+
+    // ---- Tastatur (ADR 0028) ----
+
+    val keyboardLayout: KeyboardLayout get() = strings.keyboardLayout
+
+    /** Vorschläge für das angefangene oder nächste Wort. */
+    val suggestions: List<String>
+        get() = if (freeText.spoken) predictor.suggest("", "") else predictor.suggest(freeText.prev, freeText.partial)
+
+    /**
+     * Öffnet die Tastatur. Ein Entwurf bleibt stehen; sonst beginnt der Text mit dem bisherigen Pfadsatz,
+     * auf der Startseite leer (ADR 0028).
+     */
+    fun openKeyboard() {
+        keyboardOrigin = path
+        if (freeText.isBlank || freeText.spoken) setText(FreeText.start(path.prefix()))
+        umlaut = false
+        screen = Screen.KEYBOARD
+    }
+
+    /** „Zurück“ auf der Tastatur: zur Ebene, von der aus sie geöffnet wurde. */
+    fun closeKeyboard() {
+        leaveKeyboard()
+        screen = Screen.MAIN
+    }
+
+    /** Ein gesprochener Text ist erledigt, ein ungesprochener bleibt als Entwurf. */
+    private fun leaveKeyboard() {
+        if (screen != Screen.KEYBOARD) return
+        if (freeText.spoken) freeText = FreeText()
+        umlaut = false
+    }
+
+    private fun setText(t: FreeText) {
+        if (t != freeText) lastTextChange = TimeSource.Monotonic.markNow()
+        freeText = t
+    }
+
+    fun typeLetter(ch: Char) {
+        val c = if (umlaut) KeyboardLayout.UMLAUTS[ch] ?: ch else ch
+        umlaut = false
+        setText(freeText.type(c))
+    }
+
+    fun toggleUmlaut() {
+        umlaut = !umlaut
+    }
+
+    fun typeSpace() {
+        umlaut = false
+        setText(freeText.space(predictor.caser))
+    }
+
+    fun typeQuestion() {
+        umlaut = false
+        setText(freeText.question(predictor.caser))
+    }
+
+    fun deleteChar() {
+        umlaut = false
+        setText(freeText.deleteChar())
+    }
+
+    fun deleteWord() {
+        umlaut = false
+        setText(freeText.deleteWord())
+    }
+
+    /**
+     * Übernimmt einen Vorschlag. Kurz nach einer Änderung des Texts ist das gesperrt, damit kein gerade nachgerutschter
+     * Vorschlag ausgelöst wird (ADR 0028).
+     */
+    fun takeSuggestion(word: String): Boolean {
+        val last = lastTextChange
+        if (last != null && last.elapsedNow().inWholeMilliseconds < SUGGESTION_LOCK_MS) return false
+        umlaut = false
+        setText(freeText.applySuggestion(word))
+        return true
+    }
+
+    val suggestionsLocked: Boolean
+        get() = lastTextChange?.let { it.elapsedNow().inWholeMilliseconds < SUGGESTION_LOCK_MS } ?: false
+
+    /** Spricht den Text, merkt ihn im Verlauf und im Gelernten. Die Tastatur bleibt mit dem Text offen. */
+    fun speakFreeText() {
+        umlaut = false
+        if (freeText.spoken) {
+            freeText.text.takeIf { it.isNotBlank() }?.let { speak(it); lastSentence = it }
+            return
+        }
+        val sentence = freeText.sentence(predictor.caser) ?: return
+        speak(sentence)
+        lastSentence = sentence
+        val now = services.device.now()
+        history = history.add(sentence, now)
+        services.storage.saveHistory(history)
+        val steps = keyboardOrigin.steps
+        learned = learned.record(
+            sentence,
+            path = steps.map { it.key },
+            pathLabels = steps.map { Placeholders.fill(it.tile.label, it.person) },
+            time = now,
+        )
+        services.storage.saveLearned(learned)
+        setText(FreeText(sentence, spoken = true))
+        rebuildPredictor()
+    }
+
     fun clearHistory() {
         history = History()
         lastSentence = null
@@ -273,5 +453,13 @@ ull = Standard des Systems), speichern
         services.storage.saveContent(c)
         applyContent(c)
         runCatching { services.storage.cleanupImages(c) }
+    }
+
+    companion object {
+        /** Kennung der Kachel „anderes…“; Kachel-ids aus der YAML beginnen nie mit „_“ (ADR 0017). */
+        const val OTHER_KEY = "__other"
+
+        /** Sperre der Vorschläge nach einer Änderung des Texts, im Prototyp zu prüfen (ADR 0028). */
+        const val SUGGESTION_LOCK_MS = 400L
     }
 }

@@ -205,6 +205,13 @@ private fun SettingsSection(c: AppController) {
             str.lockTitle, str.lockValue(s.lockMs),
             s.lockMs.toFloat(), Settings.LOCK_RANGE.first.toFloat()..Settings.LOCK_RANGE.last.toFloat(), steps = 29,
         ) { set(s.copy(lockMs = (it / 100).roundToInt() * 100)) }
+        HorizontalDivider()
+        SwitchRow(str.otherTileTitle, str.otherTileHint, s.otherTile) { set(s.copy(otherTile = it)) }
+        SliderRow(
+            str.keyLockTitle, str.keyLockValue(s.keyLockMs),
+            s.keyLockMs.toFloat(), Settings.KEY_LOCK_RANGE.first.toFloat()..Settings.KEY_LOCK_RANGE.last.toFloat(), steps = 19,
+        ) { set(s.copy(keyLockMs = (it / 50).roundToInt() * 50)) }
+        HorizontalDivider()
         SliderRow(
             str.tileSizeTitle, str.tileSizeValue(s.columns),
             s.columns.toFloat(), Settings.COLUMNS_RANGE.first.toFloat()..Settings.COLUMNS_RANGE.last.toFloat(),
@@ -402,11 +409,42 @@ private fun ImportDialog(str: Strings, p: ImportPreview, onCancel: () -> Unit, o
 @Composable
 private fun HistorySection(c: AppController) {
     var confirm by remember { mutableStateOf(false) }
+    var confirmLearned by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     val str = c.strings
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(str.historyInfo)
         Text(str.historyCount(c.history.entries.size), color = Look.textMuted)
         OutlinedButton(enabled = c.history.entries.isNotEmpty(), onClick = { confirm = true }) { Text(str.historyClearButton) }
+        HorizontalDivider()
+        // Gelerntes der Tastatur (ADR 0028): auf dem Gerät, zur Auswertung getrennt vom Inhalt exportierbar.
+        Text(str.learnedHeading, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+        Text(str.learnedInfo)
+        Text(str.learnedCount(c.learned.texts.size, c.learned.words.size), color = Look.textMuted)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(enabled = !c.learned.isEmpty, onClick = {
+                message = null
+                scope.launch {
+                    message = try {
+                        c.exportLearned()?.let { str.exported(it) }
+                    } catch (e: Exception) {
+                        str.error(e.message ?: e::class.simpleName.orEmpty())
+                    }
+                }
+            }) { Text(str.learnedExportButton) }
+            OutlinedButton(enabled = !c.learned.isEmpty, onClick = { confirmLearned = true }) { Text(str.learnedResetButton) }
+        }
+        message?.let { Text(it, fontWeight = FontWeight.SemiBold) }
+    }
+    if (confirmLearned) {
+        AlertDialog(
+            onDismissRequest = { confirmLearned = false },
+            title = { Text(str.learnedResetTitle) },
+            text = { Text(str.learnedResetText) },
+            confirmButton = { Button(onClick = { confirmLearned = false; c.clearLearned() }) { Text(str.delete) } },
+            dismissButton = { TextButton(onClick = { confirmLearned = false }) { Text(str.cancel) } },
+        )
     }
     if (confirm) {
         AlertDialog(

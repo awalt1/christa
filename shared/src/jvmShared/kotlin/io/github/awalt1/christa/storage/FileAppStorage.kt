@@ -6,6 +6,10 @@ import io.github.awalt1.christa.content.ContentWriter
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.ParseResult
 import io.github.awalt1.christa.i18n.Language
+import io.github.awalt1.christa.keyboard.Learned
+import io.github.awalt1.christa.keyboard.LearnedCodec
+import io.github.awalt1.christa.keyboard.WordFreq
+import io.github.awalt1.christa.keyboard.WordListCodec
 import io.github.awalt1.christa.platform.AppStorage
 import io.github.awalt1.christa.platform.LoadedState
 import io.github.awalt1.christa.settings.History
@@ -35,6 +39,7 @@ object DataLayout {
     const val IMAGES = "images"
     const val SETTINGS = "settings.yaml"
     const val HISTORY = "history.yaml"
+    const val LEARNED = "learned.yaml"
     const val CRASH_LOG = "crash.log"
     const val IMPORT_TMP = "import.tmp"
     const val BROKEN_SUFFIX = ".broken"
@@ -57,6 +62,7 @@ class FileAppStorage(
     private val contentBroken = dataDir.resolve(DataLayout.CONTENT_BROKEN)
     private val settingsFile = dataDir.resolve(DataLayout.SETTINGS)
     private val historyFile = dataDir.resolve(DataLayout.HISTORY)
+    private val learnedFile = dataDir.resolve(DataLayout.LEARNED)
     val crashLogFile: Path = dataDir.resolve(DataLayout.CRASH_LOG)
 
     /** Pfad eines Bilds aus dem Inhalt, nur innerhalb von `content/` (Schutz vor manipulierten Pfaden). */
@@ -92,10 +98,12 @@ class FileAppStorage(
             }
         }
         val history = readOrSetAside(historyFile, HistoryCodec::parse) ?: History()
+        val learned = readOrSetAside(learnedFile, LearnedCodec::parse) ?: Learned()
         return LoadedState(
             content = content,
             settings = settings,
             history = history,
+            learned = learned,
             brokenContentKept = contentBroken.exists(),
             warnings = warnings,
             firstStart = firstStart,
@@ -156,6 +164,14 @@ class FileAppStorage(
     override fun saveHistory(history: History) {
         scope.launch { runCatching { AtomicFiles.writeText(historyFile, HistoryCodec.write(history)) } }
     }
+
+    override fun saveLearned(learned: Learned) {
+        scope.launch { runCatching { AtomicFiles.writeText(learnedFile, LearnedCodec.write(learned)) } }
+    }
+
+    override fun loadWordList(language: Language): List<WordFreq> = runCatching {
+        WordListResource.text(language)?.let { WordListCodec.parse(it) }
+    }.getOrNull().orEmpty()
 
     override suspend fun saveContent(content: Content) = withContext(Dispatchers.IO) {
         Files.createDirectories(contentDir)

@@ -47,6 +47,9 @@ data class SentencePath(val steps: List<VisibleTile> = emptyList()) {
 
     data class Header(val text: String, val orientation: Boolean)
 
+    /** Der bisher gesprochene Satzanfang für die Tastatur („Ich möchte“), leer auf der Startseite und bei Themen (ADR 0028). */
+    fun prefix(): String = capitalize(join(steps.mapNotNull { it.spokenText }))
+
     companion object {
         fun join(parts: List<String>): String = parts.filter { it.isNotBlank() }.joinToString(" ") { it.trim() }
 

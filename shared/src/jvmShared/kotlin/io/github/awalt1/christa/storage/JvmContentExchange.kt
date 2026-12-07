@@ -50,6 +50,20 @@ class JvmContentExchange(
         return target.name
     }
 
+    override suspend fun pickAndExportLearned(learnedYaml: String): String? {
+        val stamp = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm")
+            .withZone(java.time.ZoneId.systemDefault()).format(now())
+        val target = dialogs.createZip("christa-learned-$stamp.zip") ?: return null
+        withContext(Dispatchers.IO) {
+            java.util.zip.ZipOutputStream(target.open()).use { zip ->
+                zip.putNextEntry(java.util.zip.ZipEntry(DataLayout.LEARNED))
+                zip.write(learnedYaml.toByteArray(Charsets.UTF_8))
+                zip.closeEntry()
+            }
+        }
+        return target.name
+    }
+
     override suspend fun pickImage(): ByteArray? {
         val file = dialogs.openImage() ?: return null
         return withContext(Dispatchers.IO) {

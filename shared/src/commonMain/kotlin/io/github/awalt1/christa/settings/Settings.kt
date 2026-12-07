@@ -40,6 +40,10 @@ data class Settings(
      */
     val voiceDe: String? = null,
     val voiceEn: String? = null,
+    /** Kachel „anderes…“ am Ende jeder Ebene, öffnet die Tastatur (ADR 0028). */
+    val otherTile: Boolean = true,
+    /** Sperrzeit der Tastatur, kürzer als bei Kacheln, damit Doppelbuchstaben gehen (ADR 0028). */
+    val keyLockMs: Int = 250,
 ) {
     val effectiveLanguage: Language get() = language ?: Language.DEFAULT
 
@@ -58,6 +62,7 @@ data class Settings(
 
     companion object {
         val LOCK_RANGE = 0..3000
+        val KEY_LOCK_RANGE = 0..1000
         val COLUMNS_RANGE = 2..6
         val HOLD_RANGE = 1000..10000
         const val RATE_MIN = 0.5f
@@ -96,6 +101,8 @@ object SettingsCodec {
             emergencySentence = s("emergency_sentence")?.let { Settings.customEmergencySentence(it) },
             voiceDe = s("voice_de")?.takeIf { it.isNotEmpty() },
             voiceEn = s("voice_en")?.takeIf { it.isNotEmpty() },
+            otherTile = b("other_tile", d.otherTile),
+            keyLockMs = i("key_lock_ms", d.keyLockMs, Settings.KEY_LOCK_RANGE),
         )
     }
 
@@ -109,6 +116,8 @@ object SettingsCodec {
         append("vibration: ").append(s.vibration).append('\n')
         append("speech_rate: ").append(s.speechRate).append('\n')
         append("options_hold_ms: ").append(s.optionsHoldMs).append('\n')
+        append("other_tile: ").append(s.otherTile).append('\n')
+        append("key_lock_ms: ").append(s.keyLockMs).append('\n')
         s.emergencySentence?.let {
             append("emergency_sentence: ").append(io.github.awalt1.christa.content.ContentWriter.forceQuote(it)).append('\n')
         }

@@ -23,6 +23,14 @@ object StringsEn : Strings {
     override val pageUp = "Previous page"
     override val pageDown = "Next page"
     override val noTiles = "No tiles available."
+    override val otherTile = "other"
+    override val keyboardLayout = io.github.awalt1.christa.keyboard.KeyboardLayout.QWERTY
+    override val keyboardPlaceholder = "Type …"
+    override val keySpace = "space"
+    override val keyDelete = "Delete"
+    override val keyDeleteWord = "word"
+    override val keySpeak = "Speak"
+    override val keyUmlaut = "Umlauts"
     override val historyEmpty = "No sentences spoken yet."
 
     private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -77,6 +85,10 @@ object StringsEn : Strings {
     override val vibrationHint = "Short vibration when tapping, if the device supports it."
     override val lockTitle = "Lock time after a tap"
     override fun lockValue(ms: Int) = "$ms ms – further touches are ignored for this long (prevents double taps)."
+    override val otherTileTitle = "Tile “other …” with keyboard"
+    override val otherTileHint = "At the end of every level. Opens a keyboard with word suggestions, already containing the sentence so far."
+    override val keyLockTitle = "Keyboard lock time"
+    override fun keyLockValue(ms: Int) = "$ms ms – shorter than for tiles, so that double letters work."
     override val tileSizeTitle = "Tile size"
     override fun tileSizeValue(columns: Int) = "$columns tiles side by side (fewer = larger tiles)."
     override val speechRateTitle = "Speech rate"
@@ -134,6 +146,16 @@ object StringsEn : Strings {
     override val historyClearButton = "Clear history …"
     override val historyClearTitle = "Clear history?"
     override val historyClearText = "All saved sentences will be deleted."
+    override val learnedHeading = "Learned by the keyboard"
+    override val learnedInfo =
+        "The keyboard remembers spoken free texts, words and word pairs for better suggestions, plus the level from " +
+            "which “other …” was opened. This shows where tiles are missing. It stays on the device; the export is meant " +
+            "for evaluation and contains personal sentences: keep it private. It is not part of the content package."
+    override fun learnedCount(texts: Int, words: Int) = "Free texts: $texts, words: $words"
+    override val learnedExportButton = "Export learned data …"
+    override val learnedResetButton = "Reset learned data …"
+    override val learnedResetTitle = "Reset learned data?"
+    override val learnedResetText = "All learned free texts, words and word pairs will be deleted."
 
     override val updateHeading = "Update"
     override val updateInfo =

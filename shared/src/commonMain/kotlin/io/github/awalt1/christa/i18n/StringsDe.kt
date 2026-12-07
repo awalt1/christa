@@ -23,6 +23,14 @@ object StringsDe : Strings {
     override val pageUp = "Seite zurück"
     override val pageDown = "Seite weiter"
     override val noTiles = "Keine Kacheln vorhanden."
+    override val otherTile = "anderes"
+    override val keyboardLayout = io.github.awalt1.christa.keyboard.KeyboardLayout.QWERTZ
+    override val keyboardPlaceholder = "Schreiben …"
+    override val keySpace = "Leertaste"
+    override val keyDelete = "Löschen"
+    override val keyDeleteWord = "Wort"
+    override val keySpeak = "Sprechen"
+    override val keyUmlaut = "Umlaute"
     override val historyEmpty = "Noch keine Sätze gesprochen."
 
     override fun formatTime(iso: String): String {
@@ -75,6 +83,10 @@ object StringsDe : Strings {
     override val vibrationHint = "Kurze Vibration beim Antippen, falls das Gerät sie bietet."
     override val lockTitle = "Sperrzeit nach dem Antippen"
     override fun lockValue(ms: Int) = "$ms ms – so lange werden weitere Berührungen ignoriert (gegen Doppelauslösung)."
+    override val otherTileTitle = "Kachel „anderes …“ mit Tastatur"
+    override val otherTileHint = "Am Ende jeder Ebene. Öffnet eine Tastatur mit Wortvorschlägen, der bisherige Satz steht schon darin."
+    override val keyLockTitle = "Sperrzeit der Tastatur"
+    override fun keyLockValue(ms: Int) = "$ms ms – kürzer als bei Kacheln, damit doppelte Buchstaben gehen."
     override val tileSizeTitle = "Kachelgröße"
     override fun tileSizeValue(columns: Int) = "$columns Kacheln nebeneinander (weniger = größere Kacheln)."
     override val speechRateTitle = "Sprechgeschwindigkeit"
@@ -132,6 +144,16 @@ object StringsDe : Strings {
     override val historyClearButton = "Verlauf löschen …"
     override val historyClearTitle = "Verlauf löschen?"
     override val historyClearText = "Alle gespeicherten Sätze werden gelöscht."
+    override val learnedHeading = "Gelerntes der Tastatur"
+    override val learnedInfo =
+        "Die Tastatur merkt sich gesprochene Freitexte, Wörter und Wortpaare für bessere Vorschläge, dazu die Ebene, " +
+            "von der aus „anderes …“ geöffnet wurde. Das zeigt, wo Kacheln fehlen. Es bleibt auf dem Gerät, der Export " +
+            "dient der Auswertung und enthält persönliche Sätze: nur privat aufbewahren. Er ist nicht Teil des Inhaltspakets."
+    override fun learnedCount(texts: Int, words: Int) = "Freitexte: $texts, Wörter: $words"
+    override val learnedExportButton = "Gelerntes exportieren …"
+    override val learnedResetButton = "Gelerntes zurücksetzen …"
+    override val learnedResetTitle = "Gelerntes zurücksetzen?"
+    override val learnedResetText = "Alle gelernten Freitexte, Wörter und Wortpaare werden gelöscht."
 
     override val updateHeading = "Update"
     override val updateInfo =

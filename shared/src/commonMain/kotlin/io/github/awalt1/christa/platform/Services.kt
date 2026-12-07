@@ -26,6 +26,8 @@ data class LoadedState(
     val content: Content,
     val settings: Settings,
     val history: History,
+    /** Gelerntes der Tastatur (ADR 0028). */
+    val learned: io.github.awalt1.christa.keyboard.Learned = io.github.awalt1.christa.keyboard.Learned(),
     /** Ein defekter Inhalt wurde beiseitegelegt (`content.broken/`); Hinweis nur im Admin-Bereich. */
     val brokenContentKept: Boolean,
     /** Warnungen beim Laden des gespeicherten Inhalts (sollte leer sein, da nur Geprüftes gespeichert wird). */
@@ -42,6 +44,10 @@ interface AppStorage {
     /** Schreibt im Hintergrund; Fehler bleiben ohne Folgen für die Bedienung (ADR 0011). */
     fun saveSettings(settings: Settings)
     fun saveHistory(history: History)
+    fun saveLearned(learned: io.github.awalt1.christa.keyboard.Learned)
+
+    /** Häufigkeitsliste für die Wortvorschläge (ADR 0028); leer, wenn sie fehlt. Blockierend, im Hintergrund aufrufen. */
+    fun loadWordList(language: Language): List<io.github.awalt1.christa.keyboard.WordFreq>
 
     /** Speichert den Inhalt aus dem Editor atomar. Wirft bei Schreibfehlern (Meldung im Admin-Bereich). */
     suspend fun saveContent(content: Content)
@@ -83,6 +89,9 @@ interface ContentExchange {
 
     /** Datei wählen und den aktuellen Stand exportieren. Liefert den Dateinamen oder `null` bei Abbruch. */
     suspend fun pickAndExport(content: Content): String?
+
+    /** Datei wählen und das Gelernte der Tastatur (`learned.yaml`) als ZIP exportieren (ADR 0028). */
+    suspend fun pickAndExportLearned(learnedYaml: String): String?
 
     /** Ein Bild (JPEG oder PNG) wählen, z. B. ein Foto für eine Person. `null` bei Abbruch. */
     suspend fun pickImage(): ByteArray?

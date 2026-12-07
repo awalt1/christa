@@ -10,3 +10,11 @@ object DefaultContent {
         DefaultContent::class.java.getResourceAsStream(resource(language))?.use { it.readBytes().toString(Charsets.UTF_8) }
             ?: throw IllegalStateException("Standardinhalt fehlt: ${resource(language)}")
 }
+
+/** Die mitgelieferte Häufigkeitsliste für die Wortvorschläge je Sprache (ADR 0028). `null`, wenn sie fehlt. */
+object WordListResource {
+    fun resource(language: Language): String = "/wordlist/${language.code}.txt"
+
+    fun text(language: Language): String? =
+        WordListResource::class.java.getResourceAsStream(resource(language))?.use { it.readBytes().toString(Charsets.UTF_8) }
+}

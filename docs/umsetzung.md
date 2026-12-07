@@ -68,6 +68,31 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Englische Emoji-Suchbegriffe (CLDR, sechste Spalte im Index)
 - [ ] Englische Stimme auf dem Zielgerät prüfen (nur wenn Englisch genutzt wird)
 
+## 8. Freitext (ADR 0028)
+
+- [x] Häufigkeitslisten Deutsch und Englisch (`tools/wordlist/`, je 40.000 Wörter), Namensnennung in App und README
+- [x] Kachel „anderes …“ am Ende jeder Ebene (in der Farbe des Themas), abschaltbar in den Einstellungen
+- [x] Tastatur: QWERTZ bzw. QWERTY, Umlaut-Taste (Deutsch) bzw. Apostroph (Englisch), „?“, Löschen, Wort löschen,
+  Leertaste, Sprechen; eigene Sperrzeit (Standard 250 ms); Text mit Schreibmarke in der Kopfleiste
+- [x] Pfadsatz als Anfang, Entwurf bleibt beim Verlassen erhalten
+- [x] Wortvorschläge: Autovervollständigung (auch „mo“ → „möchte“), nächstes Wort aus Wortpaaren des Inhalts und des
+  Gelernten, Personen und Inhaltswörter mit Vorrang, Schreibung fertiger Wörter aus dem Wörterbuch
+- [x] Gelerntes in `learned.yaml` (Freitexte mit Pfad, Wörter, Wortpaare), Export als ZIP und Zurücksetzen im
+  Bereich Verlauf der Optionen
+- [ ] Im Prototyp prüfen: Treffsicherheit der Tasten, Sperrzeit der Tastatur, Sperre der Vorschläge (400 ms)
+- [ ] Werkzeug oder Anleitung zum Auswerten von `learned.yaml`
+
+Auslegungen bei der Umsetzung (zur Bestätigung):
+
+- **Nach dem Sprechen** bleibt der Satz stehen, ohne Schreibmarke. Die nächste Buchstabentaste oder ein Vorschlag
+  beginnt einen neuen Text, Löschen bearbeitet den alten weiter. „Sprechen“ spricht ihn noch einmal.
+- **Großschreibung:** Der Satzanfang wird sofort groß, alle anderen Wörter beim Abschließen (Leertaste, „?“, Sprechen)
+  nach dem Wörterbuch; bei zwei Schreibweisen („Essen“/„essen“) entscheidet das Wort davor.
+- **Ein bewusst getippter Umlaut** („ü“) schlägt nur Wörter mit Umlaut vor, ein einfacher Buchstabe findet beide.
+- **Vorschläge nach einer Änderung** sind 400 ms gesperrt und werden in dieser Zeit sichtbar kräftiger.
+- **Startseite:** Mit acht Themen und vier Spalten steht „anderes …“ dort auf einer zweiten Seite.
+- **Gelerntes** speichert zu jedem Freitext die Kennungen und Beschriftungen des Pfads (Personen eingesetzt).
+
 ## Entschieden (2026-12-07, AW)
 
 Die folgenden Auslegungen sind bestätigt und bleiben so:

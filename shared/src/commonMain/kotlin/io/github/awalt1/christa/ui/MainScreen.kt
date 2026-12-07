@@ -45,7 +45,11 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -71,6 +75,7 @@ fun MainScreen(c: AppController) {
             BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
                 when (c.screen) {
                     Screen.HISTORY -> HistoryArea(c, maxHeight)
+                    Screen.KEYBOARD -> KeyboardArea(c, maxWidth, maxHeight)
                     else -> TileArea(c, maxWidth, maxHeight)
                 }
             }
@@ -96,11 +101,13 @@ private fun Header(c: AppController) {
             contentAlignment = Alignment.CenterStart,
         ) {
             val header = c.path.header()
-            val (text, muted) = when {
+            val (plain, muted) = when {
                 c.screen == Screen.HISTORY -> c.strings.history to true
+                c.screen == Screen.KEYBOARD -> c.freeText.text to c.freeText.isBlank
                 header != null -> header.text to header.orientation
                 else -> (c.lastSentence ?: "") to false
             }
+            val text = if (c.screen == Screen.KEYBOARD) keyboardHeader(c) else AnnotatedString(plain)
             BasicText(
                 text,
                 modifier = Modifier.fillMaxWidth().padding(end = if (speech == SpeechState.UNAVAILABLE) 44.dp else 0.dp),
@@ -120,10 +127,27 @@ private fun Header(c: AppController) {
         }
         Spacer(Modifier.width(Look.gap))
         HeaderButton(c, "back", c.strings.back, "⬅️", Modifier.width(Look.headerButtonWidth)) {
-            if (c.screen == Screen.HISTORY) c.closeHistory() else c.back()
+            when (c.screen) {
+                Screen.HISTORY -> c.closeHistory()
+                Screen.KEYBOARD -> c.closeKeyboard()
+                else -> c.back()
+            }
         }
         Spacer(Modifier.width(Look.gap))
         Gear(c)
+    }
+}
+
+/** Kopfleiste auf der Tastatur: der Text mit Schreibmarke, leer ein grauer Hinweis, gesprochen ohne Marke (ADR 0028). */
+private fun keyboardHeader(c: AppController): AnnotatedString = buildAnnotatedString {
+    val t = c.freeText
+    when {
+        t.spoken -> append(t.text)
+        t.isBlank -> withStyle(SpanStyle(color = Look.textMuted)) { append(c.strings.keyboardPlaceholder) }
+        else -> {
+            append(t.text)
+            withStyle(SpanStyle(color = Look.cursor, fontWeight = FontWeight.Normal)) { append("|") }
+        }
     }
 }
 
@@ -218,6 +242,8 @@ fun FlatButton(
     background: Color = Look.surface,
     border: Color = Look.buttonBorder,
     enabled: Boolean = true,
+    lockMs: Int = c.settings.lockMs,
+    guard: () -> Boolean = { true },
     action: () -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -235,7 +261,7 @@ fun FlatButton(
         modifier.clip(shape)
             .background(if (flashing) Look.flash else if (enabled) background else Look.background)
             .border(2.dp, if (enabled) border else Look.disabled, shape)
-            .onTouchDown(label, enabled) { c.trigger(key, action) },
+            .onTouchDown(label, enabled) { if (guard()) c.trigger(key, lockMs, action) },
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -263,7 +289,7 @@ private fun grid(width: Dp, height: Dp, cols: Int): Grid {
 
 @Composable
 private fun TileArea(c: AppController, width: Dp, height: Dp) {
-    val tiles = remember(c.path, c.tree) { c.visibleLevel }
+    val tiles = remember(c.path, c.tree, c.settings.otherTile, c.strings) { c.visibleLevel }
     val g = grid(width - Look.pageDotsWidth, height, c.settings.columns)
     val pageCount = max(1, ceil(tiles.size / g.perPage.toDouble()).toInt())
     LaunchedEffect(pageCount) { c.clampPage(pageCount) }
@@ -352,7 +378,7 @@ private fun PagingBar(
         }
     }
     Box(
-        modifier.onTouchDown(label, active) { c.trigger(key, onClick) },
+        modifier.onTouchDown(label, active) { c.trigger(key, action = onClick) },
         contentAlignment = Alignment.Center,
     ) {
         if (active) {

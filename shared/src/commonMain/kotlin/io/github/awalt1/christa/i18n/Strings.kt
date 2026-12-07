@@ -32,6 +32,17 @@ interface Strings {
     val pageUp: String
     val pageDown: String
     val noTiles: String
+
+    // ---- Tastatur (ADR 0028) ----
+    /** Beschriftung der Kachel „anderes…“ ohne „…“. */
+    val otherTile: String
+    val keyboardLayout: io.github.awalt1.christa.keyboard.KeyboardLayout
+    val keyboardPlaceholder: String
+    val keySpace: String
+    val keyDelete: String
+    val keyDeleteWord: String
+    val keySpeak: String
+    val keyUmlaut: String
     val historyEmpty: String
 
     /** „2026-12-07T08:15:00+01:00“ → kurze Zeitangabe für den Verlauf; Unbekanntes bleibt leer. */
@@ -79,6 +90,10 @@ interface Strings {
     val vibrationHint: String
     val lockTitle: String
     fun lockValue(ms: Int): String
+    val otherTileTitle: String
+    val otherTileHint: String
+    val keyLockTitle: String
+    fun keyLockValue(ms: Int): String
     val tileSizeTitle: String
     fun tileSizeValue(columns: Int): String
     val speechRateTitle: String
@@ -124,6 +139,13 @@ interface Strings {
     val historyClearButton: String
     val historyClearTitle: String
     val historyClearText: String
+    val learnedHeading: String
+    val learnedInfo: String
+    fun learnedCount(texts: Int, words: Int): String
+    val learnedExportButton: String
+    val learnedResetButton: String
+    val learnedResetTitle: String
+    val learnedResetText: String
 
     // ---- Update ----
     val updateHeading: String

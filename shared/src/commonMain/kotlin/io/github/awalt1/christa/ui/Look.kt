@@ -35,6 +35,12 @@ object Look {
     val sentenceMax = 40.sp
     val sentenceMin = 18.sp
 
+    // Tastatur (ADR 0028)
+    val keyGap = 10.dp
+    val keyLabelMax = 44.sp
+    val keyLabelMin = 16.sp
+    val suggestionLabelMax = 34.sp
+
     // Farben
     val background = Color(0xFFE6EAED)
     val surface = Color(0xFFFFFFFF)
@@ -48,6 +54,9 @@ object Look {
     val disabled = Color(0xFFCFD8DC)
     val previewBorder = Color(0xFFB0B7BB)  // Rand der grauen Vorschau-Kacheln
     val pagingNeutral = Color(0xFF546E7A)  // Blätterpfeil ohne Themenfarbe (Startseite, Verlauf)
+    val cursor = Color(0xFF1E88E5)         // Schreibmarke der Tastatur
+    val keyActive = Color(0xFFBBDEFB)      // gedrückte Umlaut-Taste
+    val suggestion = Color(0xFFF1F8E9)     // Hintergrund der Wortvorschläge
 
     /** Dauer des Aufleuchtens nach dem Antippen (ADR 0012). */
     const val FLASH_MS = 350
