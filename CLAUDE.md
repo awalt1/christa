@@ -158,7 +158,7 @@ Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Androi
 Kern, Standardinhalt, Oberfläche, Optionen und Android-Anbindung sind gebaut, der Stand steht in
 [`docs/umsetzung.md`](docs/umsetzung.md) samt offenen Fragen.
 
-1. Offene Fragen in `docs/umsetzung.md` klären, ADR 0024 entscheiden.
+1. Die letzten kleinen Auslegungen in `docs/umsetzung.md` („Noch zu bestätigen“) durchsehen.
 2. Erstes Release `v0.1.0` bauen, signieren und veröffentlichen (Release-Skript), damit das Update getestet werden kann.
 3. Auf dem Tablet mit der Person testen (Maße, Auslösung, Farben, Lautstärken).
 

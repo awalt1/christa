@@ -1,6 +1,6 @@
 # 0024: Bilder laden ohne Bibliothek
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-07
 - **Beteiligte:** AW, Claude
 

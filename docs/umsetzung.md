@@ -54,40 +54,34 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 - [x] Entwurf [`standardinhalt.md`](standardinhalt.md) als `content.yaml` anlegen und beim Build prüfen
 
-## Offene Fragen an AW
+## Entschieden (2026-12-07, AW)
 
-### Standardinhalt (beim Anlegen der YAML ausgelegt)
+Die folgenden Auslegungen sind bestätigt und bleiben so:
 
-1. **„bitte.“ unter „Kaffee …“ und „Tee …“:** Zusammengesetzt ergäbe das „Kaffee bitte.“ ohne Komma. Umgesetzt als
-   `sentence: "Kaffee, bitte."` bzw. „Tee, bitte.“ mit dem label „bitte“.
-2. **Markenname:** „Memory spielen“ wurde zu „ein Gedächtnisspiel spielen, bitte.“ (Abschnitt 8 schließt Marken aus).
-3. **Satzzeichen in Labels:** „bitte“ ist aus allen Labels entfernt („Bitte gib mir …“ zeigt „Gib mir …“), Punkt und
-   Ausrufezeichen ebenfalls. Das **Fragezeichen bleibt** im Label („Wirklich?“). „Ja, bitte“ bleibt als feste Wendung.
-4. **Kopien:** „Ein Brötchen“ übernimmt alle Ergänzungen von „Ein Brot“, dadurch gibt es „Ein Brötchen ohne Rinde,
-   bitte.“. Kürzen?
-5. **Toilette:** „Bitte lass mich kurz allein.“ und „Bitte mach die Tür zu.“ enthalten „bitte“, obwohl die Sprachregel
-   den Bereich Toilette ohne „bitte“ vorsieht. So aus dem Entwurf übernommen.
-6. **Labels gekürzt** auf höchstens 25 Zeichen, z. B. „Noch nicht fertig“, „Anderes Thema“, „Vielleicht Fieber“.
-7. **Themenfarben** als Platzhalter gesetzt: Grau-Blau `#607D8B`, Blau `#1E88E5`, Orange `#FB8C00`, Grün `#43A047`,
-   Gelb `#F9A825`, Violett `#8E24AA`, Rosa `#D81B60`, Türkis `#00897B` (ADR 0020: endgültig im Prototyp).
+- **Standardinhalt:** „Kaffee, bitte.“ und „Tee, bitte.“ als ganzer Satz; Markennamen ersetzt („ein Gedächtnisspiel“);
+  „bitte“, Punkt und Ausrufezeichen nicht im Label, das Fragezeichen bleibt; „Ein Brötchen“ behält alle Ergänzungen
+  von „Ein Brot“; die beiden Sätze mit „bitte“ im Bereich Toilette bleiben; Labels höchstens 25 Zeichen;
+  Themenfarben wie gesetzt (endgültige Farbwerte weiterhin im Prototyp, ADR 0020).
+- **ADR 0024** (Bilder laden ohne Bibliothek) ist akzeptiert.
+- **Notfallsatz:** „Hilfe! Bitte komm sofort zu mir!“ (änderbar in den Einstellungen).
+- **Verlauf:** Ein wiederholter Satz rückt nach vorn statt doppelt zu stehen; Ja und Nein kommen nicht in den Verlauf.
+- **Blättern** nur über die Pfeile, kein Wischen (verträgt sich nicht mit der Auslösung beim Berühren).
+- **Vollbild-Hinweis:** Beim ersten Start einmal durch die einrichtende Person mit „Ok“ bestätigen.
 
-### Umsetzung
+## Noch zu bestätigen
 
-8. **ADR 0024 (Bilder laden ohne Bibliothek)** ist `Vorgeschlagen` und braucht deine Zustimmung.
-9. **Paket als gezippter Ordner:** Der Import akzeptiert zusätzlich ein Paket, dessen `content.yaml` in genau einem
-   Unterordner liegt (so entsteht es, wenn man am PC einen Ordner zippt). Das ist eine kleine Erweiterung von ADR 0006.
-10. **Verlauf ohne Doppelte:** Wird ein Satz erneut gesprochen, rückt er im Verlauf nach vorn, statt doppelt zu stehen.
-11. **Notfallsatz:** Vorgabe ist „Hilfe! Bitte komm sofort zu mir!“, änderbar unter Einstellungen. Passt die Formulierung?
-12. **Ja und Nein** werden gesprochen, aber nicht im Verlauf gespeichert (sie wären dort ohne Frage wertlos).
-13. **Kein Wischen zum Blättern:** Wischen verträgt sich nicht mit der Auslösung beim Berühren (der erste Kontakt
-    löst schon die Kachel aus). Geblättert wird nur über die großen Pfeile.
-14. **Sprachausgabe am PC:** Die Desktop-Fassung spricht über die Windows-Stimme (SAPI), nur zum Entwickeln.
-15. **Kachel-Editor:** Neue Kacheln bekommen ihre id aus der Beschriftung. Beim Anlegen übernimmt der gesprochene Text
-    die Beschriftung, bis man ihn ändert. Rot steht nicht in der Farbauswahl (bleibt dem Notfall vorbehalten).
-16. **Emoji-Auswahl:** Hauttöne und Einzelbestandteile sind ausgeblendet, damit die Auswahl übersichtlich bleibt.
-17. **Hinweis „Vollbildmodus“:** Android zeigt beim ersten Start einmal den System-Hinweis zum Vollbild. Er muss einmal mit
-    „Ok“ bestätigt werden (auf dem Tablet am besten durch dich bei der Einrichtung).
-18. **Update erst mit Release testbar:** Die Suche funktioniert (im Emulator geprüft). Für Download und Installation
-    braucht es ein erstes Release (`v0.1.0` mit signiertem APK). Die Installation darf erst danach auf das Tablet.
-    Hinweis: Kommt die Internet-Berechtigung erst durch ein Update hinzu, blockiert Android 10 das Netz bis zur
-    Neuinstallation. Die erste Installation auf dem Tablet enthält sie bereits, daher betrifft das nur den Emulator.
+Kleinere Auslegungen aus der Umsetzung, die noch nicht ausdrücklich bestätigt sind:
+
+1. **Paket als gezippter Ordner:** Der Import akzeptiert zusätzlich ein Paket, dessen `content.yaml` in genau einem
+   Unterordner liegt (so entsteht es, wenn man am PC einen Ordner zippt). Kleine Erweiterung von ADR 0006.
+2. **Sprachausgabe am PC:** Die Desktop-Fassung spricht über die Windows-Stimme (SAPI), nur zum Entwickeln.
+3. **Kachel-Editor:** Neue Kacheln bekommen ihre id aus der Beschriftung. Beim Anlegen übernimmt der gesprochene Text
+   die Beschriftung, bis man ihn ändert. Rot steht nicht in der Farbauswahl (bleibt dem Notfall vorbehalten).
+4. **Emoji-Auswahl:** Hauttöne und Einzelbestandteile sind ausgeblendet, damit die Auswahl übersichtlich bleibt.
+
+## Hinweise
+
+- **Update erst mit Release testbar:** Die Suche funktioniert (im Emulator geprüft). Für Download und Installation
+  braucht es ein erstes Release (`v0.1.0` mit signiertem APK). Kommt die Internet-Berechtigung erst durch ein Update
+  hinzu, blockiert Android 10 das Netz bis zur Neuinstallation. Die erste Installation auf dem Tablet enthält sie
+  bereits, daher betrifft das nur den Emulator.
