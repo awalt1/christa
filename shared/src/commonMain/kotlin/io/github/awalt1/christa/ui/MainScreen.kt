@@ -191,13 +191,13 @@ private fun PanelButton(
 ) {
     FlatButton(c, key, label, modifier, background = background, border = border, action = action) {
         Row(Modifier.padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            EmojiView(emoji, c.services.images, 40.dp)
-            Spacer(Modifier.width(8.dp))
+            EmojiView(emoji, c.services.images, Look.panelIcon)
+            Spacer(Modifier.width(12.dp))
             BasicText(
                 label,
                 style = TextStyle(color = textColor, fontWeight = FontWeight.SemiBold),
                 maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 24.sp, stepSize = 1.sp),
+                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 30.sp, stepSize = 1.sp),
             )
         }
     }
