@@ -48,7 +48,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
 - [x] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
-- [ ] Update über GitHub Releases (ADR 0010)
+- [~] Update über GitHub Releases (ADR 0010): Suche geprüft; Download und Installation erst mit einem echten Release testbar, Release-Skript fehlt noch
 
 ## 6. Standardinhalt
 
@@ -87,3 +87,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 16. **Emoji-Auswahl:** Hauttöne und Einzelbestandteile sind ausgeblendet, damit die Auswahl übersichtlich bleibt.
 17. **Hinweis „Vollbildmodus“:** Android zeigt beim ersten Start einmal den System-Hinweis zum Vollbild. Er muss einmal mit
     „Ok“ bestätigt werden (auf dem Tablet am besten durch dich bei der Einrichtung).
+18. **Update erst mit Release testbar:** Die Suche funktioniert (im Emulator geprüft). Für Download und Installation
+    braucht es ein erstes Release (`v0.1.0` mit signiertem APK). Die Installation darf erst danach auf das Tablet.
+    Hinweis: Kommt die Internet-Berechtigung erst durch ein Update hinzu, blockiert Android 10 das Netz bis zur
+    Neuinstallation. Die erste Installation auf dem Tablet enthält sie bereits, daher betrifft das nur den Emulator.

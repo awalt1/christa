@@ -304,6 +304,87 @@ private fun HistorySection(c: AppController) {
     }
 }
 
+// ---- Update (ADR 0010) ----
+
+/** Manuelle Update-Prüfung. Nie automatisch; Meldungen nur hier im Admin-Bereich. */
+@Composable
+private fun UpdateBlock(c: AppController, updater: io.github.awalt1.christa.update.Updater) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var offer by remember { mutableStateOf<io.github.awalt1.christa.update.Release?>(null) }
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var confirm by remember { mutableStateOf(false) }
+    val installed = io.github.awalt1.christa.update.UpdateCheck.parseVersion(c.services.appVersion)
+
+    Text("Update", fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+    Text(
+        "Sucht nach einer neuen Version auf GitHub. Dafür ist kurz eine Internetverbindung nötig, sonst arbeitet die App offline.",
+        color = Look.textMuted,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(enabled = !busy, onClick = {
+            busy = true
+            message = "Suche …"
+            offer = null
+            scope.launch {
+                message = try {
+                    val r = updater.latest()
+                    when {
+                        r == null -> "Das neueste Release enthält keine App-Datei."
+                        installed == null || io.github.awalt1.christa.update.UpdateCheck.isNewer(r.version, installed) -> {
+                            offer = r
+                            "Neue Version verfügbar: ${r.tag}" + if (r.apkSize > 0) " (${r.apkSize / 1_000_000} MB)" else ""
+                        }
+                        else -> "Die App ist aktuell (${c.services.appVersion})."
+                    }
+                } catch (e: Exception) {
+                    e.message ?: "Suche fehlgeschlagen."
+                } finally {
+                    busy = false
+                }
+            }
+        }) { Text("Nach Update suchen") }
+        if (offer != null) Button(enabled = !busy, onClick = { confirm = true }) { Text("Installieren …") }
+    }
+    message?.let { Text(it) }
+    progress?.let { Text("Download: ${(it * 100).roundToInt()} %") }
+
+    val r = offer
+    if (confirm && r != null) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text("${r.tag} installieren?") },
+            text = {
+                Text(
+                    "Die Daten der App bleiben erhalten. Zur Sicherheit vorher unter „Import & Export“ den aktuellen Stand " +
+                        "exportieren. Danach fragt Android, ob die App aktualisiert werden soll. Beim ersten Mal muss dort " +
+                        "„Unbekannte Apps installieren“ für christa erlaubt werden.",
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    confirm = false
+                    busy = true
+                    progress = 0f
+                    scope.launch {
+                        message = try {
+                            updater.downloadAndInstall(r) { progress = it }
+                            "Installation an Android übergeben. Bitte im System-Dialog bestätigen."
+                        } catch (e: Exception) {
+                            e.message ?: "Installation fehlgeschlagen."
+                        } finally {
+                            busy = false
+                            progress = null
+                        }
+                    }
+                }) { Text("Herunterladen und installieren") }
+            },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Abbrechen") } },
+        )
+    }
+}
+
 // ---- Info ----
 
 @Composable
@@ -314,6 +395,10 @@ private fun InfoSection(c: AppController) {
         Text("App für Unterstützte Kommunikation. Copyright (C) 2026 awalt1. Lizenz: GNU GPL 3.0. Quellcode: https://github.com/awalt1/christa")
         Text("Emoji-Grafiken: OpenMoji (https://openmoji.org), Lizenz CC BY-SA 4.0, verkleinert. Deutsche Emoji-Suchbegriffe: Unicode CLDR, Unicode License v3.")
         Text("Der Notfall-Knopf alarmiert niemanden. Er spielt nur ein lautes Signal und spricht einen Satz.", color = Look.emergency)
+        c.services.updater?.let {
+            HorizontalDivider()
+            UpdateBlock(c, it)
+        }
         if (c.brokenContentKept) {
             HorizontalDivider()
             Text(

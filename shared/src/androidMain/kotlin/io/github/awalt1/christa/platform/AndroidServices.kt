@@ -56,6 +56,7 @@ class AndroidServices(activity: ComponentActivity) {
         images = JvmImageLoader(storage),
         device = AndroidDevice(ctx),
         appVersion = appVersion(ctx),
+        updater = AndroidUpdater(ctx),
     )
 
     fun shutdown() {

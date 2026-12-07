@@ -15,6 +15,8 @@ class AppServices(
     val images: ImageLoader,
     val device: Device,
     val appVersion: String,
+    /** Update über GitHub Releases, nur auf Android (ADR 0010). */
+    val updater: io.github.awalt1.christa.update.Updater? = null,
 )
 
 /** Stand beim Start (ADR 0011, 0014). */
