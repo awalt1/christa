@@ -18,6 +18,8 @@
     <!-- allowBackup=false: keine Cloud-Sicherung (ADR 0011). -->
     <application
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="christa"
         android:supportsRtl="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
