@@ -45,9 +45,11 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 ## 5. Optionen (Admin-Bereich)
 
 - [x] Einstellungen: Teilschritte, Sperrzeit, Kachelgröße, Klick-Ton, Vibration
-- [x] Stimme: „Stimme ändern …“ öffnet die Sprachausgabe-Einstellungen von Android (Engine und Stimme wählen),
-  bei der Rückkehr verbindet sich die App neu mit der dort eingestellten Engine; daneben „Sprachausgabe testen“.
-  Darunter ein Hinweis auf die Open-Source-Engine SherpaTTS mit Link zu F-Droid und Haftungsausschluss
+- [x] Stimme: Auswahl direkt in der App über alle installierten Engines (z. B. Google und SherpaTTS), nach Engine
+  gruppiert als „Stimme 1, 2 …“; nur installierte Stimmen, die ohne Netz sprechen. Ein Tipp wählt und spricht den
+  Probesatz. Gespeichert je Sprache als `voice_de`/`voice_en` = `engine:stimme`; fehlt sie, gilt der Standard.
+  Die Liste wird beim Öffnen und nach der Rückkehr in die App neu gesucht. „Weitere Einstellungen …“ öffnet die
+  Android-Einstellungen. Darunter ein Hinweis auf SherpaTTS mit Link zu F-Droid und Haftungsausschluss
 - [x] Personen: anlegen, bearbeiten, sortieren, löschen, Grammatik mit Vorschau (ADR 0016)
 - [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen

@@ -79,7 +79,7 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
                 loadWarnings = s.warnings
                 needsLanguageChoice = s.firstStart && s.settings.language == null
             }
-            runCatching { services.speech.setLanguage(settings.effectiveLanguage) }
+            runCatching { services.speech.setLanguage(settings.effectiveLanguage, settings.voiceFor(settings.effectiveLanguage)) }
             loaded = true
         }
     }
@@ -104,7 +104,19 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
     /** Sprache der Bedienung und der Sprachausgabe ändern; der Inhalt bleibt unverändert (ADR 0025). */
     fun setLanguage(language: Language) {
         updateSettings(settings.copy(language = language))
-        runCatching { services.speech.setLanguage(language) }
+        runCatching { services.speech.setLanguage(language, settings.voiceFor(language)) }
+    }
+
+    /**
+     * Stimme für die eingestellte Sprache wählen (VoiceOption.key, 
+ull = Standard des Systems), speichern
+     * und mit dem Probesatz vorsprechen. Wechselt die Engine, wird der Satz gesprochen, sobald sie bereit ist.
+     */
+    fun chooseVoice(key: String?) {
+        val language = settings.effectiveLanguage
+        updateSettings(settings.withVoice(language, key))
+        runCatching { services.speech.setLanguage(language, key) }
+        speak(strings.speechTestSentence)
     }
 
     private fun applyContent(c: Content) {

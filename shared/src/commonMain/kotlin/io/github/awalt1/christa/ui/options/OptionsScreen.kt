@@ -3,6 +3,8 @@ package io.github.awalt1.christa.ui.options
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -25,6 +27,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -102,6 +107,63 @@ fun OptionsScreen(c: AppController) {
 
 // ---- Einstellungen ----
 
+/**
+ * Stimmenauswahl über alle installierten Engines (z. B. Google und SherpaTTS), gruppiert nach Engine.
+ * Ein Tipp wählt die Stimme, speichert sie und spricht den Probesatz.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun VoiceChooser(c: AppController) {
+    val str = c.strings
+    val speech = c.services.speech
+    val list by speech.voiceList.collectAsState()
+    val language = c.settings.effectiveLanguage
+    LaunchedEffect(language) { speech.refreshVoices() }
+    // Zurück aus Browser oder Systemeinstellungen: Vielleicht wurde eine Engine oder Stimme installiert.
+    var wasPaused by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        if (wasPaused) speech.refreshVoices()
+        onPauseOrDispose { wasPaused = true }
+    }
+    val stored = c.settings.voiceFor(language)
+    val selected = stored?.takeIf { key -> list.searching || list.options.any { it.key == key } }
+
+    @Composable
+    fun choice(label: String, key: String?) {
+        val modifier = Modifier.height(56.dp)
+        if (key == selected) {
+            Button(onClick = { c.chooseVoice(key) }, modifier = modifier) { Text(label, fontSize = 18.sp) }
+        } else {
+            OutlinedButton(onClick = { c.chooseVoice(key) }, modifier = modifier) { Text(label, fontSize = 18.sp) }
+        }
+    }
+
+    Text(str.voiceTitle, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+    Text(str.voiceHint, color = Look.textMuted)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        choice(str.voiceDefault, null)
+    }
+    for (options in list.options.groupBy { it.engine }.values) {
+        Text(options.first().engineLabel, fontWeight = FontWeight.Medium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            for (o in options) choice(str.voiceNumber(o.number), o.key)
+        }
+    }
+    when {
+        list.searching -> Text(str.voicesSearching, color = Look.textMuted)
+        list.options.isEmpty() -> Text(str.voicesNone, color = Look.textMuted)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = { speech.speak(str.speechTestSentence, c.settings.speechRate) }) { Text(str.testSpeech) }
+        OutlinedButton(onClick = { speech.openSettings() }) { Text(str.moreSpeechSettings) }
+    }
+    val uriHandler = LocalUriHandler.current
+    Text(str.betterVoiceInfo, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    TextButton(onClick = { runCatching { uriHandler.openUri(Strings.SHERPA_TTS_URL) } }) {
+        Text(str.betterVoiceLink)
+    }
+}
+
 @Composable
 private fun SettingsSection(c: AppController) {
     val s = c.settings
@@ -152,18 +214,10 @@ private fun SettingsSection(c: AppController) {
             str.speechRateTitle, "${(s.speechRate * 100).roundToInt()} %",
             s.speechRate, Settings.RATE_MIN..Settings.RATE_MAX, steps = 14,
         ) { set(s.copy(speechRate = (it * 10).roundToInt() / 10f)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = { c.services.speech.speak(str.speechTestSentence, s.speechRate) }) { Text(str.testSpeech) }
-            if (c.services.speech.canOpenSettings) {
-                OutlinedButton(onClick = { c.services.speech.openSettings() }) { Text(str.voiceSettings) }
-            }
-        }
         if (c.services.speech.canOpenSettings) {
-            val uriHandler = LocalUriHandler.current
-            Text(str.betterVoiceInfo, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = { runCatching { uriHandler.openUri(Strings.SHERPA_TTS_URL) } }) {
-                Text(str.betterVoiceLink)
-            }
+            VoiceChooser(c)
+        } else {
+            OutlinedButton(onClick = { c.services.speech.speak(str.speechTestSentence, s.speechRate) }) { Text(str.testSpeech) }
         }
         SliderRow(
             str.gearHoldTitle, str.gearHoldValue(s.optionsHoldMs / 1000.0),

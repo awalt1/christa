@@ -5,6 +5,7 @@ import io.github.awalt1.christa.content.ParseResult
 import io.github.awalt1.christa.content.TEST_YAML
 import io.github.awalt1.christa.content.parseOk
 import io.github.awalt1.christa.i18n.Language
+import io.github.awalt1.christa.platform.VoiceOption
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
 import kotlinx.coroutines.CoroutineScope
@@ -124,12 +125,26 @@ class StorageTest {
     fun settingsAndHistoryRoundTrip() {
         val st = storage()
         st.load()
-        val settings = Settings(partialSteps = false, lockMs = 800, columns = 3, speechRate = 0.8f)
+        val settings = Settings(
+            partialSteps = false, lockMs = 800, columns = 3, speechRate = 0.8f,
+            voiceDe = "com.google.android.tts:de-de-x-nfh#female_2-local", voiceEn = "org.example.tts:",
+        )
         st.saveSettings(settings)
         st.saveHistory(History().add("Ich habe Durst.", "2026-12-07T08:00:00Z").add("Ja \"genau\"", "t"))
         val again = storage().load()
         assertEquals(settings, again.settings)
         assertEquals(listOf("Ja \"genau\"", "Ich habe Durst."), again.history.entries.map { it.text })
+    }
+
+    @Test
+    fun voiceKeyParsing() {
+        assertEquals("a.b" to "x:y#z", VoiceOption.parse("a.b:x:y#z"))
+        assertEquals("a.b" to null, VoiceOption.parse("a.b:"))
+        assertEquals(null, VoiceOption.parse(""))
+        assertEquals(null, VoiceOption.parse(":stimme"))
+        assertEquals(null, VoiceOption.parse(null))
+        assertEquals("a.b:x", VoiceOption("a.b", "A", "x", 1).key)
+        assertEquals("a.b:", VoiceOption("a.b", "A", null, 1).key)
     }
 
     @Test

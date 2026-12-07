@@ -13,6 +13,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.OpenableColumns
 import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import io.github.awalt1.christa.audio.Tones
@@ -29,6 +30,13 @@ import io.github.awalt1.christa.storage.PlatformFileDialogs
 import io.github.awalt1.christa.storage.SaveTarget
 import io.github.awalt1.christa.storage.ZipPackages
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
@@ -97,10 +105,17 @@ class AndroidServices(activity: ComponentActivity) {
 /**
  * Android-TextToSpeech mit der Stimme der eingestellten Sprache (ADR 0025).
  * Initialisierung asynchron, Kacheln sind sofort bedienbar (ADR 0014).
+ *
+ * Die Stimme kann aus allen installierten Engines gewählt werden (z. B. Google oder SherpaTTS). Gespeichert wird
+ * `engine:stimme` ([VoiceOption.key]); die App verbindet sich dann gezielt mit dieser Engine, unabhängig von der
+ * Systemeinstellung. Ist die Engine nicht mehr installiert, nimmt Android die Standard-Engine.
  */
 class AndroidSpeech(private val ctx: Context) : Speech {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val _state = MutableStateFlow(SpeechState.INITIALIZING)
     override val state: StateFlow<SpeechState> = _state
+    private val _voiceList = MutableStateFlow(VoiceList())
+    override val voiceList: StateFlow<VoiceList> = _voiceList
     private var tts: TextToSpeech? = null
 
     @Volatile
@@ -109,23 +124,38 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     @Volatile
     private var language: Language = Language.DEFAULT
 
+    /** Gewählte Stimme als [VoiceOption.key], `null` = Standard des Systems. */
+    @Volatile
+    private var voiceKey: String? = null
+
+    /** Engine der aktuellen Verbindung, `null` = Standard-Engine des Systems. */
+    private var connectedEngine: String? = null
+
+    /** Text, der während des Verbindens angefordert wurde; wird gesprochen, sobald die Stimme bereit ist. */
+    private var pending: Pair<String, Float>? = null
+
     /** Nach dem Besuch der Systemeinstellungen beim nächsten Fortsetzen neu verbinden. */
     private var reconnectOnResume = false
 
     @Volatile
     private var connection = 0
 
+    private var search: Job? = null
+
     init {
         connect()
     }
 
-    /** Verbindet mit der aktuellen Standard-Engine des Systems. */
+    /** Verbindet mit der Engine der gewählten Stimme, ohne Wahl mit der Standard-Engine des Systems. */
     private fun connect() {
+        runCatching { tts?.shutdown() }
         ready = false
         _state.value = SpeechState.INITIALIZING
+        val engine = VoiceOption.parse(voiceKey)?.first
+        connectedEngine = engine
         val generation = ++connection
         tts = runCatching {
-            TextToSpeech(ctx) { status ->
+            TextToSpeech(ctx, { status ->
                 // Eine ältere Verbindung, die inzwischen ersetzt wurde, meldet sich nicht mehr.
                 if (generation != connection) return@TextToSpeech
                 if (status != TextToSpeech.SUCCESS) {
@@ -134,7 +164,7 @@ class AndroidSpeech(private val ctx: Context) : Speech {
                 }
                 ready = true
                 applyLanguage()
-            }
+            }, engine)
         }.getOrElse {
             _state.value = SpeechState.UNAVAILABLE
             null
@@ -152,38 +182,122 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     }
 
     /**
-     * Aufruf aus `onResume` der Activity. Wurde in den Einstellungen Engine oder Stimme gewechselt, gilt das erst
-     * für eine neue Verbindung, deshalb wird die alte geschlossen und neu verbunden.
+     * Aufruf aus `onResume` der Activity. Nach den Systemeinstellungen neu verbinden, denn dort kann die
+     * Standard-Engine oder deren Stimme gewechselt worden sein. Die Stimmenliste frischt die Oberfläche auf.
      */
     fun onResume() {
         if (!reconnectOnResume) return
         reconnectOnResume = false
-        runCatching { tts?.shutdown() }
-        tts = null
         connect()
     }
 
-    override fun setLanguage(language: Language) {
+    override fun setLanguage(language: Language, voice: String?) {
+        val engineChanged = VoiceOption.parse(voice)?.first != connectedEngine
         this.language = language
-        if (ready) applyLanguage()
+        this.voiceKey = voice
+        if (engineChanged) connect() else if (ready) applyLanguage()
     }
 
-    /** Erste verfügbare Stimme der Sprache, z. B. für Englisch erst britisch, dann amerikanisch. */
+    /**
+     * Erste verfügbare Sprachvariante, z. B. für Englisch erst britisch, dann amerikanisch. Danach die gewählte
+     * Stimme, falls diese Engine sie offline anbietet; sonst bleibt die Standardstimme der Engine.
+     */
     private fun applyLanguage() {
         val t = tts ?: return
-        val candidates = when (language) {
-            Language.DE -> listOf(Locale.GERMANY, Locale.GERMAN)
-            Language.EN -> listOf(Locale.UK, Locale.US, Locale.ENGLISH)
-        }
-        val ok = candidates.any { locale ->
+        val locale = localeCandidates(language).firstOrNull { locale ->
             val r = runCatching { t.setLanguage(locale) }.getOrNull()
             r != null && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
         }
-        _state.value = if (ok) SpeechState.READY else SpeechState.UNAVAILABLE
+        if (locale == null) {
+            _state.value = SpeechState.UNAVAILABLE
+            return
+        }
+        val name = VoiceOption.parse(voiceKey)?.second
+        if (name != null) offlineVoices(t, locale).firstOrNull { it.name == name }?.let { v -> runCatching { t.voice = v } }
+        _state.value = SpeechState.READY
+        pending?.let { (text, rate) ->
+            pending = null
+            speak(text, rate)
+        }
+    }
+
+    /**
+     * Fragt jede installierte Engine nach ihren offline nutzbaren Stimmen für die eingestellte Sprache. Dafür wird
+     * jede Engine kurz verbunden und wieder getrennt; die laufende Sprachausgabe bleibt davon unberührt.
+     */
+    override fun refreshVoices() {
+        search?.cancel()
+        search = scope.launch {
+            _voiceList.value = _voiceList.value.copy(searching = true)
+            val engines = runCatching { tts?.engines }.getOrNull().orEmpty()
+            val locales = localeCandidates(language)
+            val found = mutableListOf<VoiceOption>()
+            for (engine in engines) {
+                val probe = probe(engine.name) ?: continue
+                try {
+                    val locale = locales.firstOrNull {
+                        (runCatching { probe.isLanguageAvailable(it) }.getOrNull() ?: -1) >= TextToSpeech.LANG_AVAILABLE
+                    } ?: continue
+                    val voices = offlineVoices(probe, locale)
+                    val label = engine.label?.toString()?.ifBlank { null } ?: engine.name
+                    if (voices.isEmpty()) {
+                        // Engine meldet keine einzelnen Stimmen: eine Wahl für ihre Standardstimme.
+                        found += VoiceOption(engine.name, label, null, 1)
+                    } else {
+                        voices.forEachIndexed { i, v -> found += VoiceOption(engine.name, label, v.name, i + 1) }
+                    }
+                } finally {
+                    runCatching { probe.shutdown() }
+                }
+            }
+            _voiceList.value = VoiceList(searching = false, options = found)
+        }
+    }
+
+    /** Verbindet kurz mit [engine]; `null`, wenn sie nicht rechtzeitig bereit ist. */
+    private suspend fun probe(engine: String): TextToSpeech? {
+        val done = CompletableDeferred<Boolean>()
+        val t = runCatching {
+            TextToSpeech(ctx, { done.complete(it == TextToSpeech.SUCCESS) }, engine)
+        }.getOrNull() ?: return null
+        val ok = withTimeoutOrNull(PROBE_TIMEOUT_MS) { done.await() } == true
+        if (!ok) {
+            runCatching { t.shutdown() }
+            return null
+        }
+        return t
+    }
+
+    private fun localeCandidates(language: Language): List<Locale> = when (language) {
+        Language.DE -> listOf(Locale.GERMANY, Locale.GERMAN)
+        Language.EN -> listOf(Locale.UK, Locale.US, Locale.ENGLISH)
+    }
+
+    /** Installierte Stimmen der Sprachvariante, die ohne Netz sprechen, nach Kennung sortiert (feste Reihenfolge). */
+    private fun offlineVoices(t: TextToSpeech, locale: Locale): List<Voice> = runCatching {
+        t.voices.orEmpty()
+            .filter { v ->
+                matches(v.locale, locale) &&
+                    !v.isNetworkConnectionRequired &&
+                    TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in v.features.orEmpty()
+            }
+            .sortedBy { it.name }
+    }.getOrDefault(emptyList())
+
+    /** Gleiche Sprache und, falls angegeben, gleiches Land; über ISO-3-Codes, weil Engines beide Formen melden. */
+    private fun matches(voice: Locale, wanted: Locale): Boolean {
+        fun lang(l: Locale) = runCatching { l.isO3Language }.getOrNull() ?: l.language
+        fun country(l: Locale) = runCatching { l.isO3Country }.getOrNull() ?: l.country
+        if (lang(voice) != lang(wanted)) return false
+        return wanted.country.isEmpty() || voice.country.isEmpty() || country(voice) == country(wanted)
     }
 
     override fun speak(text: String, rate: Float) {
         val t = tts ?: return
+        if (_state.value == SpeechState.INITIALIZING) {
+            pending = text to rate
+            return
+        }
         if (_state.value != SpeechState.READY) return
         runCatching {
             t.setSpeechRate(rate)
@@ -193,10 +307,12 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     }
 
     override fun stop() {
+        pending = null
         runCatching { tts?.stop() }
     }
 
     fun shutdown() {
+        scope.cancel()
         runCatching { tts?.shutdown() }
         tts = null
     }
@@ -204,6 +320,9 @@ class AndroidSpeech(private val ctx: Context) : Speech {
     private companion object {
         /** Systemeinstellungen der Sprachausgabe (keine öffentliche Konstante im SDK). */
         const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
+
+        /** Höchstens so lange auf eine Engine warten; neuronale Stimmen laden beim Start ihr Modell. */
+        const val PROBE_TIMEOUT_MS = 15_000L
     }
 }
 

@@ -67,7 +67,7 @@ class DesktopSpeech : Speech {
     @Volatile
     private var language: Language = Language.DEFAULT
 
-    override fun setLanguage(language: Language) {
+    override fun setLanguage(language: Language, voice: String?) {
         this.language = language
     }
 

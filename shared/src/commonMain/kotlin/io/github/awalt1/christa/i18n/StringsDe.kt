@@ -87,10 +87,16 @@ object StringsDe : Strings {
     override val emergencySentenceLabel = "Notfall-Satz"
     override val applySentence = "Satz übernehmen"
     override val testSpeech = "Sprachausgabe testen"
-    override val voiceSettings = "Stimme ändern …"
+    override val voiceTitle = "Stimme"
+    override val voiceHint = "Antippen wählt die Stimme und spricht einen Probesatz."
+    override val voiceDefault = "Standard"
+    override fun voiceNumber(n: Int) = "Stimme $n"
+    override val voicesSearching = "Stimmen werden gesucht …"
+    override val voicesNone = "Keine weiteren Stimmen für diese Sprache gefunden."
+    override val moreSpeechSettings = "Weitere Einstellungen …"
     override val betterVoiceInfo =
         "Natürlichere Offline-Stimmen bietet zum Beispiel die kostenlose Open-Source-App SherpaTTS. " +
-            "Nach der Installation dort eine deutsche Stimme laden und sie über „Stimme ändern …“ auswählen. " +
+            "Nach der Installation dort eine Stimme laden, danach erscheint sie hier in der Auswahl. " +
             "SherpaTTS ist ein Angebot Dritter und gehört nicht zu dieser App. Installation und Nutzung erfolgen " +
             "auf eigene Verantwortung, für fremde Apps und Inhalte übernehmen wir keine Haftung."
     override val betterVoiceLink = "SherpaTTS bei F-Droid öffnen (Internet nötig)"

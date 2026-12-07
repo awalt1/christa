@@ -88,14 +88,52 @@ interface ContentExchange {
     suspend fun pickImage(): ByteArray?
 }
 
+/**
+ * Eine wählbare Stimme: Engine (Paketname, z. B. Google oder SherpaTTS) und Stimme dieser Engine.
+ * [voice] `null` heißt Standardstimme der Engine, für Engines, die keine einzelnen Stimmen melden.
+ * [number] zählt die Stimmen je Engine ab 1 für die Anzeige.
+ */
+data class VoiceOption(val engine: String, val engineLabel: String, val voice: String?, val number: Int) {
+    /** Gespeicherte Form in `settings.yaml`: `engine:stimme`, Paketnamen enthalten keinen Doppelpunkt. */
+    val key: String get() = "$engine:${voice.orEmpty()}"
+
+    companion object {
+        /** Zerlegt einen [key] in Engine und Stimme; `null` bei leerem oder ungültigem Wert. */
+        fun parse(key: String?): Pair<String, String?>? {
+            val k = key?.trim().orEmpty()
+            val i = k.indexOf(':')
+            if (i <= 0) return null
+            return k.substring(0, i) to k.substring(i + 1).ifEmpty { null }
+        }
+    }
+}
+
+/** Ergebnis der Stimmensuche; [searching], solange noch Engines abgefragt werden. */
+data class VoiceList(val searching: Boolean = false, val options: List<VoiceOption> = emptyList())
+
 /** Zustand der Sprachausgabe (ADR 0014). */
 enum class SpeechState { INITIALIZING, READY, UNAVAILABLE }
 
 interface Speech {
     val state: kotlinx.coroutines.flow.StateFlow<SpeechState>
 
-    /** Stimme für [language] wählen (ADR 0025). Fehlt sie, gilt die Sprachausgabe als nicht verfügbar. */
-    fun setLanguage(language: Language)
+    /**
+     * Sprache [language] (ADR 0025) und Stimme [voice] einstellen. [voice] ist ein [VoiceOption.key];
+     * `null` heißt Standard des Systems. Ist die Engine oder Stimme nicht mehr installiert, gilt ebenfalls der
+     * Standard. Fehlt die Sprache ganz, gilt die Sprachausgabe als nicht verfügbar.
+     */
+    fun setLanguage(language: Language, voice: String? = null)
+
+    /** Offline nutzbare Stimmen aller installierten Engines für die eingestellte Sprache. */
+    val voiceList: kotlinx.coroutines.flow.StateFlow<VoiceList> get() = NO_VOICES
+
+    /** Sucht die Stimmen neu, z. B. wenn die Optionen geöffnet werden oder eine Engine installiert wurde. */
+    fun refreshVoices() {}
+
+    companion object {
+        private val NO_VOICES: kotlinx.coroutines.flow.StateFlow<VoiceList> =
+            kotlinx.coroutines.flow.MutableStateFlow(VoiceList())
+    }
     fun speak(text: String, rate: Float)
     fun stop()
 

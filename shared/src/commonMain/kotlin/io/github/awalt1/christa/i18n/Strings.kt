@@ -89,7 +89,13 @@ interface Strings {
     val emergencySentenceLabel: String
     val applySentence: String
     val testSpeech: String
-    val voiceSettings: String
+    val voiceTitle: String
+    val voiceHint: String
+    val voiceDefault: String
+    fun voiceNumber(n: Int): String
+    val voicesSearching: String
+    val voicesNone: String
+    val moreSpeechSettings: String
     val betterVoiceInfo: String
     val betterVoiceLink: String
     val testBell: String

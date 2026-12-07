@@ -34,8 +34,24 @@ data class Settings(
      * Sprachwechsel mitwechselt (ADR 0025).
      */
     val emergencySentence: String? = null,
+    /**
+     * Gewählte Stimme je Sprache als `engine:stimme` (`VoiceOption.key`, z. B. `com.google.android.tts:de-de-x-deb-local`).
+     * `null`: der Standard des Systems. Fehlen Engine oder Stimme auf dem Gerät, gilt ebenfalls der Standard.
+     */
+    val voiceDe: String? = null,
+    val voiceEn: String? = null,
 ) {
     val effectiveLanguage: Language get() = language ?: Language.DEFAULT
+
+    fun voiceFor(language: Language): String? = when (language) {
+        Language.DE -> voiceDe
+        Language.EN -> voiceEn
+    }
+
+    fun withVoice(language: Language, voice: String?): Settings = when (language) {
+        Language.DE -> copy(voiceDe = voice)
+        Language.EN -> copy(voiceEn = voice)
+    }
 
     /** Der Satz, der beim Notfall gesprochen wird. */
     val effectiveEmergencySentence: String get() = emergencySentence ?: effectiveLanguage.strings.defaultEmergencySentence
@@ -78,6 +94,8 @@ object SettingsCodec {
             optionsHoldMs = i("options_hold_ms", d.optionsHoldMs, Settings.HOLD_RANGE),
             // Vor ADR 0025 stand hier immer ein Satz, meist der deutsche Standardsatz: Der zählt nicht als eigener.
             emergencySentence = s("emergency_sentence")?.let { Settings.customEmergencySentence(it) },
+            voiceDe = s("voice_de")?.takeIf { it.isNotEmpty() },
+            voiceEn = s("voice_en")?.takeIf { it.isNotEmpty() },
         )
     }
 
@@ -94,6 +112,8 @@ object SettingsCodec {
         s.emergencySentence?.let {
             append("emergency_sentence: ").append(io.github.awalt1.christa.content.ContentWriter.forceQuote(it)).append('\n')
         }
+        s.voiceDe?.let { append("voice_de: ").append(io.github.awalt1.christa.content.ContentWriter.forceQuote(it)).append('\n') }
+        s.voiceEn?.let { append("voice_en: ").append(io.github.awalt1.christa.content.ContentWriter.forceQuote(it)).append('\n') }
     }
 }
 
