@@ -48,7 +48,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Import und Export (Android: Datei-Dialog des Systems, Desktop: Dateiauswahl)
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
 - [x] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
-- [~] Update über GitHub Releases (ADR 0010): Suche geprüft; Download und Installation erst mit einem echten Release testbar, Release-Skript fehlt noch
+- [~] Update über GitHub Releases (ADR 0010): Suche geprüft; Download und Installation erst mit einem echten Release testbar; Release-Skript `tools/release.ps1`
 
 ## 6. Standardinhalt
 
