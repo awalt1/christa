@@ -6,6 +6,9 @@
 - **Ersetzt:** den Abschnitt „Blättern“ in ADR 0012 und die Blätter-Buttons rechts in ADR 0013
 - **Änderung (2026-12-07):** Die Vorschau ist grau und blendet zum Bildschirmrand hin aus (Verlauf). Der Pfeil steht in
   einem Kreis in der Farbe des Themas, auf der Startseite neutral. So lenken bunte Motive nicht vom Pfeil ab.
+  Die Leiste hat keinen eigenen Rahmen mehr: Die Vorschau liegt auf dem Hintergrund und läuft zum Bildschirmrand hin
+  ganz aus. Der Blätter-Button ist eine farbige Pille mit Pfeil und Seitenpunkten (● ○), die Seitenanzeige „2 / 3“
+  entfällt (ab sieben Seiten steht sie in der Pille). Getippt werden darf weiterhin auf die ganze Leiste.
 
 ## Kontext
 

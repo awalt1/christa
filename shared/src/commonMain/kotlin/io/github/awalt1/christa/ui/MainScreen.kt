@@ -277,7 +277,7 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
     val accent = c.path.steps.lastOrNull { it.tile.color != null }?.let { tileColor(it.tile.color) } ?: Look.pagingNeutral
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.width(g.width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
-            PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }, accent) {
+            PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }, c.page, pageCount, accent) {
                 PreviewRow(c, previous, g.edge, showBottom = true)
             }
             Box(Modifier.size(g.width, g.height)) {
@@ -297,7 +297,7 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
             }
             PagingBar(
                 c, up = false, active = c.page < pageCount - 1, Modifier.fillMaxWidth().height(barHeight),
-                { c.pageDown(pageCount) }, accent, overlay = { PageIndicator(c.page, pageCount) },
+                { c.pageDown(pageCount) }, c.page, pageCount, accent,
             ) {
                 PreviewRow(c, next, g.edge, showBottom = false)
             }
@@ -319,7 +319,9 @@ private fun Tile(c: AppController, t: VisibleTile, edge: Dp) {
 }
 
 /**
- * Blätterleiste über die ganze Breite (ADR 0026). Gibt es in ihre Richtung nichts mehr, bleibt sie leer und
+ * Blätterleiste über die ganze Breite (ADR 0026). Sie hat keinen eigenen Rahmen: Die Vorschau liegt auf dem
+ * Hintergrund und läuft zum Bildschirmrand hin aus, darüber sitzt ein farbiger Blätter-Button mit Pfeil und
+ * Seitenpunkten. Getippt werden darf auf die ganze Leiste. Gibt es in ihre Richtung nichts mehr, bleibt sie leer und
  * reagiert nicht; die Kacheln bleiben trotzdem an ihrem Platz.
  */
 @Composable
@@ -329,26 +331,42 @@ private fun PagingBar(
     active: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
+    page: Int,
+    pageCount: Int,
     accent: Color = Look.pagingNeutral,
-    overlay: @Composable BoxScope.() -> Unit = {},
     preview: @Composable () -> Unit = {},
 ) {
-    Box(modifier) {
+    val key = if (up) "page-up" else "page-down"
+    val label = if (up) c.strings.pageUp else c.strings.pageDown
+    var flashing by remember { mutableStateOf(false) }
+    val trigger = if (c.flashKey == key) c.flashCounter else null
+    LaunchedEffect(trigger) {
+        if (trigger != null) {
+            flashing = true
+            kotlinx.coroutines.delay(Look.FLASH_MS.toLong())
+            flashing = false
+        }
+    }
+    Box(
+        modifier.onTouchDown(label, active) { c.trigger(key, onClick) },
+        contentAlignment = Alignment.Center,
+    ) {
         if (active) {
-            val label = if (up) c.strings.pageUp else c.strings.pageDown
-            FlatButton(c, if (up) "page-up" else "page-down", label, Modifier.fillMaxSize(), action = onClick) {
-                preview()
-                // Der Pfeil ist das Einzige in der Leiste mit Farbe: Hier wird geblättert, die Kacheln sind nur angedeutet.
-                Box(
-                    Modifier.size(Look.pagingArrow).clip(CircleShape).background(accent)
-                        .border(3.dp, Look.surface, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Triangle(up = up, color = Look.surface)
-                }
+            preview()
+            val content = if (flashing) Look.text else Look.surface
+            Row(
+                Modifier.height(Look.pagingButtonHeight)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (flashing) Look.flash else accent)
+                    .border(3.dp, Look.surface, RoundedCornerShape(50))
+                    .padding(horizontal = 28.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Triangle(up = up, color = content)
+                PageDots(page, pageCount, content)
             }
         }
-        overlay()
     }
 }
 
@@ -383,21 +401,28 @@ private fun PreviewRow(c: AppController, tiles: List<VisibleTile>, edge: Dp, sho
     }
 }
 
-/** Seitenanzeige („2 / 3“), klein am rechten Ende der unteren Leiste; nur bei mehr als einer Seite. */
+/** Seitenanzeige im Blätter-Button: ein Punkt je Seite, die aktuelle gefüllt; bei vielen Seiten „2 / 9“. */
 @Composable
-private fun BoxScope.PageIndicator(page: Int, pageCount: Int) {
+private fun PageDots(page: Int, pageCount: Int, color: Color) {
     if (pageCount <= 1) return
-    BasicText(
-        "${page + 1} / $pageCount",
-        Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).clip(RoundedCornerShape(8.dp))
-            .background(Look.surface).padding(horizontal = 10.dp, vertical = 4.dp),
-        style = TextStyle(color = Look.textMuted, fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
-    )
+    if (pageCount > Look.maxPageDots) {
+        BasicText(
+            "${page + 1} / $pageCount",
+            style = TextStyle(color = color, fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+        )
+        return
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        for (i in 0 until pageCount) {
+            val m = Modifier.size(14.dp).clip(CircleShape)
+            Box(if (i == page) m.background(color) else m.border(2.dp, color, CircleShape))
+        }
+    }
 }
 
 @Composable
 private fun Triangle(up: Boolean, color: Color) {
-    Canvas(Modifier.size(44.dp)) {
+    Canvas(Modifier.size(36.dp)) {
         val w = size.width
         val h = size.height
         val p = Path().apply {
@@ -424,7 +449,7 @@ private fun HistoryArea(c: AppController, height: Dp) {
     var page by remember(entries) { mutableStateOf(0) }
     if (page > pageCount - 1) page = pageCount - 1
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
-        PagingBar(c, up = true, active = page > 0, Modifier.fillMaxWidth().height(Look.pagingBarMin), { if (page > 0) page-- })
+        PagingBar(c, up = true, active = page > 0, Modifier.fillMaxWidth().height(Look.pagingBarMin), { if (page > 0) page-- }, page, pageCount)
         Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
             if (entries.isEmpty()) {
                 BasicText(c.strings.historyEmpty, style = TextStyle(color = Look.textMuted, fontSize = 26.sp))
@@ -446,7 +471,7 @@ private fun HistoryArea(c: AppController, height: Dp) {
         }
         PagingBar(
             c, up = false, active = page < pageCount - 1, Modifier.fillMaxWidth().height(Look.pagingBarMin),
-            { if (page < pageCount - 1) page++ }, overlay = { PageIndicator(page, pageCount) },
+            { if (page < pageCount - 1) page++ }, page, pageCount,
         )
     }
 }

@@ -17,8 +17,9 @@ object Look {
     val panelIcon = 60.dp
     val pagingBarMin = 80.dp           // ~1,3 cm; die Blätterleisten bekommen zusätzlich die Resthöhe (ADR 0026)
     const val previewNearAlpha = 0.8f  // Vorschau in den Blätterleisten: Deckkraft zum Raster hin …
-    const val previewFarAlpha = 0.05f  // … und am Bildschirmrand (Verlauf, ADR 0026)
-    val pagingArrow = 64.dp            // Kreis mit dem Pfeil in der Blätterleiste
+    const val previewFarAlpha = 0f     // … und am Bildschirmrand (Verlauf, ADR 0026)
+    val pagingButtonHeight = 60.dp     // Blätter-Button (Pfeil und Seitenpunkte) in der Leiste
+    const val maxPageDots = 6          // darüber zeigt der Blätter-Button „2 / 9“ statt Punkten
     val gap = 12.dp
 
     // Kacheln (ADR 0020)
