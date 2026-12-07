@@ -116,8 +116,10 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 - Bedienung, Sprachausgabe, Klingel und Notfall: entschieden in [ADR 0012](docs/adr/0012-bedienung-und-sprachausgabe.md)
   (Status `Akzeptiert`). Auslösemodus, Haltedauer und Lautstärken werden im Prototyp mit der Person getestet.
-- Freie Sätze: Eine **Buchstabentafel** ist vorerst nicht Teil der App, bleibt aber als spätere Option im Blick.
-  Bei 6–8 Kacheln pro Seite ginge das nur mehrstufig (erst Buchstabengruppe, dann Buchstabe) bzw. mit Wortvorschlägen.
+- Freie Sätze: Kachel „anderes…“ am Ende jeder Ebene, große QWERTZ-Tastatur mit Pfadsatz als Anfang,
+  Autovervollständigung und Vorschlag fürs nächste Wort. Entwurf in
+  [ADR 0028](docs/adr/0028-freitext-tastatur-mit-wortvorschlaegen.md) (Status `Vorgeschlagen`), offen ist die Wahl
+  der Häufigkeitsliste.
 
 ### A. UX und Menüführung
 
