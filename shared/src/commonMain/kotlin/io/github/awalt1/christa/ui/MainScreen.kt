@@ -83,7 +83,8 @@ private fun Header(c: AppController) {
         Modifier.fillMaxWidth().height(Look.headerHeight).padding(Look.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HeaderButton(c, "repeat", c.strings.repeat, "🔁", Modifier.width(Look.headerButtonWidth)) { c.repeat() }
+        // So breit wie die Panel-Buttons darunter, damit beide bündig abschließen.
+        HeaderButton(c, "repeat", c.strings.repeat, "🔁", Modifier.width(Look.panelWidth - Look.gap)) { c.repeat() }
         Spacer(Modifier.width(Look.gap))
         Box(
             Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(12.dp)).background(Look.surface)
