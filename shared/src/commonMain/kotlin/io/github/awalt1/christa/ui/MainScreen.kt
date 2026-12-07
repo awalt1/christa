@@ -70,13 +70,17 @@ fun MainScreen(c: AppController) {
     Column(Modifier.fillMaxSize().background(Look.background)) {
         Header(c)
         Row(Modifier.weight(1f).fillMaxWidth().padding(bottom = Look.gap)) {
-            Panel(c)
-            Spacer(Modifier.width(Look.gap))
-            BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
-                when (c.screen) {
-                    Screen.HISTORY -> HistoryArea(c, maxHeight)
-                    Screen.KEYBOARD -> KeyboardArea(c, maxWidth, maxHeight)
-                    else -> TileArea(c, maxWidth, maxHeight)
+            if (c.screen == Screen.KEYBOARD) {
+                // Auf der Tastatur nur Notfall und Startseite, die Buchstaben gehen über die ganze Breite (ADR 0029).
+                KeyboardArea(c)
+            } else {
+                Panel(c)
+                Spacer(Modifier.width(Look.gap))
+                BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
+                    when (c.screen) {
+                        Screen.HISTORY -> HistoryArea(c, maxHeight)
+                        else -> TileArea(c, maxWidth, maxHeight)
+                    }
                 }
             }
         }
@@ -182,28 +186,44 @@ private fun Gear(c: AppController) {
 
 // ---- Panel ----
 
+/**
+ * Panel von oben nach unten: Notfall, Klingel, Verlauf, Ja, Nein, Startseite (ADR 0029). Der Notfall liegt fern der
+ * unteren Kante, an der die Hände ruhen, mit etwas mehr Abstand zu „Nochmal sagen“ darüber.
+ */
 @Composable
 private fun Panel(c: AppController) {
     // Immer sichtbar, nicht einklappbar: Ein Griff ließe sich aus Versehen treffen (ADR 0027).
-    val emergency by c.services.sounds.emergencyActive.collectAsState()
     Column(
-        Modifier.fillMaxHeight().width(Look.panelWidth).padding(start = Look.gap),
+        Modifier.fillMaxHeight().width(Look.panelWidth).padding(start = Look.gap, top = Look.emergencyTopGap),
         verticalArrangement = Arrangement.spacedBy(Look.gap),
     ) {
         val m = Modifier.weight(1f).fillMaxWidth()
         val s = c.strings
-        PanelButton(c, "home", s.home, "🏠", m) { c.home() }
-        PanelButton(c, "history", s.history, "🕘", m) { c.openHistory() }
+        EmergencyButton(c, m)
         PanelButton(c, "bell", s.bell, "🔔", m) { c.bell() }
-        PanelButton(
-            c, "emergency", if (emergency) s.emergencyStop else s.emergency, "🚨", m,
-            background = if (emergency) Look.emergencyActive else Look.surface,
-            border = Look.emergency,
-            textColor = if (emergency) Color.White else Look.emergency,
-        ) { c.toggleEmergency() }
+        PanelButton(c, "history", s.history, "🕘", m) { c.openHistory() }
         PanelButton(c, "yes", s.yes, "👍", m) { c.yes() }
         PanelButton(c, "no", s.no, "👎", m) { c.no() }
+        HomeButton(c, m)
     }
+}
+
+/** Notfall: lautes Signal und fester Satz, erneutes Antippen beendet es (ADR 0012). */
+@Composable
+internal fun EmergencyButton(c: AppController, modifier: Modifier) {
+    val emergency by c.services.sounds.emergencyActive.collectAsState()
+    val s = c.strings
+    PanelButton(
+        c, "emergency", if (emergency) s.emergencyStop else s.emergency, "🚨", modifier,
+        background = if (emergency) Look.emergencyActive else Look.surface,
+        border = Look.emergency,
+        textColor = if (emergency) Color.White else Look.emergency,
+    ) { c.toggleEmergency() }
+}
+
+@Composable
+internal fun HomeButton(c: AppController, modifier: Modifier) {
+    PanelButton(c, "home", c.strings.home, "🏠", modifier) { c.home() }
 }
 
 @Composable

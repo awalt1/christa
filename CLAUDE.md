@@ -129,7 +129,9 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
   [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) und [ADR 0016](docs/adr/0016-personen-und-platzhalter.md)
   (beide `Akzeptiert`). Die offenen Fragen des Entwurfs (Abschnitt 9) sind entschieden, als Nächstes wird das
   Paket als YAML angelegt.
-- Bildschirmaufbau (Kopfleiste, festes Panel mit Startseite, Verlauf, Klingel, Notfall, Ja, Nein, [ADR 0027](docs/adr/0027-panel-immer-sichtbar.md)):
+- Bildschirmaufbau (Kopfleiste, festes Panel von oben nach unten Notfall, Klingel, Verlauf, Ja, Nein, Startseite,
+  [ADR 0027](docs/adr/0027-panel-immer-sichtbar.md), [ADR 0029](docs/adr/0029-panel-reihenfolge-und-tastatur.md);
+  auf der Tastatur nur Notfall und Startseite):
   Entschieden in [ADR 0013](docs/adr/0013-bildschirmaufbau.md) (Status `Akzeptiert`). Blättern über Leisten oben und
   unten mit angeschnittener Nachbarreihe ([ADR 0026](docs/adr/0026-blaetterleisten-mit-vorschau.md)).
 - Zusammenspiel mit Android-Bedienungshilfen (Touch-Verzögerung, Bildschirm fixieren) und Kiosk-Betrieb.

@@ -15,6 +15,7 @@ object Look {
     val gearWidth = 64.dp              // Zahnrad: klein, nur für Bezugspersonen
     val panelWidth = 240.dp            // ~3,8 cm, fest sichtbar (ADR 0027). Bei 4 × 2 bis ~250 dp, ohne dass Kacheln schrumpfen
     val panelIcon = 60.dp
+    val emergencyTopGap = 12.dp        // zusätzlicher Abstand zwischen „Nochmal sagen“ und dem Notfall (ADR 0029)
     val pagingBarMin = 80.dp           // ~1,3 cm; die Blätterleisten bekommen zusätzlich die Resthöhe (ADR 0026)
     const val previewNearAlpha = 0.8f  // Vorschau in den Blätterleisten: Deckkraft zum Raster hin …
     const val previewFarAlpha = 0f     // … und am Bildschirmrand (Verlauf, ADR 0026)

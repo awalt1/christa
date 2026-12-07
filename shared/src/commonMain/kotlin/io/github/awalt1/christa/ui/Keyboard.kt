@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,19 +36,27 @@ import io.github.awalt1.christa.keyboard.KeyboardLayout
  * Tastatur für Freitext (ADR 0028): eine Reihe Wortvorschläge, drei Buchstabenreihen ohne Umschalttaste und eine Reihe
  * mit Wort löschen, Leertaste und Sprechen. Alle Tasten lösen beim Berühren aus, mit eigener, kürzerer Sperrzeit.
  * Der Text steht in der Kopfleiste.
+ *
+ * Vom Panel bleiben nur Notfall (oben links) und Startseite (unten links) an ihrem gewohnten Platz, die
+ * Buchstabenreihen gehen dazwischen über die ganze Breite (ADR 0029).
  */
 @Composable
-fun KeyboardArea(c: AppController, @Suppress("UNUSED_PARAMETER") width: Dp, @Suppress("UNUSED_PARAMETER") height: Dp) {
+fun KeyboardArea(c: AppController) {
     val layout = c.keyboardLayout
+    val side = Modifier.width(Look.panelWidth - Look.gap).fillMaxHeight()
     Column(
-        Modifier.fillMaxSize().padding(end = Look.gap),
+        Modifier.fillMaxSize().padding(start = Look.gap, end = Look.gap, top = Look.emergencyTopGap),
         verticalArrangement = Arrangement.spacedBy(Look.keyGap),
     ) {
-        Suggestions(c, Modifier.weight(1f).fillMaxWidth())
-        KeyRow(Modifier.weight(1f)) {
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            EmergencyButton(c, side)
+            Spacer(Modifier.width(Look.gap))
+            Suggestions(c, Modifier.weight(1f).fillMaxHeight())
+        }
+        KeyRow(Modifier.weight(1f).fillMaxWidth()) {
             for (ch in layout.rows[0]) LetterKey(c, ch)
         }
-        KeyRow(Modifier.weight(1f)) {
+        KeyRow(Modifier.weight(1f).fillMaxWidth()) {
             for (ch in layout.rows[1]) LetterKey(c, ch)
             when (layout.extra) {
                 ExtraKey.UMLAUT -> Key(
@@ -58,12 +65,15 @@ fun KeyboardArea(c: AppController, @Suppress("UNUSED_PARAMETER") width: Dp, @Sup
                 ExtraKey.APOSTROPHE -> Key(c, "apostrophe", "'", "'") { c.typeLetter('\'') }
             }
         }
-        KeyRow(Modifier.weight(1f)) {
+        KeyRow(Modifier.weight(1f).fillMaxWidth()) {
             for (ch in layout.rows[2]) LetterKey(c, ch)
             Key(c, "question", "?", "?") { c.typeQuestion() }
             Key(c, "delete", c.strings.keyDelete, "⌫", units = 2f) { c.deleteChar() }
         }
-        KeyRow(Modifier.weight(1f)) {
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+          HomeButton(c, side)
+          Spacer(Modifier.width(Look.gap))
+          KeyRow(Modifier.weight(1f).fillMaxHeight()) {
             Key(c, "delete-word", c.strings.keyDelete + " " + c.strings.keyDeleteWord, "⌫ " + c.strings.keyDeleteWord, units = 2f, maxFont = 30.sp) {
                 c.deleteWord()
             }
@@ -86,13 +96,14 @@ fun KeyboardArea(c: AppController, @Suppress("UNUSED_PARAMETER") width: Dp, @Sup
                     )
                 }
             }
+          }
         }
     }
 }
 
 @Composable
 private fun KeyRow(modifier: Modifier, content: @Composable RowScope.() -> Unit) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Look.keyGap), content = content)
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Look.keyGap), content = content)
 }
 
 /** Buchstabentaste, groß beschriftet. Mit gedrückter Umlaut-Taste zeigen a, o, u und s ihren Umlaut. */
