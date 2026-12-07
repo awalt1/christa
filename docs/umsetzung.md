@@ -19,10 +19,10 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 ## 2. Speicher und Austausch (JVM, gemeinsam für Android und Desktop)
 
 - [ ] Datenordner je Plattform (`expect`/`actual`), Aufbau nach ADR 0011/0022
-- [ ] Atomares Schreiben einzelner Dateien, Ordner-Austausch `content.new/` → `content/` mit Wiederherstellung
-- [ ] Erststart mit Standardinhalt, defekte Dateien beiseitelegen (`.broken`), ADR 0014
-- [ ] Einstellungen (`settings.yaml`) und Verlauf (`history.yaml`, 50 Einträge, im Hintergrund schreiben)
-- [ ] ZIP-Import mit Prüfung (Zip-Slip, Größe, Bilder verkleinern) und Zusammenfassung, ZIP-Export (ADR 0006)
+- [x] Atomares Schreiben einzelner Dateien, Ordner-Austausch `content.new/` → `content/` mit Wiederherstellung
+- [x] Erststart mit Standardinhalt, defekte Dateien beiseitelegen (`.broken`), ADR 0014
+- [x] Einstellungen (`settings.yaml`) und Verlauf (`history.yaml`, 50 Einträge, im Hintergrund schreiben)
+- [x] ZIP-Import mit Prüfung (Zip-Slip, Größe, Bilder verkleinern) und Zusammenfassung, ZIP-Export (ADR 0006)
 
 ## 3. Oberfläche
 
@@ -52,8 +52,28 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 
 ## 6. Standardinhalt
 
-- [ ] Entwurf [`standardinhalt.md`](standardinhalt.md) als `content.yaml` anlegen und beim Build prüfen
+- [x] Entwurf [`standardinhalt.md`](standardinhalt.md) als `content.yaml` anlegen und beim Build prüfen
 
 ## Offene Fragen an AW
 
-(werden während der Umsetzung ergänzt)
+### Standardinhalt (beim Anlegen der YAML ausgelegt)
+
+1. **„bitte.“ unter „Kaffee …“ und „Tee …“:** Zusammengesetzt ergäbe das „Kaffee bitte.“ ohne Komma. Umgesetzt als
+   `sentence: "Kaffee, bitte."` bzw. „Tee, bitte.“ mit dem label „bitte“.
+2. **Markenname:** „Memory spielen“ wurde zu „ein Gedächtnisspiel spielen, bitte.“ (Abschnitt 8 schließt Marken aus).
+3. **Satzzeichen in Labels:** „bitte“ ist aus allen Labels entfernt („Bitte gib mir …“ zeigt „Gib mir …“), Punkt und
+   Ausrufezeichen ebenfalls. Das **Fragezeichen bleibt** im Label („Wirklich?“). „Ja, bitte“ bleibt als feste Wendung.
+4. **Kopien:** „Ein Brötchen“ übernimmt alle Ergänzungen von „Ein Brot“, dadurch gibt es „Ein Brötchen ohne Rinde,
+   bitte.“. Kürzen?
+5. **Toilette:** „Bitte lass mich kurz allein.“ und „Bitte mach die Tür zu.“ enthalten „bitte“, obwohl die Sprachregel
+   den Bereich Toilette ohne „bitte“ vorsieht. So aus dem Entwurf übernommen.
+6. **Labels gekürzt** auf höchstens 25 Zeichen, z. B. „Noch nicht fertig“, „Anderes Thema“, „Vielleicht Fieber“.
+7. **Themenfarben** als Platzhalter gesetzt: Grau-Blau `#607D8B`, Blau `#1E88E5`, Orange `#FB8C00`, Grün `#43A047`,
+   Gelb `#F9A825`, Violett `#8E24AA`, Rosa `#D81B60`, Türkis `#00897B` (ADR 0020: endgültig im Prototyp).
+
+### Umsetzung
+
+8. **ADR 0024 (Bilder laden ohne Bibliothek)** ist `Vorgeschlagen` und braucht deine Zustimmung.
+9. **Paket als gezippter Ordner:** Der Import akzeptiert zusätzlich ein Paket, dessen `content.yaml` in genau einem
+   Unterordner liegt (so entsteht es, wenn man am PC einen Ordner zippt). Das ist eine kleine Erweiterung von ADR 0006.
+10. **Verlauf ohne Doppelte:** Wird ein Satz erneut gesprochen, rückt er im Verlauf nach vorn, statt doppelt zu stehen.

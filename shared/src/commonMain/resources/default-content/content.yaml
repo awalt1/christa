@@ -1,0 +1,5097 @@
+# Standardinhalt (generisch). Schema: docs/adr/0017-yaml-schema-label-text-englisch.md
+# Entwurf und Begründungen: docs/standardinhalt.md
+schema: 1
+
+people:
+  - id: an
+    name: An
+    emoji: "👤"
+  - id: sa
+    name: Sa
+    emoji: "👤"
+  - id: in
+    name: In
+    emoji: "👤"
+  - id: mi
+    name: Mi
+    emoji: "👤"
+  - id: ad
+    name: Ad
+    emoji: "👤"
+  - id: ke
+    name: Ke
+    emoji: "👤"
+  - id: se
+    name: Se
+    emoji: "👤"
+  - id: mc
+    name: Mc
+    emoji: "👤"
+  - id: em
+    name: Em
+    emoji: "👤"
+  - id: he
+    name: He
+    emoji: "👤"
+  - id: fr
+    name: Fr
+    animal: true
+    emoji: "🐾"
+  - id: sa-animal
+    name: Sa
+    animal: true
+    emoji: "🐾"
+
+tiles:
+
+  # Kurz gesagt
+  - id: short
+    label: Kurz gesagt
+    speak: false
+    emoji: "💬"
+    color: "#607D8B"
+    children:
+      - id: short-moment
+        label: Moment
+        text: Moment, bitte.
+        emoji: "⏳"
+        color: "#607D8B"
+      - id: short-danke
+        label: Danke
+        text: Danke.
+        emoji: "🙏"
+        color: "#607D8B"
+      - id: short-ich-weiss-nicht
+        label: Ich weiß nicht
+        text: Ich weiß nicht.
+        emoji: "🤷"
+        color: "#607D8B"
+      - id: short-vielleicht
+        label: Vielleicht
+        text: Vielleicht.
+        emoji: "🤔"
+        color: "#607D8B"
+      - id: short-genau
+        label: Genau
+        text: Genau.
+        emoji: "👍"
+        color: "#607D8B"
+      - id: short-sag-das-noch-einmal
+        label: Sag das noch einmal
+        text: Sag das bitte noch einmal.
+        emoji: "🔁"
+        color: "#607D8B"
+      - id: short-falsch-gedrueckt
+        label: Falsch gedrückt
+        text: Falsch gedrückt, Entschuldigung.
+        emoji: "↩️"
+        color: "#607D8B"
+      - id: short-talk
+        label: Gesprächshilfe
+        speak: false
+        emoji: "🗣️"
+        color: "#607D8B"
+        children:
+          - id: short-talk-ich-moechte-etwas-sagen
+            label: Ich möchte etwas sagen
+            text: Ich möchte etwas sagen.
+            emoji: "☝️"
+            color: "#607D8B"
+          - id: short-talk-noch-nicht-fertig
+            label: Noch nicht fertig
+            text: Warte, ich bin noch nicht fertig.
+            emoji: "✋"
+            color: "#607D8B"
+          - id: short-talk-lass-mir-zeit
+            label: Lass mir Zeit
+            text: Lass mir bitte Zeit.
+            emoji: "🐢"
+            color: "#607D8B"
+          - id: short-talk-frag-mit-ja-oder
+            label: Frag mit Ja oder Nein
+            text: Frag mich bitte mit Ja oder Nein.
+            emoji: "👍👎"
+            color: "#607D8B"
+          - id: short-talk-das-meine-ich-nicht
+            label: Das meine ich nicht
+            text: Das meine ich nicht.
+            emoji: "🙅"
+            color: "#607D8B"
+          - id: short-talk-fast-richtig
+            label: Fast richtig
+            text: Fast richtig.
+            emoji: "🤏"
+            color: "#607D8B"
+          - id: short-talk-ich-zeige-es-dir
+            label: Ich zeige es dir
+            text: Ich zeige es dir.
+            emoji: "👉"
+            color: "#607D8B"
+          - id: short-talk-ich-verstehe-alles
+            label: Ich verstehe alles
+            text: Ich verstehe alles, ich kann nur schwer sprechen.
+            emoji: "🧠"
+            color: "#607D8B"
+          - id: short-talk-nicht-verstanden
+            label: Nicht verstanden
+            text: Ich habe dich nicht verstanden.
+            emoji: "👂"
+            color: "#607D8B"
+          - id: short-talk-sprich-lauter
+            label: Sprich lauter
+            text: Bitte sprich lauter.
+            emoji: "🔊"
+            color: "#607D8B"
+          - id: short-talk-sprich-langsamer
+            label: Sprich langsamer
+            text: Bitte sprich langsamer.
+            emoji: "🐌"
+            color: "#607D8B"
+          - id: short-talk-es-geht-um-etwas
+            label: Es geht um etwas anderes
+            text: Es geht um etwas anderes.
+            emoji: "🔀"
+            color: "#607D8B"
+          - id: short-talk-anderes-thema
+            label: Anderes Thema
+            text: Lass uns über etwas anderes reden.
+            emoji: "💬"
+            color: "#607D8B"
+          - id: short-talk-rate-mal
+            label: Rate mal
+            text: Rate mal.
+            emoji: "🧩"
+            color: "#607D8B"
+          - id: short-talk-es-ist-wichtig
+            label: Es ist wichtig
+            text: Es ist wichtig.
+            emoji: "❗"
+            color: "#607D8B"
+          - id: short-talk-es-ist-nicht-so
+            label: Es ist nicht so wichtig
+            text: Es ist nicht so wichtig.
+            emoji: "🪶"
+            color: "#607D8B"
+      - id: short-ja-bitte
+        label: Ja, bitte
+        text: Ja, bitte.
+        emoji: "✅"
+        color: "#607D8B"
+      - id: short-nein-danke
+        label: Nein, danke
+        text: Nein, danke.
+        emoji: "🚫"
+        color: "#607D8B"
+      - id: short-gern
+        label: Gern
+        text: Gern.
+        emoji: "😊"
+        color: "#607D8B"
+      - id: short-es-ist-dringend
+        label: Es ist dringend
+        text: Es ist dringend!
+        emoji: "🚨"
+        color: "#607D8B"
+      - id: short-so-ist-es-gut
+        label: So ist es gut
+        text: So ist es gut.
+        emoji: "👌"
+        color: "#607D8B"
+      - id: short-entschuldigung
+        label: Entschuldigung
+        text: Entschuldigung.
+        emoji: "🙇"
+        color: "#607D8B"
+      - id: short-in-ordnung
+        label: In Ordnung
+        text: In Ordnung.
+        emoji: "🆗"
+        color: "#607D8B"
+      - id: short-spaeter
+        label: Später
+        text: Später.
+        emoji: "🕐"
+        color: "#607D8B"
+      - id: short-jetzt-nicht
+        label: Jetzt nicht
+        text: Jetzt nicht.
+        emoji: "⛔"
+        color: "#607D8B"
+      - id: short-das-stimmt-nicht
+        label: Das stimmt nicht
+        text: Das stimmt nicht.
+        emoji: "❌"
+        color: "#607D8B"
+      - id: short-wirklich
+        label: Wirklich?
+        text: Wirklich?
+        emoji: "😮"
+        color: "#607D8B"
+      - id: short-ach-so
+        label: Ach so
+        text: Ach so.
+        emoji: "💡"
+        color: "#607D8B"
+      - id: short-toll
+        label: Toll
+        text: Toll!
+        emoji: "🤩"
+        color: "#607D8B"
+      - id: short-schade
+        label: Schade
+        text: Schade.
+        emoji: "😕"
+        color: "#607D8B"
+      - id: short-oh-nein
+        label: Oh nein
+        text: Oh nein!
+        emoji: "😱"
+        color: "#607D8B"
+      - id: short-das-ist-lustig
+        label: Das ist lustig
+        text: Das ist lustig!
+        emoji: "😂"
+        color: "#607D8B"
+
+  # Hilfe & Pflege
+  - id: care
+    label: Hilfe & Pflege
+    speak: false
+    emoji: "🤲"
+    color: "#1E88E5"
+    children:
+      - id: care-ich-muss-auf-die
+        label: Ich muss auf die Toilette
+        text: Ich muss auf die Toilette.
+        emoji: "🚽"
+        color: "#1E88E5"
+      - id: care-kannst-du-mir-helfen
+        label: Kannst du mir helfen?
+        text: Kannst du mir bitte helfen?
+        emoji: "🙋"
+        color: "#1E88E5"
+      - id: care-mir-ist-kalt
+        label: Mir ist kalt
+        text: Mir ist kalt.
+        emoji: "🥶"
+        color: "#1E88E5"
+      - id: care-mir-ist-zu-warm
+        label: Mir ist zu warm
+        text: Mir ist zu warm.
+        emoji: "🥵"
+        color: "#1E88E5"
+      - id: care-pos
+        label: Liegen & Sitzen
+        speak: false
+        emoji: "🛋️"
+        color: "#1E88E5"
+        children:
+          - id: care-pos-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🧍"
+            color: "#1E88E5"
+            children:
+              - id: care-pos-want-aufstehen
+                label: aufstehen
+                text: aufstehen, bitte.
+                emoji: "🧍"
+                color: "#1E88E5"
+              - id: care-pos-want-mich-hinsetzen
+                label: mich hinsetzen
+                text: mich hinsetzen, bitte.
+                emoji: "🪑"
+                color: "#1E88E5"
+              - id: care-pos-want-mich-hinlegen
+                label: mich hinlegen
+                text: mich hinlegen, bitte.
+                emoji: "🛌"
+                color: "#1E88E5"
+              - id: care-pos-want-aufrecht-sitzen
+                label: aufrecht sitzen
+                text: aufrecht sitzen, bitte.
+                emoji: "🪑⬆️"
+                color: "#1E88E5"
+              - id: care-pos-want-ins-bett
+                label: ins Bett
+                text: ins Bett, bitte.
+                emoji: "🛏️"
+                color: "#1E88E5"
+              - id: care-pos-want-in-den-sessel
+                label: in den Sessel
+                text: in den Sessel, bitte.
+                emoji: "🛋️"
+                color: "#1E88E5"
+              - id: care-pos-want-an-den-tisch
+                label: an den Tisch
+                text: an den Tisch, bitte.
+                emoji: "🍽️"
+                color: "#1E88E5"
+              - id: care-pos-want-mich-etwas-bewegen
+                label: mich etwas bewegen
+                text: mich etwas bewegen, bitte.
+                emoji: "🤸"
+                color: "#1E88E5"
+              - id: care-pos-want-in-den-rollstuhl
+                label: in den Rollstuhl
+                text: in den Rollstuhl, bitte.
+                emoji: "🦽"
+                color: "#1E88E5"
+              - id: care-pos-want-ans-fenster
+                label: ans Fenster
+                text: ans Fenster, bitte.
+                emoji: "🪟"
+                color: "#1E88E5"
+              - id: care-pos-want-ein-paar-schritte-gehen
+                label: ein paar Schritte gehen
+                text: ein paar Schritte gehen, bitte.
+                emoji: "🚶"
+                color: "#1E88E5"
+              - id: care-pos-want-die-beine-hochlegen
+                label: die Beine hochlegen
+                text: die Beine hochlegen, bitte.
+                emoji: "🦵"
+                color: "#1E88E5"
+          - id: care-pos-ich-sitze-unbequem
+            label: Ich sitze unbequem
+            text: Ich sitze unbequem.
+            emoji: "🪑"
+            color: "#1E88E5"
+          - id: care-pos-ich-liege-unbequem
+            label: Ich liege unbequem
+            text: Ich liege unbequem.
+            emoji: "🛏️"
+            color: "#1E88E5"
+          - id: care-pos-etwas-drueckt
+            label: Etwas drückt
+            text: Etwas drückt.
+            emoji: "📌"
+            color: "#1E88E5"
+          - id: care-pos-turn
+            label: Dreh mich
+            text: Bitte dreh mich
+            emoji: "🔄"
+            color: "#1E88E5"
+            children:
+              - id: care-pos-turn-auf-die-linke-seite
+                label: auf die linke Seite
+                text: auf die linke Seite.
+                emoji: "⬅️"
+                color: "#1E88E5"
+              - id: care-pos-turn-auf-die-rechte-seite
+                label: auf die rechte Seite
+                text: auf die rechte Seite.
+                emoji: "➡️"
+                color: "#1E88E5"
+              - id: care-pos-turn-auf-den-ruecken
+                label: auf den Rücken
+                text: auf den Rücken.
+                emoji: "🛌"
+                color: "#1E88E5"
+          - id: care-pos-ich-bin-heruntergerutscht
+            label: Ich bin heruntergerutscht
+            text: Ich bin heruntergerutscht.
+            emoji: "⬇️"
+            color: "#1E88E5"
+          - id: care-pos-rueck-das-kissen-zurecht
+            label: Rück das Kissen zurecht
+            text: Bitte rück das Kissen zurecht.
+            emoji: "🛏️"
+            color: "#1E88E5"
+          - id: care-pos-head
+            label: Das Kopfteil
+            text: Das Kopfteil
+            emoji: "🛏️⬆️"
+            color: "#1E88E5"
+            children:
+              - id: care-pos-head-hoeher
+                label: höher
+                text: höher, bitte.
+                emoji: "⬆️"
+                color: "#1E88E5"
+              - id: care-pos-head-tiefer
+                label: tiefer
+                text: tiefer, bitte.
+                emoji: "⬇️"
+                color: "#1E88E5"
+          - id: care-pos-bed
+            label: Das Bett
+            text: Das Bett
+            emoji: "🛏️"
+            color: "#1E88E5"
+            children:
+              - id: care-pos-bed-hoeher
+                label: höher
+                text: höher, bitte.
+                emoji: "⬆️"
+                color: "#1E88E5"
+              - id: care-pos-bed-tiefer
+                label: tiefer
+                text: tiefer, bitte.
+                emoji: "⬇️"
+                color: "#1E88E5"
+          - id: care-pos-deck-mich-zu
+            label: Deck mich zu
+            text: Bitte deck mich zu.
+            emoji: "🛌"
+            color: "#1E88E5"
+          - id: care-pos-deck-mich-auf
+            label: Deck mich auf
+            text: Bitte deck mich auf.
+            emoji: "🌬️"
+            color: "#1E88E5"
+          - id: care-pos-so-ist-es-gut
+            label: So ist es gut
+            text: So ist es gut.
+            emoji: "👌"
+            color: "#1E88E5"
+      - id: care-give
+        label: Gib mir
+        text: Bitte gib mir
+        emoji: "👓"
+        color: "#1E88E5"
+        children:
+          - id: care-give-meine-brille
+            label: meine Brille
+            text: meine Brille.
+            emoji: "👓"
+            color: "#1E88E5"
+          - id: care-give-ein-taschentuch
+            label: ein Taschentuch
+            text: ein Taschentuch.
+            emoji: "🤧"
+            color: "#1E88E5"
+          - id: care-give-etwas-zu-trinken
+            label: etwas zu trinken
+            text: etwas zu trinken.
+            emoji: "🥤"
+            color: "#1E88E5"
+          - id: care-give-das-telefon
+            label: das Telefon
+            text: das Telefon.
+            emoji: "📱"
+            color: "#1E88E5"
+          - id: care-give-die-fernbedienung
+            label: die Fernbedienung
+            text: die Fernbedienung.
+            emoji: "🎛️"
+            color: "#1E88E5"
+          - id: care-give-die-decke
+            label: die Decke
+            text: die Decke.
+            emoji: "🛌"
+            color: "#1E88E5"
+          - id: care-give-das-kissen
+            label: das Kissen
+            text: das Kissen.
+            emoji: "🛏️"
+            color: "#1E88E5"
+          - id: care-give-die-zeitung
+            label: die Zeitung
+            text: die Zeitung.
+            emoji: "📰"
+            color: "#1E88E5"
+          - id: care-give-mein-buch
+            label: mein Buch
+            text: mein Buch.
+            emoji: "📖"
+            color: "#1E88E5"
+          - id: care-give-meine-tasche
+            label: meine Tasche
+            text: meine Tasche.
+            emoji: "👜"
+            color: "#1E88E5"
+          - id: care-give-mein-hoergeraet
+            label: mein Hörgerät
+            text: mein Hörgerät.
+            emoji: "🦻"
+            color: "#1E88E5"
+          - id: care-give-einen-kamm
+            label: einen Kamm
+            text: einen Kamm.
+            emoji: "💇"
+            color: "#1E88E5"
+          - id: care-give-die-creme
+            label: die Creme
+            text: die Creme.
+            emoji: "🧴"
+            color: "#1E88E5"
+          - id: care-give-meine-uhr
+            label: meine Uhr
+            text: meine Uhr.
+            emoji: "⌚"
+            color: "#1E88E5"
+          - id: care-give-meine-jacke
+            label: meine Jacke
+            text: meine Jacke.
+            emoji: "🧥"
+            color: "#1E88E5"
+          - id: care-give-das-da-ich-zeige
+            label: das da, ich zeige es dir
+            text: das da, ich zeige es dir.
+            emoji: "👉"
+            color: "#1E88E5"
+      - id: care-room
+        label: Zimmer & Licht
+        speak: false
+        emoji: "💡"
+        color: "#1E88E5"
+        children:
+          - id: care-room-das-licht-an
+            label: Das Licht an
+            text: Das Licht an, bitte.
+            emoji: "💡"
+            color: "#1E88E5"
+          - id: care-room-das-licht-aus
+            label: Das Licht aus
+            text: Das Licht aus, bitte.
+            emoji: "🌑"
+            color: "#1E88E5"
+          - id: care-room-window
+            label: Das Fenster
+            text: Das Fenster
+            emoji: "🪟"
+            color: "#1E88E5"
+            children:
+              - id: care-room-window-auf
+                label: auf
+                text: auf, bitte.
+                emoji: "🌬️"
+                color: "#1E88E5"
+              - id: care-room-window-zu
+                label: zu
+                text: zu, bitte.
+                emoji: "🔒"
+                color: "#1E88E5"
+              - id: care-room-window-kippen
+                label: kippen
+                text: kippen, bitte.
+                emoji: "↘️"
+                color: "#1E88E5"
+          - id: care-room-heat
+            label: Die Heizung
+            text: Die Heizung
+            emoji: "♨️"
+            color: "#1E88E5"
+            children:
+              - id: care-room-heat-an
+                label: an
+                text: an, bitte.
+                emoji: "🔛"
+                color: "#1E88E5"
+              - id: care-room-heat-aus
+                label: aus
+                text: aus, bitte.
+                emoji: "📴"
+                color: "#1E88E5"
+              - id: care-room-heat-waermer
+                label: wärmer
+                text: wärmer, bitte.
+                emoji: "🔥"
+                color: "#1E88E5"
+              - id: care-room-heat-kaelter
+                label: kälter
+                text: kälter, bitte.
+                emoji: "❄️"
+                color: "#1E88E5"
+          - id: care-room-curtain
+            label: Den Vorhang
+            text: Den Vorhang
+            emoji: "🪟"
+            color: "#1E88E5"
+            children:
+              - id: care-room-curtain-auf
+                label: auf
+                text: auf, bitte.
+                emoji: "☀️"
+                color: "#1E88E5"
+              - id: care-room-curtain-zu
+                label: zu
+                text: zu, bitte.
+                emoji: "🌙"
+                color: "#1E88E5"
+          - id: care-room-door
+            label: Die Tür
+            text: Die Tür
+            emoji: "🚪"
+            color: "#1E88E5"
+            children:
+              - id: care-room-door-auf
+                label: auf
+                text: auf, bitte.
+                emoji: "🔓"
+                color: "#1E88E5"
+              - id: care-room-door-zu
+                label: zu
+                text: zu, bitte.
+                emoji: "🔒"
+                color: "#1E88E5"
+              - id: care-room-door-einen-spalt-offen
+                label: einen Spalt offen
+                text: einen Spalt offen, bitte.
+                emoji: "🤏"
+                color: "#1E88E5"
+          - id: care-room-tablet
+            label: Das Tablet
+            text: Das Tablet
+            emoji: "📱"
+            color: "#1E88E5"
+            children:
+              - id: care-room-tablet-naeher
+                label: näher
+                text: näher, bitte.
+                emoji: "🫴"
+                color: "#1E88E5"
+              - id: care-room-tablet-weiter-weg
+                label: weiter weg
+                text: weiter weg, bitte.
+                emoji: "↔️"
+                color: "#1E88E5"
+              - id: care-room-tablet-lauter
+                label: lauter
+                text: lauter, bitte.
+                emoji: "🔊"
+                color: "#1E88E5"
+              - id: care-room-tablet-leiser
+                label: leiser
+                text: leiser, bitte.
+                emoji: "🔉"
+                color: "#1E88E5"
+              - id: care-room-tablet-aufladen
+                label: aufladen
+                text: aufladen, bitte.
+                emoji: "🔌"
+                color: "#1E88E5"
+          - id: care-room-es-ist-zu-hell
+            label: Es ist zu hell
+            text: Es ist zu hell.
+            emoji: "😎"
+            color: "#1E88E5"
+          - id: care-room-tv
+            label: Den Fernseher
+            text: Den Fernseher
+            emoji: "📺"
+            color: "#1E88E5"
+            children:
+              - id: care-room-tv-an
+                label: an
+                text: an, bitte.
+                emoji: "🔛"
+                color: "#1E88E5"
+              - id: care-room-tv-aus
+                label: aus
+                text: aus, bitte.
+                emoji: "📴"
+                color: "#1E88E5"
+              - id: care-room-tv-lauter
+                label: lauter
+                text: lauter, bitte.
+                emoji: "🔊"
+                color: "#1E88E5"
+              - id: care-room-tv-leiser
+                label: leiser
+                text: leiser, bitte.
+                emoji: "🔉"
+                color: "#1E88E5"
+          - id: care-room-blinds
+            label: Die Rollläden
+            text: Die Rollläden
+            emoji: "🪟"
+            color: "#1E88E5"
+            children:
+              - id: care-room-blinds-hoch
+                label: hoch
+                text: hoch, bitte.
+                emoji: "⬆️"
+                color: "#1E88E5"
+              - id: care-room-blinds-runter
+                label: runter
+                text: runter, bitte.
+                emoji: "⬇️"
+                color: "#1E88E5"
+          - id: care-room-light
+            label: Das Licht
+            text: Das Licht
+            emoji: "💡"
+            color: "#1E88E5"
+            children:
+              - id: care-room-light-heller
+                label: heller
+                text: heller, bitte.
+                emoji: "🔆"
+                color: "#1E88E5"
+              - id: care-room-light-dunkler
+                label: dunkler
+                text: dunkler, bitte.
+                emoji: "🔅"
+                color: "#1E88E5"
+          - id: care-room-es-ist-zu-dunkel
+            label: Es ist zu dunkel
+            text: Es ist zu dunkel.
+            emoji: "🌑"
+            color: "#1E88E5"
+          - id: care-room-es-ist-zu-laut
+            label: Es ist zu laut
+            text: Es ist zu laut.
+            emoji: "🙉"
+            color: "#1E88E5"
+          - id: care-room-es-zieht
+            label: Es zieht
+            text: Es zieht.
+            emoji: "🌬️"
+            color: "#1E88E5"
+          - id: care-room-etwas-heruntergefallen
+            label: Etwas heruntergefallen
+            text: Mir ist etwas heruntergefallen.
+            emoji: "🫳"
+            color: "#1E88E5"
+      - id: care-body
+        label: Körperpflege
+        speak: false
+        emoji: "🧼"
+        color: "#1E88E5"
+        children:
+          - id: care-body-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🧼"
+            color: "#1E88E5"
+            children:
+              - id: care-body-want-mich-waschen
+                label: mich waschen
+                text: mich waschen, bitte.
+                emoji: "🧼"
+                color: "#1E88E5"
+              - id: care-body-want-duschen
+                label: duschen
+                text: duschen, bitte.
+                emoji: "🚿"
+                color: "#1E88E5"
+              - id: care-body-want-baden
+                label: baden
+                text: baden, bitte.
+                emoji: "🛁"
+                color: "#1E88E5"
+              - id: care-body-want-mir-die-zaehne-putzen
+                label: mir die Zähne putzen
+                text: mir die Zähne putzen, bitte.
+                emoji: "🪥"
+                color: "#1E88E5"
+              - id: care-body-want-mich-frisch-machen
+                label: mich frisch machen
+                text: mich frisch machen, bitte.
+                emoji: "✨"
+                color: "#1E88E5"
+              - id: care-body-want-mich-umziehen
+                label: mich umziehen
+                text: mich umziehen, bitte.
+                emoji: "👕"
+                color: "#1E88E5"
+              - id: care-body-want-mich-eincremen
+                label: mich eincremen
+                text: mich eincremen, bitte.
+                emoji: "🧴"
+                color: "#1E88E5"
+              - id: care-body-want-mich-rasieren
+                label: mich rasieren
+                text: mich rasieren, bitte.
+                emoji: "🪒"
+                color: "#1E88E5"
+          - id: care-body-can
+            label: Kannst du mir
+            text: Kannst du mir bitte
+            emoji: "🙏"
+            color: "#1E88E5"
+            children:
+              - id: care-body-can-die-nase-putzen
+                label: die Nase putzen?
+                text: die Nase putzen?
+                emoji: "🤧"
+                color: "#1E88E5"
+              - id: care-body-can-den-mund-abwischen
+                label: den Mund abwischen?
+                text: den Mund abwischen?
+                emoji: "🧻"
+                color: "#1E88E5"
+              - id: care-body-can-die-haare-kaemmen
+                label: die Haare kämmen?
+                text: die Haare kämmen?
+                emoji: "💇"
+                color: "#1E88E5"
+              - id: care-body-can-die-brille-putzen
+                label: die Brille putzen?
+                text: die Brille putzen?
+                emoji: "👓"
+                color: "#1E88E5"
+              - id: care-body-can-beim-anziehen-helfen
+                label: beim Anziehen helfen?
+                text: beim Anziehen helfen?
+                emoji: "👕"
+                color: "#1E88E5"
+              - id: care-body-can-die-lippen-eincremen
+                label: die Lippen eincremen?
+                text: die Lippen eincremen?
+                emoji: "👄"
+                color: "#1E88E5"
+              - id: care-body-can-die-naegel-schneiden
+                label: die Nägel schneiden?
+                text: die Nägel schneiden?
+                emoji: "💅"
+                color: "#1E88E5"
+              - id: care-body-can-die-zaehne-putzen
+                label: die Zähne putzen?
+                text: die Zähne putzen?
+                emoji: "🪥"
+                color: "#1E88E5"
+          - id: care-body-dress
+            label: Zieh mir
+            text: Bitte zieh mir
+            emoji: "👕"
+            color: "#1E88E5"
+            children:
+              - id: care-body-dress-eine-jacke-an
+                label: eine Jacke an
+                text: eine Jacke an.
+                emoji: "🧥"
+                color: "#1E88E5"
+              - id: care-body-dress-socken-an
+                label: Socken an
+                text: Socken an.
+                emoji: "🧦"
+                color: "#1E88E5"
+              - id: care-body-dress-die-schuhe-an
+                label: die Schuhe an
+                text: die Schuhe an.
+                emoji: "👟"
+                color: "#1E88E5"
+              - id: care-body-dress-die-schuhe-aus
+                label: die Schuhe aus
+                text: die Schuhe aus.
+                emoji: "🦶"
+                color: "#1E88E5"
+              - id: care-body-dress-etwas-warmes-an
+                label: etwas Warmes an
+                text: etwas Warmes an.
+                emoji: "🧣"
+                color: "#1E88E5"
+              - id: care-body-dress-die-jacke-aus
+                label: die Jacke aus
+                text: die Jacke aus.
+                emoji: "🧥"
+                color: "#1E88E5"
+          - id: care-body-toilet
+            label: Toilette
+            speak: false
+            emoji: "🚽"
+            color: "#1E88E5"
+            children:
+              - id: care-body-toilet-ich-muss-auf-die
+                label: Ich muss auf die Toilette
+                text: Ich muss auf die Toilette.
+                emoji: "🚽"
+                color: "#1E88E5"
+              - id: care-body-toilet-es-ist-dringend
+                label: Es ist dringend
+                text: Es ist dringend.
+                emoji: "🚨"
+                color: "#1E88E5"
+              - id: care-body-toilet-ich-bin-fertig
+                label: Ich bin fertig
+                text: Ich bin fertig.
+                emoji: "✅"
+                color: "#1E88E5"
+              - id: care-body-toilet-hilfe-auf-der-toilette
+                label: Hilfe auf der Toilette
+                text: Ich brauche Hilfe auf der Toilette.
+                emoji: "🙋"
+                color: "#1E88E5"
+              - id: care-body-toilet-lass-mich-kurz-allein
+                label: Lass mich kurz allein
+                text: Bitte lass mich kurz allein.
+                emoji: "🚪"
+                color: "#1E88E5"
+              - id: care-body-toilet-mach-die-tuer-zu
+                label: Mach die Tür zu
+                text: Bitte mach die Tür zu.
+                emoji: "🔒"
+                color: "#1E88E5"
+              - id: care-body-toilet-frische-waesche
+                label: Frische Wäsche
+                text: Ich brauche frische Wäsche.
+                emoji: "🩲"
+                color: "#1E88E5"
+              - id: care-body-toilet-missgeschick-passiert
+                label: Missgeschick passiert
+                text: Mir ist ein Missgeschick passiert.
+                emoji: "😳"
+                color: "#1E88E5"
+          - id: care-body-water
+            label: Das Wasser ist
+            text: Das Wasser ist
+            emoji: "🚿"
+            color: "#1E88E5"
+            children:
+              - id: care-body-water-zu-heiss
+                label: zu heiß
+                text: zu heiß.
+                emoji: "🔥"
+                color: "#1E88E5"
+              - id: care-body-water-zu-kalt
+                label: zu kalt
+                text: zu kalt.
+                emoji: "❄️"
+                color: "#1E88E5"
+              - id: care-body-water-gut-so
+                label: gut so
+                text: gut so.
+                emoji: "👌"
+                color: "#1E88E5"
+          - id: care-body-selbst-machen
+            label: Selbst machen
+            text: Ich möchte das selbst machen.
+            emoji: "💪"
+            color: "#1E88E5"
+          - id: care-body-vorsichtig
+            label: Vorsichtig
+            text: Bitte vorsichtig.
+            emoji: "⚠️"
+            color: "#1E88E5"
+          - id: care-body-das-tut-weh
+            label: Das tut weh
+            text: Das tut weh.
+            emoji: "😖"
+            color: "#1E88E5"
+          - id: care-body-das-kratzt
+            label: Das kratzt
+            text: Das kratzt.
+            emoji: "😣"
+            color: "#1E88E5"
+          - id: care-body-das-ist-zu-eng
+            label: Das ist zu eng
+            text: Das ist zu eng.
+            emoji: "🗜️"
+            color: "#1E88E5"
+          - id: care-body-so-ist-es-gut
+            label: So ist es gut
+            text: So ist es gut.
+            emoji: "👌"
+            color: "#1E88E5"
+      - id: care-wish
+        label: Ich hätte gern
+        text: Ich hätte gern
+        emoji: "🧣"
+        color: "#1E88E5"
+        children:
+          - id: care-wish-eine-decke
+            label: eine Decke
+            text: eine Decke, bitte.
+            emoji: "🛌"
+            color: "#1E88E5"
+          - id: care-wish-eine-jacke
+            label: eine Jacke
+            text: eine Jacke, bitte.
+            emoji: "🧥"
+            color: "#1E88E5"
+          - id: care-wish-warme-socken
+            label: warme Socken
+            text: warme Socken, bitte.
+            emoji: "🧦"
+            color: "#1E88E5"
+          - id: care-wish-eine-waermflasche
+            label: eine Wärmflasche
+            text: eine Wärmflasche, bitte.
+            emoji: "♨️"
+            color: "#1E88E5"
+          - id: care-wish-einen-schal
+            label: einen Schal
+            text: einen Schal, bitte.
+            emoji: "🧣"
+            color: "#1E88E5"
+          - id: care-wish-etwas-leichteres
+            label: etwas Leichteres
+            text: etwas Leichteres zum Anziehen, bitte.
+            emoji: "👕"
+            color: "#1E88E5"
+      - id: care-fetch
+        label: Hol
+        text: Bitte hol
+        emoji: "🙋"
+        color: "#1E88E5"
+        children:
+          - id: care-fetch-person
+            label: "{accusative}"
+            text: "{accusative}."
+            only: humans
+            emoji: "👤"
+            color: "#1E88E5"
+          - id: care-fetch-jemanden
+            label: jemanden
+            text: jemanden.
+            emoji: "🧑"
+            color: "#1E88E5"
+      - id: care-bleib-kurz-bei-mir
+        label: Bleib kurz bei mir
+        text: Bitte bleib kurz bei mir.
+        emoji: "🤝"
+        color: "#1E88E5"
+      - id: care-lass-mich-kurz-allein
+        label: Lass mich kurz allein
+        text: Bitte lass mich kurz allein.
+        emoji: "🚪"
+        color: "#1E88E5"
+      - id: care-etwas-heruntergefallen
+        label: Etwas heruntergefallen
+        text: Mir ist etwas heruntergefallen.
+        emoji: "🫳"
+        color: "#1E88E5"
+      - id: care-so-ist-es-gut
+        label: So ist es gut
+        text: So ist es gut.
+        emoji: "👌"
+        color: "#1E88E5"
+
+  # Schmerzen & Beschwerden
+  - id: pain
+    label: Schmerzen & Beschwerden
+    speak: false
+    emoji: "🤕"
+    color: "#FB8C00"
+    children:
+      - id: pain-where
+        label: Ich habe Schmerzen
+        text: Ich habe Schmerzen
+        emoji: "🤕"
+        color: "#FB8C00"
+        children:
+          - id: pain-where-im-kopf
+            label: im Kopf
+            text: im Kopf.
+            emoji: "🤯"
+            color: "#FB8C00"
+          - id: pain-where-im-bauch
+            label: im Bauch
+            text: im Bauch.
+            emoji: "🧍"
+            color: "#FB8C00"
+          - id: pain-where-im-ruecken
+            label: im Rücken
+            text: im Rücken.
+            emoji: "🦴"
+            color: "#FB8C00"
+          - id: pain-where-in-der-brust
+            label: in der Brust
+            text: in der Brust.
+            emoji: "🫀"
+            color: "#FB8C00"
+          - id: pain-where-im-bein
+            label: im Bein
+            text: im Bein
+            emoji: "🦵"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-im-bein-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-im-bein-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-im-bein-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-im-arm
+            label: im Arm
+            text: im Arm
+            emoji: "💪"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-im-arm-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-im-arm-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-im-arm-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-im-nacken
+            label: im Nacken
+            text: im Nacken.
+            emoji: "🧣"
+            color: "#FB8C00"
+          - id: pain-where-hier-ich-zeige-es
+            label: hier, ich zeige es dir
+            text: hier, ich zeige es dir.
+            emoji: "👉"
+            color: "#FB8C00"
+          - id: pain-where-in-der-huefte
+            label: in der Hüfte
+            text: in der Hüfte
+            emoji: "🚶"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-in-der-huefte-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-huefte-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-huefte-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-im-knie
+            label: im Knie
+            text: im Knie
+            emoji: "🦵"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-im-knie-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-im-knie-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-im-knie-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-im-fuss
+            label: im Fuß
+            text: im Fuß
+            emoji: "🦶"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-im-fuss-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-im-fuss-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-im-fuss-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-in-der-hand
+            label: in der Hand
+            text: in der Hand
+            emoji: "✋"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-in-der-hand-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-hand-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-hand-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-in-der-schulter
+            label: in der Schulter
+            text: in der Schulter
+            emoji: "🤷"
+            color: "#FB8C00"
+            children:
+              - id: pain-where-in-der-schulter-links
+                label: links
+                text: links.
+                emoji: "⬅️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-schulter-rechts
+                label: rechts
+                text: rechts.
+                emoji: "➡️"
+                color: "#FB8C00"
+              - id: pain-where-in-der-schulter-links-und-rechts
+                label: links und rechts
+                text: links und rechts.
+                emoji: "↔️"
+                color: "#FB8C00"
+          - id: pain-where-im-hals
+            label: im Hals
+            text: im Hals.
+            emoji: "🗣️"
+            color: "#FB8C00"
+          - id: pain-where-im-mund
+            label: im Mund
+            text: im Mund.
+            emoji: "👄"
+            color: "#FB8C00"
+          - id: pain-where-beim-schlucken
+            label: beim Schlucken
+            text: beim Schlucken.
+            emoji: "🫗"
+            color: "#FB8C00"
+          - id: pain-where-beim-atmen
+            label: beim Atmen
+            text: beim Atmen.
+            emoji: "🫁"
+            color: "#FB8C00"
+          - id: pain-where-an-den-zaehnen
+            label: an den Zähnen
+            text: an den Zähnen.
+            emoji: "🦷"
+            color: "#FB8C00"
+          - id: pain-where-in-den-augen
+            label: in den Augen
+            text: in den Augen.
+            emoji: "👀"
+            color: "#FB8C00"
+          - id: pain-where-in-den-ohren
+            label: in den Ohren
+            text: in den Ohren.
+            emoji: "👂"
+            color: "#FB8C00"
+          - id: pain-where-beim-liegen
+            label: beim Liegen
+            text: beim Liegen.
+            emoji: "🛌"
+            color: "#FB8C00"
+          - id: pain-where-beim-sitzen
+            label: beim Sitzen
+            text: beim Sitzen.
+            emoji: "🪑"
+            color: "#FB8C00"
+          - id: pain-where-beim-bewegen
+            label: beim Bewegen
+            text: beim Bewegen.
+            emoji: "🤸"
+            color: "#FB8C00"
+          - id: pain-where-ueberall
+            label: überall
+            text: überall.
+            emoji: "😫"
+            color: "#FB8C00"
+      - id: pain-level
+        label: Die Schmerzen sind
+        text: Die Schmerzen sind
+        emoji: "📊"
+        color: "#FB8C00"
+        children:
+          - id: pain-level-leicht
+            label: leicht
+            text: leicht.
+            emoji: "🙂"
+            color: "#FB8C00"
+          - id: pain-level-stark
+            label: stark
+            text: stark.
+            emoji: "😣"
+            color: "#FB8C00"
+          - id: pain-level-sehr-stark
+            label: sehr stark
+            text: sehr stark.
+            emoji: "😫"
+            color: "#FB8C00"
+          - id: pain-level-besser
+            label: besser
+            text: besser.
+            emoji: "📉"
+            color: "#FB8C00"
+          - id: pain-level-schlimmer
+            label: schlimmer
+            text: schlimmer.
+            emoji: "📈"
+            color: "#FB8C00"
+          - id: pain-level-wieder-da
+            label: wieder da
+            text: wieder da.
+            emoji: "🔁"
+            color: "#FB8C00"
+          - id: pain-level-weg
+            label: weg
+            text: weg.
+            emoji: "✅"
+            color: "#FB8C00"
+          - id: pain-level-scale
+            label: bei
+            text: bei
+            emoji: "🔢"
+            color: "#FB8C00"
+            children:
+              - id: pain-level-scale-eins-von-zehn
+                label: eins von zehn
+                text: eins von zehn.
+                emoji: "1️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-zwei-von-zehn
+                label: zwei von zehn
+                text: zwei von zehn.
+                emoji: "2️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-drei-von-zehn
+                label: drei von zehn
+                text: drei von zehn.
+                emoji: "3️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-vier-von-zehn
+                label: vier von zehn
+                text: vier von zehn.
+                emoji: "4️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-fuenf-von-zehn
+                label: fünf von zehn
+                text: fünf von zehn.
+                emoji: "5️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-sechs-von-zehn
+                label: sechs von zehn
+                text: sechs von zehn.
+                emoji: "6️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-sieben-von-zehn
+                label: sieben von zehn
+                text: sieben von zehn.
+                emoji: "7️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-acht-von-zehn
+                label: acht von zehn
+                text: acht von zehn.
+                emoji: "8️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-neun-von-zehn
+                label: neun von zehn
+                text: neun von zehn.
+                emoji: "9️⃣"
+                color: "#FB8C00"
+              - id: pain-level-scale-zehn-von-zehn
+                label: zehn von zehn
+                text: zehn von zehn.
+                emoji: "🔟"
+                color: "#FB8C00"
+          - id: pain-level-stechend
+            label: stechend
+            text: stechend.
+            emoji: "🔪"
+            color: "#FB8C00"
+          - id: pain-level-drueckend
+            label: drückend
+            text: drückend.
+            emoji: "🗜️"
+            color: "#FB8C00"
+          - id: pain-level-brennend
+            label: brennend
+            text: brennend.
+            emoji: "🔥"
+            color: "#FB8C00"
+          - id: pain-level-ziehend
+            label: ziehend
+            text: ziehend.
+            emoji: "🧲"
+            color: "#FB8C00"
+          - id: pain-level-pochend
+            label: pochend
+            text: pochend.
+            emoji: "💓"
+            color: "#FB8C00"
+          - id: pain-level-dumpf
+            label: dumpf
+            text: dumpf.
+            emoji: "🌫️"
+            color: "#FB8C00"
+          - id: pain-level-wie-vorhin
+            label: wie vorhin
+            text: wie vorhin.
+            emoji: "🔁"
+            color: "#FB8C00"
+          - id: pain-level-kaum-auszuhalten
+            label: kaum auszuhalten
+            text: kaum auszuhalten.
+            emoji: "😫"
+            color: "#FB8C00"
+      - id: pain-mir-ist-uebel
+        label: Mir ist übel
+        text: Mir ist übel.
+        emoji: "🤢"
+        color: "#FB8C00"
+      - id: pain-mir-ist-schwindelig
+        label: Mir ist schwindelig
+        text: Mir ist schwindelig.
+        emoji: "😵‍💫"
+        color: "#FB8C00"
+      - id: pain-ich-bekomme-schlecht-luft
+        label: Ich bekomme schlecht Luft
+        text: Ich bekomme schlecht Luft.
+        emoji: "😮‍💨"
+        color: "#FB8C00"
+      - id: pain-ich-muss-mich-uebergeben
+        label: Ich muss mich übergeben
+        text: Ich muss mich übergeben.
+        emoji: "🤮"
+        color: "#FB8C00"
+      - id: pain-more
+        label: Weitere Beschwerden
+        speak: false
+        emoji: "🩹"
+        color: "#FB8C00"
+        children:
+          - id: pain-more-ich-habe-husten
+            label: Ich habe Husten
+            text: Ich habe Husten.
+            emoji: "😷"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-mich-verschluckt
+            label: Ich habe mich verschluckt
+            text: Ich habe mich verschluckt.
+            emoji: "😵"
+            color: "#FB8C00"
+          - id: pain-more-schlecht-schlucken
+            label: Schlecht schlucken
+            text: Ich kann schlecht schlucken.
+            emoji: "😣"
+            color: "#FB8C00"
+          - id: pain-more-ich-fuehle-mich-schwach
+            label: Ich fühle mich schwach
+            text: Ich fühle mich schwach.
+            emoji: "🪫"
+            color: "#FB8C00"
+          - id: pain-more-druck-auf-der-brust
+            label: Druck auf der Brust
+            text: Ich habe Druck auf der Brust.
+            emoji: "🫀"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-herzklopfen
+            label: Ich habe Herzklopfen
+            text: Ich habe Herzklopfen.
+            emoji: "💓"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-einen-krampf
+            label: Ich habe einen Krampf
+            text: Ich habe einen Krampf.
+            emoji: "⚡"
+            color: "#FB8C00"
+          - id: pain-more-mein-mund-ist-trocken
+            label: Mein Mund ist trocken
+            text: Mein Mund ist trocken.
+            emoji: "🏜️"
+            color: "#FB8C00"
+          - id: pain-more-vielleicht-fieber
+            label: Vielleicht Fieber
+            text: Ich glaube, ich habe Fieber.
+            emoji: "🤒"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-durchfall
+            label: Ich habe Durchfall
+            text: Ich habe Durchfall.
+            emoji: "🚽"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-verstopfung
+            label: Ich habe Verstopfung
+            text: Ich habe Verstopfung.
+            emoji: "😖"
+            color: "#FB8C00"
+          - id: pain-more-ich-sehe-schlecht
+            label: Ich sehe schlecht
+            text: Ich sehe schlecht.
+            emoji: "👓"
+            color: "#FB8C00"
+          - id: pain-more-ich-hoere-schlecht
+            label: Ich höre schlecht
+            text: Ich höre schlecht.
+            emoji: "🦻"
+            color: "#FB8C00"
+          - id: pain-more-meine-augen-brennen
+            label: Meine Augen brennen
+            text: Meine Augen brennen.
+            emoji: "👁️"
+            color: "#FB8C00"
+          - id: pain-more-ich-habe-mich-gestossen
+            label: Ich habe mich gestoßen
+            text: Ich habe mich gestoßen.
+            emoji: "💥"
+            color: "#FB8C00"
+          - id: pain-more-ich-bin-gestuerzt
+            label: Ich bin gestürzt
+            text: Ich bin gestürzt.
+            emoji: "🤕"
+            color: "#FB8C00"
+          - id: pain-more-itch
+            label: Es juckt
+            text: Es juckt
+            emoji: "🦟"
+            color: "#FB8C00"
+            children:
+              - id: pain-more-itch-am-ruecken
+                label: am Rücken
+                text: am Rücken.
+                emoji: "🦴"
+                color: "#FB8C00"
+              - id: pain-more-itch-am-kopf
+                label: am Kopf
+                text: am Kopf.
+                emoji: "🧑"
+                color: "#FB8C00"
+              - id: pain-more-itch-an-den-armen
+                label: an den Armen
+                text: an den Armen.
+                emoji: "💪"
+                color: "#FB8C00"
+              - id: pain-more-itch-an-den-beinen
+                label: an den Beinen
+                text: an den Beinen.
+                emoji: "🦵"
+                color: "#FB8C00"
+              - id: pain-more-itch-am-bauch
+                label: am Bauch
+                text: am Bauch.
+                emoji: "🧍"
+                color: "#FB8C00"
+              - id: pain-more-itch-im-gesicht
+                label: im Gesicht
+                text: im Gesicht.
+                emoji: "🙂"
+                color: "#FB8C00"
+              - id: pain-more-itch-ueberall
+                label: überall
+                text: überall.
+                emoji: "😫"
+                color: "#FB8C00"
+          - id: pain-more-etwas-drueckt
+            label: Etwas drückt
+            text: Etwas drückt.
+            emoji: "📌"
+            color: "#FB8C00"
+      - id: pain-doc
+        label: Arzt & Medikamente
+        speak: false
+        emoji: "💊"
+        color: "#FB8C00"
+        children:
+          - id: pain-doc-meine-medikamente
+            label: Meine Medikamente
+            text: Ich brauche meine Medikamente.
+            emoji: "💊"
+            color: "#FB8C00"
+          - id: pain-doc-medikamente-genommen
+            label: Medikamente genommen?
+            text: Habe ich meine Medikamente schon genommen?
+            emoji: "❓"
+            color: "#FB8C00"
+          - id: pain-doc-schmerzmittel
+            label: Schmerzmittel
+            text: Ich brauche ein Schmerzmittel.
+            emoji: "💊"
+            color: "#FB8C00"
+          - id: pain-doc-tablette-geht-nicht
+            label: Tablette geht nicht
+            text: Ich kann die Tablette nicht schlucken.
+            emoji: "😖"
+            color: "#FB8C00"
+          - id: pain-doc-call
+            label: Ruf
+            text: Bitte ruf
+            emoji: "📞"
+            color: "#FB8C00"
+            children:
+              - id: pain-doc-call-den-arzt-an
+                label: den Arzt an
+                text: den Arzt an.
+                emoji: "🩺"
+                color: "#FB8C00"
+              - id: pain-doc-call-den-pflegedienst-an
+                label: den Pflegedienst an
+                text: den Pflegedienst an.
+                emoji: "🧑‍⚕️"
+                color: "#FB8C00"
+              - id: pain-doc-call-den-notarzt
+                label: den Notarzt
+                text: den Notarzt!
+                emoji: "🚑"
+                color: "#FB8C00"
+              - id: pain-doc-call-person-an
+                label: "{accusative} an"
+                text: "{accusative} an."
+                only: humans
+                emoji: "👤"
+                color: "#FB8C00"
+              - id: pain-doc-call-die-familie-an
+                label: die Familie an
+                text: die Familie an.
+                emoji: "👨‍👩‍👧"
+                color: "#FB8C00"
+          - id: pain-doc-wann-kommt-der-arzt
+            label: Wann kommt der Arzt?
+            text: Wann kommt der Arzt?
+            emoji: "🩺"
+            color: "#FB8C00"
+          - id: pain-doc-was-hat-der-arzt
+            label: Was hat der Arzt gesagt?
+            text: Was hat der Arzt gesagt?
+            emoji: "🗨️"
+            color: "#FB8C00"
+          - id: pain-doc-erklaer-mir-das
+            label: Erklär mir das
+            text: Bitte erklär mir das.
+            emoji: "🧑‍🏫"
+            color: "#FB8C00"
+          - id: pain-doc-ich-moechte-zum-arzt
+            label: Ich möchte zum Arzt
+            text: Ich möchte zum Arzt.
+            emoji: "🏥"
+            color: "#FB8C00"
+          - id: pain-doc-muss-ich-heute-zum
+            label: Muss ich heute zum Arzt?
+            text: Muss ich heute zum Arzt?
+            emoji: "📅"
+            color: "#FB8C00"
+      - id: pain-es-geht-schon-besser
+        label: Es geht schon besser
+        text: Es geht schon besser.
+        emoji: "📈"
+        color: "#FB8C00"
+      - id: pain-ich-fuehle-mich-krank
+        label: Ich fühle mich krank
+        text: Ich fühle mich krank.
+        emoji: "🤒"
+        color: "#FB8C00"
+
+  # Essen & Trinken
+  - id: food
+    label: Essen & Trinken
+    speak: false
+    emoji: "🍽️"
+    color: "#43A047"
+    children:
+      - id: food-ich-habe-durst
+        label: Ich habe Durst
+        text: Ich habe Durst.
+        emoji: "🥤"
+        color: "#43A047"
+      - id: food-ich-habe-hunger
+        label: Ich habe Hunger
+        text: Ich habe Hunger.
+        emoji: "🍽️"
+        color: "#43A047"
+      - id: food-ein-glas-wasser
+        label: Ein Glas Wasser
+        text: Ein Glas Wasser, bitte.
+        emoji: "💧"
+        color: "#43A047"
+      - id: food-coffee
+        label: Kaffee
+        text: Kaffee
+        emoji: "☕"
+        color: "#43A047"
+        children:
+          - id: food-coffee-bitte
+            label: bitte
+            sentence: Kaffee, bitte.
+            emoji: "🙏"
+            color: "#43A047"
+          - id: food-coffee-wie-immer
+            label: wie immer
+            text: wie immer, bitte.
+            emoji: "🔁"
+            color: "#43A047"
+          - id: food-coffee-mit-milch
+            label: mit Milch
+            text: mit Milch, bitte.
+            emoji: "🥛"
+            color: "#43A047"
+          - id: food-coffee-mit-milch-und-zucker
+            label: mit Milch und Zucker
+            text: mit Milch und Zucker, bitte.
+            emoji: "🥛🍬"
+            color: "#43A047"
+          - id: food-coffee-mit-zucker
+            label: mit Zucker
+            text: mit Zucker, bitte.
+            emoji: "🍬"
+            color: "#43A047"
+          - id: food-coffee-schwarz
+            label: schwarz
+            text: schwarz, bitte.
+            emoji: "⚫"
+            color: "#43A047"
+          - id: food-coffee-koffeinfrei
+            label: koffeinfrei
+            text: koffeinfrei, bitte.
+            emoji: "🌙"
+            color: "#43A047"
+          - id: food-coffee-nur-eine-halbe-tasse
+            label: nur eine halbe Tasse
+            text: nur eine halbe Tasse, bitte.
+            emoji: "🤏"
+            color: "#43A047"
+      - id: food-tea
+        label: Tee
+        text: Tee
+        emoji: "🍵"
+        color: "#43A047"
+        children:
+          - id: food-tea-bitte
+            label: bitte
+            sentence: Tee, bitte.
+            emoji: "🙏"
+            color: "#43A047"
+          - id: food-tea-wie-immer
+            label: wie immer
+            text: wie immer, bitte.
+            emoji: "🔁"
+            color: "#43A047"
+          - id: food-tea-mit-zitrone
+            label: mit Zitrone
+            text: mit Zitrone, bitte.
+            emoji: "🍋"
+            color: "#43A047"
+          - id: food-tea-mit-honig
+            label: mit Honig
+            text: mit Honig, bitte.
+            emoji: "🍯"
+            color: "#43A047"
+          - id: food-tea-mit-zucker
+            label: mit Zucker
+            text: mit Zucker, bitte.
+            emoji: "🍬"
+            color: "#43A047"
+          - id: food-tea-mit-milch
+            label: mit Milch
+            text: mit Milch, bitte.
+            emoji: "🥛"
+            color: "#43A047"
+          - id: food-tea-pfefferminz
+            label: Pfefferminz
+            sentence: Einen Pfefferminztee, bitte.
+            emoji: "🌿"
+            color: "#43A047"
+          - id: food-tea-kamille
+            label: Kamille
+            sentence: Einen Kamillentee, bitte.
+            emoji: "🌼"
+            color: "#43A047"
+          - id: food-tea-fruechte
+            label: Früchte
+            sentence: Einen Früchtetee, bitte.
+            emoji: "🍓"
+            color: "#43A047"
+          - id: food-tea-kraeuter
+            label: Kräuter
+            sentence: Einen Kräutertee, bitte.
+            emoji: "🌱"
+            color: "#43A047"
+          - id: food-tea-schwarz
+            label: Schwarz
+            sentence: Einen schwarzen Tee, bitte.
+            emoji: "⚫"
+            color: "#43A047"
+          - id: food-tea-gruen
+            label: Grün
+            sentence: Einen grünen Tee, bitte.
+            emoji: "🟢"
+            color: "#43A047"
+      - id: food-drinks
+        label: Andere Getränke
+        speak: false
+        emoji: "🧃"
+        color: "#43A047"
+        children:
+          - id: food-drinks-sprudelwasser
+            label: Sprudelwasser
+            text: Sprudelwasser, bitte.
+            emoji: "🫧"
+            color: "#43A047"
+          - id: food-drinks-stilles-wasser
+            label: Stilles Wasser
+            text: Stilles Wasser, bitte.
+            emoji: "💧"
+            color: "#43A047"
+          - id: food-drinks-apfelsaft
+            label: Apfelsaft
+            text: Apfelsaft, bitte.
+            emoji: "🍏"
+            color: "#43A047"
+          - id: food-drinks-orangensaft
+            label: Orangensaft
+            text: Orangensaft, bitte.
+            emoji: "🍊"
+            color: "#43A047"
+          - id: food-drinks-eine-saftschorle
+            label: Eine Saftschorle
+            text: Eine Saftschorle, bitte.
+            emoji: "🧃"
+            color: "#43A047"
+          - id: food-drinks-milch
+            label: Milch
+            text: Milch, bitte.
+            emoji: "🥛"
+            color: "#43A047"
+          - id: food-drinks-kakao
+            label: Kakao
+            text: Kakao, bitte.
+            emoji: "🍫"
+            color: "#43A047"
+          - id: food-drinks-eine-warme-bruehe
+            label: Eine warme Brühe
+            text: Eine warme Brühe, bitte.
+            emoji: "🍲"
+            color: "#43A047"
+          - id: food-drinks-ein-bier
+            label: Ein Bier
+            text: Ein Bier, bitte.
+            emoji: "🍺"
+            color: "#43A047"
+          - id: food-drinks-alkoholfreies-bier
+            label: Alkoholfreies Bier
+            text: Ein alkoholfreies Bier, bitte.
+            emoji: "🍺🚫"
+            color: "#43A047"
+          - id: food-drinks-ein-glas-wein
+            label: Ein Glas Wein
+            text: Ein Glas Wein, bitte.
+            emoji: "🍷"
+            color: "#43A047"
+          - id: food-drinks-eine-limonade
+            label: Eine Limonade
+            text: Eine Limonade, bitte.
+            emoji: "🍋"
+            color: "#43A047"
+          - id: food-drinks-etwas-warmes-zu-trinken
+            label: Etwas Warmes zu trinken
+            text: Etwas Warmes zu trinken, bitte.
+            emoji: "♨️"
+            color: "#43A047"
+          - id: food-drinks-etwas-kaltes-zu-trinken
+            label: Etwas Kaltes zu trinken
+            text: Etwas Kaltes zu trinken, bitte.
+            emoji: "🧊"
+            color: "#43A047"
+          - id: food-drinks-nachschenken
+            label: Nachschenken
+            text: Bitte nachschenken.
+            emoji: "🫗"
+            color: "#43A047"
+          - id: food-drinks-etwas-anderes-trinken
+            label: Etwas anderes trinken
+            text: Ich möchte etwas anderes trinken, bitte.
+            emoji: "🔀"
+            color: "#43A047"
+      - id: food-crave
+        label: Ich habe Lust auf
+        text: Ich habe Lust auf
+        emoji: "😋"
+        color: "#43A047"
+        children:
+          - id: food-crave-ein-brot
+            label: ein Brot
+            text: ein Brot.
+            emoji: "🍞"
+            color: "#43A047"
+          - id: food-crave-eine-suppe
+            label: eine Suppe
+            text: eine Suppe.
+            emoji: "🥣"
+            color: "#43A047"
+          - id: food-crave-obst
+            label: Obst
+            text: Obst.
+            emoji: "🍎"
+            color: "#43A047"
+          - id: food-crave-etwas-suesses
+            label: etwas Süßes
+            text: etwas Süßes.
+            emoji: "🍬"
+            color: "#43A047"
+          - id: food-crave-kuchen
+            label: Kuchen
+            text: Kuchen.
+            emoji: "🍰"
+            color: "#43A047"
+          - id: food-crave-etwas-warmes
+            label: etwas Warmes
+            text: etwas Warmes.
+            emoji: "🍲"
+            color: "#43A047"
+          - id: food-crave-etwas-herzhaftes
+            label: etwas Herzhaftes
+            text: etwas Herzhaftes.
+            emoji: "🥨"
+            color: "#43A047"
+          - id: food-crave-einen-joghurt
+            label: einen Joghurt
+            text: einen Joghurt.
+            emoji: "🥄"
+            color: "#43A047"
+          - id: food-crave-kartoffeln
+            label: Kartoffeln
+            text: Kartoffeln.
+            emoji: "🥔"
+            color: "#43A047"
+          - id: food-crave-nudeln
+            label: Nudeln
+            text: Nudeln.
+            emoji: "🍝"
+            color: "#43A047"
+          - id: food-crave-reis
+            label: Reis
+            text: Reis.
+            emoji: "🍚"
+            color: "#43A047"
+          - id: food-crave-gemuese
+            label: Gemüse
+            text: Gemüse.
+            emoji: "🥦"
+            color: "#43A047"
+          - id: food-crave-salat
+            label: Salat
+            text: Salat.
+            emoji: "🥗"
+            color: "#43A047"
+          - id: food-crave-fisch
+            label: Fisch
+            text: Fisch.
+            emoji: "🐟"
+            color: "#43A047"
+          - id: food-crave-fleisch
+            label: Fleisch
+            text: Fleisch.
+            emoji: "🥩"
+            color: "#43A047"
+          - id: food-crave-ein-ei
+            label: ein Ei
+            text: ein Ei.
+            emoji: "🥚"
+            color: "#43A047"
+          - id: food-crave-pfannkuchen
+            label: Pfannkuchen
+            text: Pfannkuchen.
+            emoji: "🥞"
+            color: "#43A047"
+          - id: food-crave-eintopf
+            label: Eintopf
+            text: Eintopf.
+            emoji: "🥘"
+            color: "#43A047"
+          - id: food-crave-pudding
+            label: Pudding
+            text: Pudding.
+            emoji: "🍮"
+            color: "#43A047"
+          - id: food-crave-eis
+            label: Eis
+            text: Eis.
+            emoji: "🍨"
+            color: "#43A047"
+          - id: food-crave-schokolade
+            label: Schokolade
+            text: Schokolade.
+            emoji: "🍫"
+            color: "#43A047"
+          - id: food-crave-kekse
+            label: Kekse
+            text: Kekse.
+            emoji: "🍪"
+            color: "#43A047"
+          - id: food-crave-ein-broetchen
+            label: ein Brötchen
+            text: ein Brötchen.
+            emoji: "🥖"
+            color: "#43A047"
+          - id: food-crave-etwas-anderes
+            label: etwas anderes
+            text: etwas anderes.
+            emoji: "🔀"
+            color: "#43A047"
+      - id: food-meal
+        label: Beim Essen
+        speak: false
+        emoji: "🍴"
+        color: "#43A047"
+        children:
+          - id: food-meal-das-schmeckt-gut
+            label: Das schmeckt gut
+            text: Das schmeckt gut.
+            emoji: "😋"
+            color: "#43A047"
+          - id: food-meal-das-schmeckt-mir-nicht
+            label: Das schmeckt mir nicht
+            text: Das schmeckt mir nicht.
+            emoji: "😖"
+            color: "#43A047"
+          - id: food-meal-mehr
+            label: Mehr
+            text: Mehr, bitte.
+            emoji: "➕"
+            color: "#43A047"
+          - id: food-meal-nur-ein-bisschen
+            label: Nur ein bisschen
+            text: Nur ein bisschen, bitte.
+            emoji: "🤏"
+            color: "#43A047"
+          - id: food-meal-ich-bin-satt
+            label: Ich bin satt
+            text: Ich bin satt.
+            emoji: "😌"
+            color: "#43A047"
+          - id: food-meal-es-ist-zu-heiss
+            label: Es ist zu heiß
+            text: Es ist zu heiß.
+            emoji: "🔥"
+            color: "#43A047"
+          - id: food-meal-kleiner-schneiden
+            label: Kleiner schneiden
+            text: Bitte kleiner schneiden.
+            emoji: "🔪"
+            color: "#43A047"
+          - id: food-meal-hilf-mir-beim-essen
+            label: Hilf mir beim Essen
+            text: Bitte hilf mir beim Essen.
+            emoji: "🥄"
+            color: "#43A047"
+          - id: food-meal-need
+            label: Ich brauche
+            text: Ich brauche
+            emoji: "🍴"
+            color: "#43A047"
+            children:
+              - id: food-meal-need-einen-loeffel
+                label: einen Löffel
+                text: einen Löffel, bitte.
+                emoji: "🥄"
+                color: "#43A047"
+              - id: food-meal-need-eine-gabel
+                label: eine Gabel
+                text: eine Gabel, bitte.
+                emoji: "🍴"
+                color: "#43A047"
+              - id: food-meal-need-ein-messer
+                label: ein Messer
+                text: ein Messer, bitte.
+                emoji: "🔪"
+                color: "#43A047"
+              - id: food-meal-need-eine-serviette
+                label: eine Serviette
+                text: eine Serviette, bitte.
+                emoji: "🧻"
+                color: "#43A047"
+              - id: food-meal-need-einen-strohhalm
+                label: einen Strohhalm
+                text: einen Strohhalm, bitte.
+                emoji: "🥤"
+                color: "#43A047"
+              - id: food-meal-need-einen-anderen-becher
+                label: einen anderen Becher
+                text: einen anderen Becher, bitte.
+                emoji: "🍵"
+                color: "#43A047"
+              - id: food-meal-need-salz
+                label: Salz
+                text: Salz, bitte.
+                emoji: "🧂"
+                color: "#43A047"
+              - id: food-meal-need-zucker
+                label: Zucker
+                text: Zucker, bitte.
+                emoji: "🍬"
+                color: "#43A047"
+          - id: food-meal-es-ist-kalt-geworden
+            label: Es ist kalt geworden
+            text: Es ist kalt geworden.
+            emoji: "🧊"
+            color: "#43A047"
+          - id: food-meal-es-ist-zu-salzig
+            label: Es ist zu salzig
+            text: Es ist zu salzig.
+            emoji: "🧂"
+            color: "#43A047"
+          - id: food-meal-es-ist-zu-scharf
+            label: Es ist zu scharf
+            text: Es ist zu scharf.
+            emoji: "🌶️"
+            color: "#43A047"
+          - id: food-meal-langsamer
+            label: Langsamer
+            text: Langsamer, bitte.
+            emoji: "🐢"
+            color: "#43A047"
+          - id: food-meal-ich-mache-eine-pause
+            label: Ich mache eine Pause
+            text: Ich mache eine Pause.
+            emoji: "⏸️"
+            color: "#43A047"
+          - id: food-meal-ich-habe-mich-verschluckt
+            label: Ich habe mich verschluckt
+            text: Ich habe mich verschluckt.
+            emoji: "😵"
+            color: "#43A047"
+          - id: food-meal-du-kannst-abraeumen
+            label: Du kannst abräumen
+            text: Du kannst abräumen.
+            emoji: "🧹"
+            color: "#43A047"
+      - id: food-breakfast
+        label: Frühstück & Brot
+        speak: false
+        emoji: "🥐"
+        color: "#43A047"
+        children:
+          - id: food-breakfast-bread
+            label: Ein Brot
+            text: Ein Brot
+            emoji: "🍞"
+            color: "#43A047"
+            children:
+              - id: food-breakfast-bread-wie-immer
+                label: wie immer
+                text: wie immer, bitte.
+                emoji: "🔁"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-butter
+                label: mit Butter
+                text: mit Butter, bitte.
+                emoji: "🧈"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-kaese
+                label: mit Käse
+                text: mit Käse, bitte.
+                emoji: "🧀"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-wurst
+                label: mit Wurst
+                text: mit Wurst, bitte.
+                emoji: "🌭"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-marmelade
+                label: mit Marmelade
+                text: mit Marmelade, bitte.
+                emoji: "🍓"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-honig
+                label: mit Honig
+                text: mit Honig, bitte.
+                emoji: "🍯"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-frischkaese
+                label: mit Frischkäse
+                text: mit Frischkäse, bitte.
+                emoji: "🫙"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-schinken
+                label: mit Schinken
+                text: mit Schinken, bitte.
+                emoji: "🥓"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-quark
+                label: mit Quark
+                text: mit Quark, bitte.
+                emoji: "🥣"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-tomate
+                label: mit Tomate
+                text: mit Tomate, bitte.
+                emoji: "🍅"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-ei
+                label: mit Ei
+                text: mit Ei, bitte.
+                emoji: "🥚"
+                color: "#43A047"
+              - id: food-breakfast-bread-mit-nussnougatcreme
+                label: mit Nussnougatcreme
+                text: mit Nussnougatcreme, bitte.
+                emoji: "🌰"
+                color: "#43A047"
+              - id: food-breakfast-bread-ohne-rinde
+                label: ohne Rinde
+                text: ohne Rinde, bitte.
+                emoji: "✂️"
+                color: "#43A047"
+          - id: food-breakfast-roll
+            label: Ein Brötchen
+            text: Ein Brötchen
+            emoji: "🥖"
+            color: "#43A047"
+            children:
+              - id: food-breakfast-roll-wie-immer
+                label: wie immer
+                text: wie immer, bitte.
+                emoji: "🔁"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-butter
+                label: mit Butter
+                text: mit Butter, bitte.
+                emoji: "🧈"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-kaese
+                label: mit Käse
+                text: mit Käse, bitte.
+                emoji: "🧀"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-wurst
+                label: mit Wurst
+                text: mit Wurst, bitte.
+                emoji: "🌭"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-marmelade
+                label: mit Marmelade
+                text: mit Marmelade, bitte.
+                emoji: "🍓"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-honig
+                label: mit Honig
+                text: mit Honig, bitte.
+                emoji: "🍯"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-frischkaese
+                label: mit Frischkäse
+                text: mit Frischkäse, bitte.
+                emoji: "🫙"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-schinken
+                label: mit Schinken
+                text: mit Schinken, bitte.
+                emoji: "🥓"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-quark
+                label: mit Quark
+                text: mit Quark, bitte.
+                emoji: "🥣"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-tomate
+                label: mit Tomate
+                text: mit Tomate, bitte.
+                emoji: "🍅"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-ei
+                label: mit Ei
+                text: mit Ei, bitte.
+                emoji: "🥚"
+                color: "#43A047"
+              - id: food-breakfast-roll-mit-nussnougatcreme
+                label: mit Nussnougatcreme
+                text: mit Nussnougatcreme, bitte.
+                emoji: "🌰"
+                color: "#43A047"
+              - id: food-breakfast-roll-ohne-rinde
+                label: ohne Rinde
+                text: ohne Rinde, bitte.
+                emoji: "✂️"
+                color: "#43A047"
+          - id: food-breakfast-egg
+            label: Ein Ei
+            text: Ein Ei
+            emoji: "🥚"
+            color: "#43A047"
+            children:
+              - id: food-breakfast-egg-weich-gekocht
+                label: weich gekocht
+                text: weich gekocht, bitte.
+                emoji: "🥚"
+                color: "#43A047"
+              - id: food-breakfast-egg-hart-gekocht
+                label: hart gekocht
+                text: hart gekocht, bitte.
+                emoji: "🥚"
+                color: "#43A047"
+              - id: food-breakfast-egg-als-ruehrei
+                label: als Rührei
+                text: als Rührei, bitte.
+                emoji: "🍳"
+                color: "#43A047"
+              - id: food-breakfast-egg-als-spiegelei
+                label: als Spiegelei
+                text: als Spiegelei, bitte.
+                emoji: "🍳"
+                color: "#43A047"
+          - id: food-breakfast-muesli
+            label: Müsli
+            text: Müsli, bitte.
+            emoji: "🥣"
+            color: "#43A047"
+          - id: food-breakfast-einen-joghurt
+            label: Einen Joghurt
+            text: Einen Joghurt, bitte.
+            emoji: "🥄"
+            color: "#43A047"
+          - id: food-breakfast-haferbrei
+            label: Haferbrei
+            text: Haferbrei, bitte.
+            emoji: "🥣"
+            color: "#43A047"
+          - id: food-breakfast-ein-croissant
+            label: Ein Croissant
+            text: Ein Croissant, bitte.
+            emoji: "🥐"
+            color: "#43A047"
+      - id: food-sweets
+        label: Obst & Süßes
+        speak: false
+        emoji: "🍎"
+        color: "#43A047"
+        children:
+          - id: food-sweets-einen-apfel
+            label: Einen Apfel
+            text: Einen Apfel, bitte.
+            emoji: "🍎"
+            color: "#43A047"
+          - id: food-sweets-eine-banane
+            label: Eine Banane
+            text: Eine Banane, bitte.
+            emoji: "🍌"
+            color: "#43A047"
+          - id: food-sweets-weintrauben
+            label: Weintrauben
+            text: Weintrauben, bitte.
+            emoji: "🍇"
+            color: "#43A047"
+          - id: food-sweets-erdbeeren
+            label: Erdbeeren
+            text: Erdbeeren, bitte.
+            emoji: "🍓"
+            color: "#43A047"
+          - id: food-sweets-ein-stueck-kuchen
+            label: Ein Stück Kuchen
+            text: Ein Stück Kuchen, bitte.
+            emoji: "🍰"
+            color: "#43A047"
+          - id: food-sweets-kekse
+            label: Kekse
+            text: Kekse, bitte.
+            emoji: "🍪"
+            color: "#43A047"
+          - id: food-sweets-schokolade
+            label: Schokolade
+            text: Schokolade, bitte.
+            emoji: "🍫"
+            color: "#43A047"
+          - id: food-sweets-ein-eis
+            label: Ein Eis
+            text: Ein Eis, bitte.
+            emoji: "🍦"
+            color: "#43A047"
+          - id: food-sweets-eine-birne
+            label: Eine Birne
+            text: Eine Birne, bitte.
+            emoji: "🍐"
+            color: "#43A047"
+          - id: food-sweets-eine-mandarine
+            label: Eine Mandarine
+            text: Eine Mandarine, bitte.
+            emoji: "🍊"
+            color: "#43A047"
+          - id: food-sweets-kompott
+            label: Kompott
+            text: Kompott, bitte.
+            emoji: "🫙"
+            color: "#43A047"
+          - id: food-sweets-pudding
+            label: Pudding
+            text: Pudding, bitte.
+            emoji: "🍮"
+            color: "#43A047"
+      - id: food-was-gibt-es-zu
+        label: Was gibt es zu essen?
+        text: Was gibt es zu essen?
+        emoji: "🍲"
+        color: "#43A047"
+      - id: food-wann-gibt-es-essen
+        label: Wann gibt es Essen?
+        text: Wann gibt es Essen?
+        emoji: "🕛"
+        color: "#43A047"
+      - id: food-ich-habe-keinen-appetit
+        label: Ich habe keinen Appetit
+        text: Ich habe keinen Appetit.
+        emoji: "🙅"
+        color: "#43A047"
+      - id: food-ich-bin-satt
+        label: Ich bin satt
+        text: Ich bin satt.
+        emoji: "😌"
+        color: "#43A047"
+      - id: food-das-war-lecker
+        label: Das war lecker
+        text: Das war lecker.
+        emoji: "😋"
+        color: "#43A047"
+      - id: food-guten-appetit
+        label: Guten Appetit
+        text: Guten Appetit!
+        emoji: "🍽️"
+        color: "#43A047"
+
+  # Befinden & Gefühle
+  - id: mood
+    label: Befinden & Gefühle
+    speak: false
+    emoji: "🙂"
+    color: "#F9A825"
+    children:
+      - id: mood-feel
+        label: Mir geht es
+        text: Mir geht es
+        emoji: "🙂"
+        color: "#F9A825"
+        children:
+          - id: mood-feel-gut
+            label: gut
+            text: gut.
+            emoji: "🙂"
+            color: "#F9A825"
+          - id: mood-feel-sehr-gut
+            label: sehr gut
+            text: sehr gut.
+            emoji: "😄"
+            color: "#F9A825"
+          - id: mood-feel-ganz-gut
+            label: ganz gut
+            text: ganz gut.
+            emoji: "😊"
+            color: "#F9A825"
+          - id: mood-feel-nicht-so-gut
+            label: nicht so gut
+            text: nicht so gut.
+            emoji: "😕"
+            color: "#F9A825"
+          - id: mood-feel-schlecht
+            label: schlecht
+            text: schlecht.
+            emoji: "😞"
+            color: "#F9A825"
+          - id: mood-feel-besser-als-gestern
+            label: besser als gestern
+            text: besser als gestern.
+            emoji: "📈"
+            color: "#F9A825"
+          - id: mood-feel-schlechter-als-gestern
+            label: schlechter als gestern
+            text: schlechter als gestern.
+            emoji: "📉"
+            color: "#F9A825"
+          - id: mood-feel-wie-immer
+            label: wie immer
+            text: wie immer.
+            emoji: "🔁"
+            color: "#F9A825"
+      - id: mood-am
+        label: Ich bin
+        text: Ich bin
+        emoji: "😌"
+        color: "#F9A825"
+        children:
+          - id: mood-am-muede
+            label: müde
+            text: müde.
+            emoji: "😴"
+            color: "#F9A825"
+          - id: mood-am-froh
+            label: froh
+            text: froh.
+            emoji: "😊"
+            color: "#F9A825"
+          - id: mood-am-zufrieden
+            label: zufrieden
+            text: zufrieden.
+            emoji: "😌"
+            color: "#F9A825"
+          - id: mood-am-traurig
+            label: traurig
+            text: traurig.
+            emoji: "😢"
+            color: "#F9A825"
+          - id: mood-am-wuetend
+            label: wütend
+            text: wütend.
+            emoji: "😠"
+            color: "#F9A825"
+          - id: mood-am-ungeduldig
+            label: ungeduldig
+            text: ungeduldig.
+            emoji: "⏳"
+            color: "#F9A825"
+          - id: mood-am-nervoes
+            label: nervös
+            text: nervös.
+            emoji: "😬"
+            color: "#F9A825"
+          - id: mood-am-erschoepft
+            label: erschöpft
+            text: erschöpft.
+            emoji: "😩"
+            color: "#F9A825"
+          - id: mood-am-einsam
+            label: einsam
+            text: einsam.
+            emoji: "😔"
+            color: "#F9A825"
+          - id: mood-am-gelangweilt
+            label: gelangweilt
+            text: gelangweilt.
+            emoji: "🥱"
+            color: "#F9A825"
+          - id: mood-am-gluecklich
+            label: glücklich
+            text: glücklich.
+            emoji: "😁"
+            color: "#F9A825"
+          - id: mood-am-erleichtert
+            label: erleichtert
+            text: erleichtert.
+            emoji: "😮‍💨"
+            color: "#F9A825"
+          - id: mood-am-enttaeuscht
+            label: enttäuscht
+            text: enttäuscht.
+            emoji: "😞"
+            color: "#F9A825"
+          - id: mood-am-dankbar
+            label: dankbar
+            text: dankbar.
+            emoji: "🙏"
+            color: "#F9A825"
+          - id: mood-am-ueberrascht
+            label: überrascht
+            text: überrascht.
+            emoji: "😲"
+            color: "#F9A825"
+          - id: mood-am-verwirrt
+            label: verwirrt
+            text: verwirrt.
+            emoji: "😵‍💫"
+            color: "#F9A825"
+          - id: mood-am-gut-gelaunt
+            label: gut gelaunt
+            text: gut gelaunt.
+            emoji: "😀"
+            color: "#F9A825"
+          - id: mood-am-schlecht-gelaunt
+            label: schlecht gelaunt
+            text: schlecht gelaunt.
+            emoji: "😒"
+            color: "#F9A825"
+          - id: mood-am-aufgeregt
+            label: aufgeregt
+            text: aufgeregt.
+            emoji: "🤩"
+            color: "#F9A825"
+          - id: mood-am-gespannt
+            label: gespannt
+            text: gespannt.
+            emoji: "👀"
+            color: "#F9A825"
+          - id: mood-am-stolz
+            label: stolz
+            text: stolz.
+            emoji: "😤"
+            color: "#F9A825"
+          - id: mood-am-genervt
+            label: genervt
+            text: genervt.
+            emoji: "🙄"
+            color: "#F9A825"
+          - id: mood-am-ruhig
+            label: ruhig
+            text: ruhig.
+            emoji: "🧘"
+            color: "#F9A825"
+          - id: mood-am-unruhig
+            label: unruhig
+            text: unruhig.
+            emoji: "😟"
+            color: "#F9A825"
+      - id: mood-have
+        label: Ich habe
+        text: Ich habe
+        emoji: "😟"
+        color: "#F9A825"
+        children:
+          - id: mood-have-angst
+            label: Angst
+            text: Angst.
+            emoji: "😨"
+            color: "#F9A825"
+          - id: mood-have-sorgen
+            label: Sorgen
+            text: Sorgen.
+            emoji: "😟"
+            color: "#F9A825"
+          - id: mood-have-langeweile
+            label: Langeweile
+            text: Langeweile.
+            emoji: "🥱"
+            color: "#F9A825"
+          - id: mood-have-spass
+            label: Spaß
+            text: Spaß.
+            emoji: "😄"
+            color: "#F9A825"
+          - id: mood-have-heimweh
+            label: Heimweh
+            text: Heimweh.
+            emoji: "🏠"
+            color: "#F9A825"
+          - id: mood-have-gute-laune
+            label: gute Laune
+            text: gute Laune.
+            emoji: "😀"
+            color: "#F9A825"
+          - id: mood-have-schlechte-laune
+            label: schlechte Laune
+            text: schlechte Laune.
+            emoji: "😒"
+            color: "#F9A825"
+          - id: mood-have-sehnsucht
+            label: Sehnsucht
+            text: Sehnsucht.
+            emoji: "💭"
+            color: "#F9A825"
+      - id: mood-felt
+        label: Ich fühle mich
+        text: Ich fühle mich
+        emoji: "🫶"
+        color: "#F9A825"
+        children:
+          - id: mood-felt-wohl
+            label: wohl
+            text: wohl.
+            emoji: "😊"
+            color: "#F9A825"
+          - id: mood-felt-nicht-wohl
+            label: nicht wohl
+            text: nicht wohl.
+            emoji: "😣"
+            color: "#F9A825"
+          - id: mood-felt-allein
+            label: allein
+            text: allein.
+            emoji: "👤"
+            color: "#F9A825"
+          - id: mood-felt-sicher
+            label: sicher
+            text: sicher.
+            emoji: "🛡️"
+            color: "#F9A825"
+          - id: mood-felt-unsicher
+            label: unsicher
+            text: unsicher.
+            emoji: "😰"
+            color: "#F9A825"
+          - id: mood-felt-gut-aufgehoben
+            label: gut aufgehoben
+            text: gut aufgehoben.
+            emoji: "🤗"
+            color: "#F9A825"
+          - id: mood-felt-schwach
+            label: schwach
+            text: schwach.
+            emoji: "🪫"
+            color: "#F9A825"
+          - id: mood-felt-fit
+            label: fit
+            text: fit.
+            emoji: "💪"
+            color: "#F9A825"
+      - id: mood-joy
+        label: Ich freue mich
+        text: Ich freue mich
+        emoji: "🥳"
+        color: "#F9A825"
+        children:
+          - id: mood-joy-auf-person
+            label: "auf {accusative}"
+            text: "auf {accusative}."
+            emoji: "👤"
+            color: "#F9A825"
+          - id: mood-joy-auf-den-besuch
+            label: auf den Besuch
+            text: auf den Besuch.
+            emoji: "🚪"
+            color: "#F9A825"
+          - id: mood-joy-ueber-den-besuch
+            label: über den Besuch
+            text: über den Besuch.
+            emoji: "💐"
+            color: "#F9A825"
+          - id: mood-joy-auf-das-essen
+            label: auf das Essen
+            text: auf das Essen.
+            emoji: "🍽️"
+            color: "#F9A825"
+          - id: mood-joy-auf-morgen
+            label: auf morgen
+            text: auf morgen.
+            emoji: "🌅"
+            color: "#F9A825"
+          - id: mood-joy-auf-das-wochenende
+            label: auf das Wochenende
+            text: auf das Wochenende.
+            emoji: "🗓️"
+            color: "#F9A825"
+          - id: mood-joy-fuer-dich
+            label: für dich
+            text: für dich.
+            emoji: "🫵"
+            color: "#F9A825"
+          - id: mood-joy-darueber
+            label: darüber
+            text: darüber.
+            emoji: "😊"
+            color: "#F9A825"
+          - id: mood-joy-sehr
+            label: sehr
+            text: sehr.
+            emoji: "🥳"
+            color: "#F9A825"
+      - id: mood-miss
+        label: Ich vermisse
+        text: Ich vermisse
+        emoji: "💭"
+        color: "#F9A825"
+        children:
+          - id: mood-miss-dich
+            label: dich
+            text: dich.
+            emoji: "🫵"
+            color: "#F9A825"
+          - id: mood-miss-euch
+            label: euch
+            text: euch.
+            emoji: "👥"
+            color: "#F9A825"
+          - id: mood-miss-person
+            label: "{accusative}"
+            text: "{accusative}."
+            emoji: "👤"
+            color: "#F9A825"
+          - id: mood-miss-die-familie
+            label: die Familie
+            text: die Familie.
+            emoji: "👨‍👩‍👧"
+            color: "#F9A825"
+          - id: mood-miss-meine-freunde
+            label: meine Freunde
+            text: meine Freunde.
+            emoji: "🧑‍🤝‍🧑"
+            color: "#F9A825"
+          - id: mood-miss-mein-zuhause
+            label: mein Zuhause
+            text: mein Zuhause.
+            emoji: "🏡"
+            color: "#F9A825"
+          - id: mood-miss-die-alten-zeiten
+            label: die alten Zeiten
+            text: die alten Zeiten.
+            emoji: "🕰️"
+            color: "#F9A825"
+          - id: mood-miss-die-natur
+            label: die Natur
+            text: die Natur.
+            emoji: "🌳"
+            color: "#F9A825"
+      - id: mood-sleep
+        label: Ruhe & Schlaf
+        speak: false
+        emoji: "😴"
+        color: "#F9A825"
+        children:
+          - id: mood-sleep-ich-bin-muede
+            label: Ich bin müde
+            text: Ich bin müde.
+            emoji: "🥱"
+            color: "#F9A825"
+          - id: mood-sleep-ich-moechte-schlafen
+            label: Ich möchte schlafen
+            text: Ich möchte schlafen.
+            emoji: "😴"
+            color: "#F9A825"
+          - id: mood-sleep-ich-moechte-mich-ausruhen
+            label: Ich möchte mich ausruhen
+            text: Ich möchte mich ausruhen.
+            emoji: "🛋️"
+            color: "#F9A825"
+          - id: mood-sleep-ich-kann-nicht-schlafen
+            label: Ich kann nicht schlafen
+            text: Ich kann nicht schlafen.
+            emoji: "🦉"
+            color: "#F9A825"
+          - id: mood-sleep-wake
+            label: Weck mich
+            text: Bitte weck mich
+            emoji: "⏰"
+            color: "#F9A825"
+            children:
+              - id: mood-sleep-wake-in-einer-stunde
+                label: in einer Stunde
+                text: in einer Stunde.
+                emoji: "🕐"
+                color: "#F9A825"
+              - id: mood-sleep-wake-zum-essen
+                label: zum Essen
+                text: zum Essen.
+                emoji: "🍽️"
+                color: "#F9A825"
+              - id: mood-sleep-wake-bei-besuch
+                label: bei Besuch
+                text: bei Besuch.
+                emoji: "🚪"
+                color: "#F9A825"
+              - id: mood-sleep-wake-morgen-frueh
+                label: morgen früh
+                text: morgen früh.
+                emoji: "🌅"
+                color: "#F9A825"
+              - id: mood-sleep-wake-nachher
+                label: nachher
+                text: nachher.
+                emoji: "⏳"
+                color: "#F9A825"
+          - id: mood-sleep-lass-das-licht-an
+            label: Lass das Licht an
+            text: Bitte lass das Licht an.
+            emoji: "💡"
+            color: "#F9A825"
+          - id: mood-sleep-lass-die-tuer-offen
+            label: Lass die Tür offen
+            text: Bitte lass die Tür offen.
+            emoji: "🚪"
+            color: "#F9A825"
+          - id: mood-sleep-gut-geschlafen
+            label: Gut geschlafen
+            text: Ich habe gut geschlafen.
+            emoji: "😊"
+            color: "#F9A825"
+          - id: mood-sleep-schlecht-geschlafen
+            label: Schlecht geschlafen
+            text: Ich habe schlecht geschlafen.
+            emoji: "😫"
+            color: "#F9A825"
+          - id: mood-sleep-schlechter-traum
+            label: Schlechter Traum
+            text: Ich hatte einen schlechten Traum.
+            emoji: "😱"
+            color: "#F9A825"
+          - id: mood-sleep-ich-moechte-meine-ruhe
+            label: Ich möchte meine Ruhe
+            text: Ich möchte meine Ruhe.
+            emoji: "🤫"
+            color: "#F9A825"
+          - id: mood-sleep-es-ist-zu-laut
+            label: Es ist zu laut
+            text: Es ist zu laut.
+            emoji: "🙉"
+            color: "#F9A825"
+          - id: mood-sleep-gute-nacht
+            label: Gute Nacht
+            text: Gute Nacht.
+            emoji: "🌙"
+            color: "#F9A825"
+      - id: mood-talk
+        label: Über Gefühle reden
+        speak: false
+        emoji: "🤗"
+        color: "#F9A825"
+        children:
+          - id: mood-talk-darueber-reden
+            label: Darüber reden
+            text: Ich möchte darüber reden.
+            emoji: "🗣️"
+            color: "#F9A825"
+          - id: mood-talk-nicht-darueber-reden
+            label: Nicht darüber reden
+            text: Ich möchte nicht darüber reden.
+            emoji: "🤐"
+            color: "#F9A825"
+          - id: mood-talk-bleib-bei-mir
+            label: Bleib bei mir
+            text: Bleib bitte bei mir.
+            emoji: "🤝"
+            color: "#F9A825"
+          - id: mood-talk-ich-moechte-allein-sein
+            label: Ich möchte allein sein
+            text: Ich möchte allein sein.
+            emoji: "🚪"
+            color: "#F9A825"
+          - id: mood-talk-nimm-mich-in-den
+            label: Nimm mich in den Arm
+            text: Nimm mich bitte in den Arm.
+            emoji: "🤗"
+            color: "#F9A825"
+          - id: mood-talk-halt-meine-hand
+            label: Halt meine Hand
+            text: Halt bitte meine Hand.
+            emoji: "🫱"
+            color: "#F9A825"
+          - id: mood-talk-ich-brauche-einen-moment
+            label: Ich brauche einen Moment
+            text: Ich brauche einen Moment.
+            emoji: "⏸️"
+            color: "#F9A825"
+          - id: mood-talk-das-tut-mir-gut
+            label: Das tut mir gut
+            text: Das tut mir gut.
+            emoji: "😌"
+            color: "#F9A825"
+          - id: mood-talk-ich-hab-dich-lieb
+            label: Ich hab dich lieb
+            text: Ich hab dich lieb.
+            emoji: "❤️"
+            color: "#F9A825"
+          - id: mood-talk-danke-dass-du-da
+            label: Danke, dass du da bist
+            text: Danke, dass du da bist.
+            emoji: "🙏"
+            color: "#F9A825"
+          - id: mood-talk-mach-dir-keine-sorgen
+            label: Mach dir keine Sorgen
+            text: Mach dir keine Sorgen.
+            emoji: "🫂"
+            color: "#F9A825"
+          - id: mood-talk-es-tut-mir-leid
+            label: Es tut mir leid
+            text: Es tut mir leid.
+            emoji: "😔"
+            color: "#F9A825"
+          - id: mood-talk-das-ist-mir-peinlich
+            label: Das ist mir peinlich
+            text: Das ist mir peinlich.
+            emoji: "😳"
+            color: "#F9A825"
+          - id: mood-talk-sprechen-faellt-schwer
+            label: Sprechen fällt schwer
+            text: Es ärgert mich, dass mir das Sprechen so schwerfällt.
+            emoji: "😤"
+            color: "#F9A825"
+          - id: mood-talk-selbst-entscheiden
+            label: Selbst entscheiden
+            text: Ich möchte das selbst entscheiden.
+            emoji: "✋"
+            color: "#F9A825"
+          - id: mood-talk-froh-dass-es-dich
+            label: Froh, dass es dich gibt
+            text: Ich bin froh, dass es dich gibt.
+            emoji: "💖"
+            color: "#F9A825"
+      - id: mood-das-macht-mir-spass
+        label: Das macht mir Spaß
+        text: Das macht mir Spaß.
+        emoji: "😄"
+        color: "#F9A825"
+      - id: mood-mir-ist-langweilig
+        label: Mir ist langweilig
+        text: Mir ist langweilig.
+        emoji: "🥱"
+        color: "#F9A825"
+
+  # Gespräch & Fragen
+  - id: talk
+    label: Gespräch & Fragen
+    speak: false
+    emoji: "🗨️"
+    color: "#8E24AA"
+    children:
+      - id: talk-wie-geht-es-dir
+        label: Wie geht es dir?
+        text: Wie geht es dir?
+        emoji: "❓"
+        color: "#8E24AA"
+      - id: talk-hello
+        label: Hallo & Tschüss
+        speak: false
+        emoji: "👋"
+        color: "#8E24AA"
+        children:
+          - id: talk-hello-hallo
+            label: Hallo
+            text: Hallo!
+            emoji: "👋"
+            color: "#8E24AA"
+          - id: talk-hello-guten-morgen
+            label: Guten Morgen
+            text: Guten Morgen!
+            emoji: "🌅"
+            color: "#8E24AA"
+          - id: talk-hello-guten-tag
+            label: Guten Tag
+            text: Guten Tag!
+            emoji: "☀️"
+            color: "#8E24AA"
+          - id: talk-hello-guten-abend
+            label: Guten Abend
+            text: Guten Abend!
+            emoji: "🌆"
+            color: "#8E24AA"
+          - id: talk-hello-gute-nacht
+            label: Gute Nacht
+            text: Gute Nacht!
+            emoji: "🌙"
+            color: "#8E24AA"
+          - id: talk-hello-schoen-dass-du-da
+            label: Schön, dass du da bist
+            text: Schön, dass du da bist.
+            emoji: "🤗"
+            color: "#8E24AA"
+          - id: talk-hello-tschuess
+            label: Tschüss
+            text: Tschüss!
+            emoji: "👋"
+            color: "#8E24AA"
+          - id: talk-hello-bis-bald
+            label: Bis bald
+            text: Bis bald!
+            emoji: "🔜"
+            color: "#8E24AA"
+          - id: talk-hello-bis-morgen
+            label: Bis morgen
+            text: Bis morgen!
+            emoji: "🌄"
+            color: "#8E24AA"
+          - id: talk-hello-komm-gut-nach-hause
+            label: Komm gut nach Hause
+            text: Komm gut nach Hause.
+            emoji: "🏠"
+            color: "#8E24AA"
+          - id: talk-hello-pass-auf-dich-auf
+            label: Pass auf dich auf
+            text: Pass auf dich auf.
+            emoji: "🍀"
+            color: "#8E24AA"
+          - id: talk-hello-schlaf-gut
+            label: Schlaf gut
+            text: Schlaf gut.
+            emoji: "😴"
+            color: "#8E24AA"
+          - id: talk-hello-schoenen-tag-noch
+            label: Schönen Tag noch
+            text: Schönen Tag noch!
+            emoji: "🌞"
+            color: "#8E24AA"
+      - id: talk-chat
+        label: Plaudern
+        speak: false
+        emoji: "☕"
+        color: "#8E24AA"
+        children:
+          - id: talk-chat-was-gibt-es-neues
+            label: Was gibt es Neues?
+            text: Was gibt es Neues?
+            emoji: "📰"
+            color: "#8E24AA"
+          - id: talk-chat-wie-war-dein-tag
+            label: Wie war dein Tag?
+            text: Wie war dein Tag?
+            emoji: "🌇"
+            color: "#8E24AA"
+          - id: talk-chat-erzaehl-mal
+            label: Erzähl mal
+            text: Erzähl mal!
+            emoji: "💬"
+            color: "#8E24AA"
+          - id: talk-chat-was-hast-du-gemacht
+            label: Was hast du gemacht?
+            text: Was hast du heute gemacht?
+            emoji: "🤔"
+            color: "#8E24AA"
+          - id: talk-chat-hast-du-gut-geschlafen
+            label: Hast du gut geschlafen?
+            text: Hast du gut geschlafen?
+            emoji: "😴"
+            color: "#8E24AA"
+          - id: talk-chat-wie-ist-das-wetter
+            label: Wie ist das Wetter?
+            text: Wie ist das Wetter?
+            emoji: "🌦️"
+            color: "#8E24AA"
+          - id: talk-chat-schoenes-wetter-heute
+            label: Schönes Wetter heute
+            text: Schönes Wetter heute!
+            emoji: "☀️"
+            color: "#8E24AA"
+          - id: talk-chat-plaene-fuers-wochenende
+            label: Pläne fürs Wochenende?
+            text: Was machst du am Wochenende?
+            emoji: "🗓️"
+            color: "#8E24AA"
+          - id: talk-chat-wie-war-der-urlaub
+            label: Wie war der Urlaub?
+            text: Wie war der Urlaub?
+            emoji: "🏖️"
+            color: "#8E24AA"
+          - id: talk-chat-wie-laeuft-die-arbeit
+            label: Wie läuft die Arbeit?
+            text: Wie läuft es bei der Arbeit?
+            emoji: "💼"
+            color: "#8E24AA"
+          - id: talk-chat-neues-von-den-nachbarn
+            label: Neues von den Nachbarn?
+            text: Was gibt es Neues in der Nachbarschaft?
+            emoji: "🏘️"
+            color: "#8E24AA"
+          - id: talk-chat-nachrichten-heute
+            label: Nachrichten heute?
+            text: Was kommt in den Nachrichten?
+            emoji: "📺"
+            color: "#8E24AA"
+          - id: talk-chat-etwas-trinken
+            label: Etwas trinken?
+            text: Möchtest du etwas trinken?
+            emoji: "🥤"
+            color: "#8E24AA"
+          - id: talk-chat-hast-du-hunger
+            label: Hast du Hunger?
+            text: Hast du Hunger?
+            emoji: "🍽️"
+            color: "#8E24AA"
+          - id: talk-chat-setz-dich-doch
+            label: Setz dich doch
+            text: Setz dich doch.
+            emoji: "🪑"
+            color: "#8E24AA"
+          - id: talk-chat-mach-es-dir-bequem
+            label: Mach es dir bequem
+            text: Mach es dir bequem.
+            emoji: "🛋️"
+            color: "#8E24AA"
+      - id: talk-ask
+        label: Fragen
+        speak: false
+        emoji: "🤨"
+        color: "#8E24AA"
+        children:
+          - id: talk-ask-was-ist-los
+            label: Was ist los?
+            text: Was ist los?
+            emoji: "❓"
+            color: "#8E24AA"
+          - id: talk-ask-was-ist-passiert
+            label: Was ist passiert?
+            text: Was ist passiert?
+            emoji: "😮"
+            color: "#8E24AA"
+          - id: talk-ask-warum
+            label: Warum?
+            text: Warum?
+            emoji: "🤔"
+            color: "#8E24AA"
+          - id: talk-ask-wer-war-das
+            label: Wer war das?
+            text: Wer war das?
+            emoji: "🕵️"
+            color: "#8E24AA"
+          - id: talk-ask-was-machst-du-da
+            label: Was machst du da?
+            text: Was machst du da?
+            emoji: "👀"
+            color: "#8E24AA"
+          - id: talk-ask-wohin-gehen-wir
+            label: Wohin gehen wir?
+            text: Wohin gehen wir?
+            emoji: "🧭"
+            color: "#8E24AA"
+          - id: talk-ask-erklaerst-du-mir-das
+            label: Erklärst du mir das?
+            text: Kannst du mir das erklären?
+            emoji: "🧑‍🏫"
+            color: "#8E24AA"
+          - id: talk-ask-was-meinst-du
+            label: Was meinst du?
+            text: Was meinst du?
+            emoji: "💭"
+            color: "#8E24AA"
+          - id: talk-ask-stimmt-das
+            label: Stimmt das?
+            text: Stimmt das?
+            emoji: "✔️"
+            color: "#8E24AA"
+          - id: talk-ask-hast-du-kurz-zeit
+            label: Hast du kurz Zeit?
+            text: Hast du kurz Zeit?
+            emoji: "⏱️"
+            color: "#8E24AA"
+          - id: talk-ask-wer-ist-das
+            label: Wer ist das?
+            text: Wer ist das?
+            emoji: "👤"
+            color: "#8E24AA"
+          - id: talk-ask-wie-heisst-das
+            label: Wie heißt das?
+            text: Wie heißt das?
+            emoji: "🏷️"
+            color: "#8E24AA"
+          - id: talk-ask-was-kostet-das
+            label: Was kostet das?
+            text: Was kostet das?
+            emoji: "💶"
+            color: "#8E24AA"
+          - id: talk-ask-was-soll-ich-tun
+            label: Was soll ich tun?
+            text: Was soll ich tun?
+            emoji: "🤷"
+            color: "#8E24AA"
+          - id: talk-ask-darf-ich-mitkommen
+            label: Darf ich mitkommen?
+            text: Darf ich mitkommen?
+            emoji: "🚶"
+            color: "#8E24AA"
+          - id: talk-ask-ist-alles-in-ordnung
+            label: Ist alles in Ordnung?
+            text: Ist alles in Ordnung?
+            emoji: "👌"
+            color: "#8E24AA"
+      - id: talk-time
+        label: Zeit & Termine
+        speak: false
+        emoji: "🕒"
+        color: "#8E24AA"
+        children:
+          - id: talk-time-wie-spaet-ist-es
+            label: Wie spät ist es?
+            text: Wie spät ist es?
+            emoji: "🕒"
+            color: "#8E24AA"
+          - id: talk-time-welcher-tag-ist-heute
+            label: Welcher Tag ist heute?
+            text: Welcher Tag ist heute?
+            emoji: "📅"
+            color: "#8E24AA"
+          - id: talk-time-was-steht-heute-an
+            label: Was steht heute an?
+            text: Was steht heute an?
+            emoji: "📋"
+            color: "#8E24AA"
+          - id: talk-time-wann-gibt-es-essen
+            label: Wann gibt es Essen?
+            text: Wann gibt es Essen?
+            emoji: "🍽️"
+            color: "#8E24AA"
+          - id: talk-time-wann-kommst-du-wieder
+            label: Wann kommst du wieder?
+            text: Wann kommst du wieder?
+            emoji: "🔙"
+            color: "#8E24AA"
+          - id: talk-time-wie-lange-dauert-es
+            label: Wie lange dauert es noch?
+            text: Wie lange dauert es noch?
+            emoji: "⏳"
+            color: "#8E24AA"
+          - id: talk-time-naechster-termin
+            label: Nächster Termin?
+            text: Wann ist der nächste Termin?
+            emoji: "🗓️"
+            color: "#8E24AA"
+          - id: talk-time-who
+            label: Wann kommt
+            text: Wann kommt
+            emoji: "🚪"
+            color: "#8E24AA"
+            children:
+              - id: talk-time-who-person
+                label: "{name}?"
+                text: "{name}?"
+                emoji: "👤"
+                color: "#8E24AA"
+              - id: talk-time-who-die-familie
+                label: die Familie?
+                text: die Familie?
+                emoji: "👨‍👩‍👧"
+                color: "#8E24AA"
+              - id: talk-time-who-jemand
+                label: jemand?
+                text: jemand?
+                emoji: "🧑"
+                color: "#8E24AA"
+              - id: talk-time-who-besuch
+                label: Besuch?
+                text: Besuch?
+                emoji: "🚪"
+                color: "#8E24AA"
+              - id: talk-time-who-der-pflegedienst
+                label: der Pflegedienst?
+                text: der Pflegedienst?
+                emoji: "🧑‍⚕️"
+                color: "#8E24AA"
+              - id: talk-time-who-der-arzt
+                label: der Arzt?
+                text: der Arzt?
+                emoji: "🩺"
+                color: "#8E24AA"
+              - id: talk-time-who-die-post
+                label: die Post?
+                text: die Post?
+                emoji: "📬"
+                color: "#8E24AA"
+              - id: talk-time-who-das-essen
+                label: das Essen?
+                text: das Essen?
+                emoji: "🍽️"
+                color: "#8E24AA"
+              - id: talk-time-who-die-fusspflege
+                label: die Fußpflege?
+                text: die Fußpflege?
+                emoji: "🦶"
+                color: "#8E24AA"
+          - id: talk-time-welches-datum-haben-wir
+            label: Welches Datum haben wir?
+            text: Welches Datum haben wir?
+            emoji: "📆"
+            color: "#8E24AA"
+          - id: talk-time-muss-ich-heute-weg
+            label: Muss ich heute weg?
+            text: Muss ich heute irgendwohin?
+            emoji: "🚗"
+            color: "#8E24AA"
+          - id: talk-time-remind
+            label: Denk an
+            text: Bitte denk an
+            emoji: "📝"
+            color: "#8E24AA"
+            children:
+              - id: talk-time-remind-den-termin
+                label: den Termin
+                text: den Termin.
+                emoji: "📅"
+                color: "#8E24AA"
+              - id: talk-time-remind-den-geburtstag
+                label: den Geburtstag
+                text: den Geburtstag.
+                emoji: "🎂"
+                color: "#8E24AA"
+              - id: talk-time-remind-meine-medikamente
+                label: meine Medikamente
+                text: meine Medikamente.
+                emoji: "💊"
+                color: "#8E24AA"
+              - id: talk-time-remind-die-einkaeufe
+                label: die Einkäufe
+                text: die Einkäufe.
+                emoji: "🛒"
+                color: "#8E24AA"
+              - id: talk-time-remind-die-rechnung
+                label: die Rechnung
+                text: die Rechnung.
+                emoji: "🧾"
+                color: "#8E24AA"
+          - id: talk-time-schreib-das-auf
+            label: Schreib das auf
+            text: Bitte schreib das auf.
+            emoji: "✍️"
+            color: "#8E24AA"
+          - id: talk-time-erinnere-mich-daran
+            label: Erinnere mich daran
+            text: Bitte erinnere mich daran.
+            emoji: "🔔"
+            color: "#8E24AA"
+      - id: talk-where
+        label: Wo ist
+        text: Wo ist
+        emoji: "🔍"
+        color: "#8E24AA"
+        children:
+          - id: talk-where-meine-brille
+            label: meine Brille?
+            text: meine Brille?
+            emoji: "👓"
+            color: "#8E24AA"
+          - id: talk-where-mein-telefon
+            label: mein Telefon?
+            text: mein Telefon?
+            emoji: "📱"
+            color: "#8E24AA"
+          - id: talk-where-die-fernbedienung
+            label: die Fernbedienung?
+            text: die Fernbedienung?
+            emoji: "🎛️"
+            color: "#8E24AA"
+          - id: talk-where-meine-tasche
+            label: meine Tasche?
+            text: meine Tasche?
+            emoji: "👜"
+            color: "#8E24AA"
+          - id: talk-where-mein-geldbeutel
+            label: mein Geldbeutel?
+            text: mein Geldbeutel?
+            emoji: "👛"
+            color: "#8E24AA"
+          - id: talk-where-der-schluessel
+            label: der Schlüssel?
+            text: der Schlüssel?
+            emoji: "🔑"
+            color: "#8E24AA"
+          - id: talk-where-die-zeitung
+            label: die Zeitung?
+            text: die Zeitung?
+            emoji: "📰"
+            color: "#8E24AA"
+          - id: talk-where-mein-buch
+            label: mein Buch?
+            text: mein Buch?
+            emoji: "📖"
+            color: "#8E24AA"
+          - id: talk-where-person
+            label: "{name}?"
+            text: "{name}?"
+            emoji: "👤"
+            color: "#8E24AA"
+          - id: talk-where-mein-hoergeraet
+            label: mein Hörgerät?
+            text: mein Hörgerät?
+            emoji: "🦻"
+            color: "#8E24AA"
+          - id: talk-where-die-post
+            label: die Post?
+            text: die Post?
+            emoji: "📬"
+            color: "#8E24AA"
+          - id: talk-where-meine-jacke
+            label: meine Jacke?
+            text: meine Jacke?
+            emoji: "🧥"
+            color: "#8E24AA"
+          - id: talk-where-meine-uhr
+            label: meine Uhr?
+            text: meine Uhr?
+            emoji: "⌚"
+            color: "#8E24AA"
+      - id: talk-opinion
+        label: Meine Meinung
+        speak: false
+        emoji: "💡"
+        color: "#8E24AA"
+        children:
+          - id: talk-opinion-das-finde-ich-gut
+            label: Das finde ich gut
+            text: Das finde ich gut.
+            emoji: "👍"
+            color: "#8E24AA"
+          - id: talk-opinion-das-gefaellt-mir
+            label: Das gefällt mir
+            text: Das gefällt mir.
+            emoji: "😊"
+            color: "#8E24AA"
+          - id: talk-opinion-das-gefaellt-mir-nicht
+            label: Das gefällt mir nicht
+            text: Das gefällt mir nicht.
+            emoji: "👎"
+            color: "#8E24AA"
+          - id: talk-opinion-da-hast-du-recht
+            label: Da hast du recht
+            text: Da hast du recht.
+            emoji: "✅"
+            color: "#8E24AA"
+          - id: talk-opinion-ich-bin-anderer-meinung
+            label: Ich bin anderer Meinung
+            text: Da bin ich anderer Meinung.
+            emoji: "🙅"
+            color: "#8E24AA"
+          - id: talk-opinion-das-ist-eine-gute
+            label: Das ist eine gute Idee
+            text: Das ist eine gute Idee.
+            emoji: "💡"
+            color: "#8E24AA"
+          - id: talk-opinion-selbst-entscheiden
+            label: Selbst entscheiden
+            text: Ich möchte das selbst entscheiden.
+            emoji: "✋"
+            color: "#8E24AA"
+          - id: talk-opinion-lass-mich-nachdenken
+            label: Lass mich nachdenken
+            text: Lass mich darüber nachdenken.
+            emoji: "🤔"
+            color: "#8E24AA"
+          - id: talk-opinion-das-ist-mir-wichtig
+            label: Das ist mir wichtig
+            text: Das ist mir wichtig.
+            emoji: "❗"
+            color: "#8E24AA"
+          - id: talk-opinion-das-ist-mir-egal
+            label: Das ist mir egal
+            text: Das ist mir egal.
+            emoji: "🤷"
+            color: "#8E24AA"
+          - id: talk-opinion-das-finde-ich-nicht
+            label: Das finde ich nicht gut
+            text: Das finde ich nicht gut.
+            emoji: "👎"
+            color: "#8E24AA"
+          - id: talk-opinion-ich-bin-einverstanden
+            label: Ich bin einverstanden
+            text: Ich bin einverstanden.
+            emoji: "🤝"
+            color: "#8E24AA"
+          - id: talk-opinion-anders-ueberlegt
+            label: Anders überlegt
+            text: Ich habe es mir anders überlegt.
+            emoji: "🔄"
+            color: "#8E24AA"
+          - id: talk-opinion-lass-uns-darueber-reden
+            label: Lass uns darüber reden
+            text: Lass uns darüber reden.
+            emoji: "💬"
+            color: "#8E24AA"
+          - id: talk-opinion-das-sehe-ich-auch
+            label: Das sehe ich auch so
+            text: Das sehe ich auch so.
+            emoji: "👍"
+            color: "#8E24AA"
+          - id: talk-opinion-mach-wie-du-denkst
+            label: Mach, wie du denkst
+            text: Mach, wie du denkst.
+            emoji: "🤲"
+            color: "#8E24AA"
+      - id: talk-wishes
+        label: Glückwünsche
+        speak: false
+        emoji: "🎉"
+        color: "#8E24AA"
+        children:
+          - id: talk-wishes-alles-gute-zum-geburtstag
+            label: Alles Gute zum Geburtstag
+            text: Alles Gute zum Geburtstag!
+            emoji: "🎂"
+            color: "#8E24AA"
+          - id: talk-wishes-herzlichen-glueckwunsch
+            label: Herzlichen Glückwunsch
+            text: Herzlichen Glückwunsch!
+            emoji: "🎉"
+            color: "#8E24AA"
+          - id: talk-wishes-gute-besserung
+            label: Gute Besserung
+            text: Gute Besserung!
+            emoji: "💐"
+            color: "#8E24AA"
+          - id: talk-wishes-viel-glueck
+            label: Viel Glück
+            text: Viel Glück!
+            emoji: "🍀"
+            color: "#8E24AA"
+          - id: talk-wishes-viel-spass
+            label: Viel Spaß
+            text: Viel Spaß!
+            emoji: "🎈"
+            color: "#8E24AA"
+          - id: talk-wishes-gute-reise
+            label: Gute Reise
+            text: Gute Reise!
+            emoji: "✈️"
+            color: "#8E24AA"
+          - id: talk-wishes-schoenes-wochenende
+            label: Schönes Wochenende
+            text: Schönes Wochenende!
+            emoji: "🌞"
+            color: "#8E24AA"
+          - id: talk-wishes-ich-bin-stolz-auf
+            label: Ich bin stolz auf dich
+            text: Ich bin stolz auf dich.
+            emoji: "🏅"
+            color: "#8E24AA"
+          - id: talk-wishes-frohe-weihnachten
+            label: Frohe Weihnachten
+            text: Frohe Weihnachten!
+            emoji: "🎄"
+            color: "#8E24AA"
+          - id: talk-wishes-frohe-ostern
+            label: Frohe Ostern
+            text: Frohe Ostern!
+            emoji: "🐣"
+            color: "#8E24AA"
+          - id: talk-wishes-ein-gutes-neues-jahr
+            label: Ein gutes neues Jahr
+            text: Ein gutes neues Jahr!
+            emoji: "🎆"
+            color: "#8E24AA"
+          - id: talk-wishes-mein-herzliches-beileid
+            label: Mein herzliches Beileid
+            text: Mein herzliches Beileid.
+            emoji: "🕯️"
+            color: "#8E24AA"
+          - id: talk-wishes-danke-fuer-das-geschenk
+            label: Danke für das Geschenk
+            text: Danke für das Geschenk.
+            emoji: "🎁"
+            color: "#8E24AA"
+          - id: talk-wishes-das-hast-du-toll
+            label: Das hast du toll gemacht
+            text: Das hast du toll gemacht.
+            emoji: "👏"
+            color: "#8E24AA"
+          - id: talk-wishes-zum-wohl
+            label: Zum Wohl
+            text: Zum Wohl!
+            emoji: "🥂"
+            color: "#8E24AA"
+          - id: talk-wishes-guten-appetit
+            label: Guten Appetit
+            text: Guten Appetit!
+            emoji: "🍽️"
+            color: "#8E24AA"
+      - id: talk-strangers
+        label: Mit Fremden
+        speak: false
+        emoji: "🤝"
+        color: "#8E24AA"
+        children:
+          - id: talk-strangers-guten-tag
+            label: Guten Tag
+            text: Guten Tag.
+            emoji: "👋"
+            color: "#8E24AA"
+          - id: talk-strangers-koennen-sie-mir-helfen
+            label: Können Sie mir helfen?
+            text: Können Sie mir bitte helfen?
+            emoji: "🙋"
+            color: "#8E24AA"
+          - id: talk-strangers-ich-verstehe-alles
+            label: Ich verstehe alles
+            text: Ich verstehe alles, ich kann nur schwer sprechen.
+            emoji: "🧠"
+            color: "#8E24AA"
+          - id: talk-strangers-sprechen-sie-mit-mir
+            label: Sprechen Sie mit mir
+            text: Bitte sprechen Sie mit mir, nicht über mich.
+            emoji: "🗣️"
+            color: "#8E24AA"
+          - id: talk-strangers-haben-sie-etwas-geduld
+            label: Haben Sie etwas Geduld
+            text: Bitte haben Sie etwas Geduld.
+            emoji: "🐢"
+            color: "#8E24AA"
+          - id: talk-strangers-mit-ja-oder-nein
+            label: Mit Ja oder Nein fragen
+            text: Bitte fragen Sie mich mit Ja oder Nein.
+            emoji: "👍👎"
+            color: "#8E24AA"
+          - id: talk-strangers-wie-heissen-sie
+            label: Wie heißen Sie?
+            text: Wie heißen Sie?
+            emoji: "🏷️"
+            color: "#8E24AA"
+          - id: talk-strangers-danke-fuer-ihre-hilfe
+            label: Danke für Ihre Hilfe
+            text: Vielen Dank für Ihre Hilfe.
+            emoji: "🙏"
+            color: "#8E24AA"
+          - id: talk-strangers-entschuldigen-sie
+            label: Entschuldigen Sie
+            text: Entschuldigen Sie bitte.
+            emoji: "🙇"
+            color: "#8E24AA"
+          - id: talk-strangers-nicht-verstanden
+            label: Nicht verstanden
+            text: Das habe ich nicht verstanden.
+            emoji: "👂"
+            color: "#8E24AA"
+          - id: talk-strangers-wiederholen
+            label: Wiederholen?
+            text: Können Sie das bitte wiederholen?
+            emoji: "🔁"
+            color: "#8E24AA"
+          - id: talk-strangers-auf-wiedersehen
+            label: Auf Wiedersehen
+            text: Auf Wiedersehen.
+            emoji: "👋"
+            color: "#8E24AA"
+
+  # Familie & Menschen
+  - id: family
+    label: Familie & Menschen
+    speak: false
+    emoji: "👨‍👩‍👧"
+    color: "#D81B60"
+    children:
+      - id: family-person
+        label: "{name}"
+        speak: false
+        emoji: "👤"
+        color: "#D81B60"
+        children:
+          - id: family-person-wie-geht-es-person
+            label: "Wie geht es {dative}?"
+            text: "Wie geht es {dative}?"
+            emoji: "💬"
+            color: "#D81B60"
+          - id: family-person-wann-kommt-person
+            label: "Wann kommt {name}?"
+            text: "Wann kommt {name}?"
+            emoji: "🚪"
+            color: "#D81B60"
+          - id: family-person-ruf-person-an
+            label: "Ruf {accusative} an"
+            text: "Bitte ruf {accusative} an."
+            only: humans
+            emoji: "📞"
+            color: "#D81B60"
+          - id: family-person-gruess-person-von-mir
+            label: "Grüß {accusative} von mir"
+            text: "Grüß {accusative} bitte von mir."
+            emoji: "💌"
+            color: "#D81B60"
+          - id: family-person-ich-vermisse-person
+            label: "Ich vermisse {accusative}"
+            text: "Ich vermisse {accusative}."
+            emoji: "💭"
+            color: "#D81B60"
+          - id: family-person-hat-person-angerufen
+            label: "Hat {name} angerufen?"
+            text: "Hat {name} angerufen?"
+            only: humans
+            emoji: "☎️"
+            color: "#D81B60"
+          - id: family-person-erzaehl-mir-von-person
+            label: "Erzähl mir von {dative}"
+            text: "Erzähl mir von {dative}."
+            emoji: "📖"
+            color: "#D81B60"
+          - id: family-person-hol-person
+            label: "Hol {accusative}"
+            text: "Bitte hol {accusative}."
+            only: humans
+            emoji: "🙋"
+            color: "#D81B60"
+          - id: family-person-wo-ist-person
+            label: "Wo ist {name}?"
+            text: "Wo ist {name}?"
+            emoji: "🔍"
+            color: "#D81B60"
+          - id: family-person-person-sehen
+            label: "{accusative} sehen"
+            text: "Ich möchte {accusative} sehen, bitte."
+            emoji: "👀"
+            color: "#D81B60"
+          - id: family-person-ich-freue-mich-auf
+            label: "Ich freue mich auf {accusative}"
+            text: "Ich freue mich auf {accusative}."
+            emoji: "🥳"
+            color: "#D81B60"
+          - id: family-person-fotos-von-person
+            label: "Fotos von {dative}"
+            text: "Zeig mir bitte Fotos von {dative}."
+            emoji: "📷"
+            color: "#D81B60"
+          - id: family-person-mit-person-telefonieren
+            label: "Mit {dative} telefonieren"
+            text: "Ich möchte mit {dative} telefonieren, bitte."
+            only: humans
+            emoji: "📞"
+            color: "#D81B60"
+          - id: family-person-mit-person-spazieren
+            label: "Mit {dative} spazieren"
+            text: "Ich möchte mit {dative} spazieren gehen, bitte."
+            emoji: "🚶"
+            color: "#D81B60"
+          - id: family-person-sag-person-danke
+            label: "Sag {dative} danke"
+            text: "Sag {dative} bitte danke von mir."
+            only: humans
+            emoji: "🙏"
+            color: "#D81B60"
+          - id: family-person-wann-war-person-zuletzt
+            label: "Wann war {name} zuletzt hier?"
+            text: "Wann war {name} zuletzt hier?"
+            only: humans
+            emoji: "🕰️"
+            color: "#D81B60"
+          - id: family-person-person-streicheln
+            label: "{accusative} streicheln"
+            text: "Ich möchte {accusative} streicheln, bitte."
+            only: animals
+            emoji: "🤲"
+            color: "#D81B60"
+          - id: family-person-futter-bekommen
+            label: Futter bekommen?
+            text: "Hat {name} schon Futter bekommen?"
+            only: animals
+            emoji: "🦴"
+            color: "#D81B60"
+          - id: family-person-bring-person-zu-mir
+            label: "Bring {accusative} zu mir"
+            text: "Bring {accusative} bitte zu mir."
+            only: animals
+            emoji: "🏠"
+            color: "#D81B60"
+      - id: family-how
+        label: Wie geht es
+        text: Wie geht es
+        emoji: "💬"
+        color: "#D81B60"
+        children:
+          - id: family-how-dir
+            label: dir?
+            text: dir?
+            emoji: "🫵"
+            color: "#D81B60"
+          - id: family-how-euch
+            label: euch?
+            text: euch?
+            emoji: "👥"
+            color: "#D81B60"
+          - id: family-how-person
+            label: "{dative}?"
+            text: "{dative}?"
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-how-der-familie
+            label: der Familie?
+            text: der Familie?
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-how-den-kindern
+            label: den Kindern?
+            text: den Kindern?
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-how-den-enkeln
+            label: den Enkeln?
+            text: den Enkeln?
+            emoji: "👶"
+            color: "#D81B60"
+          - id: family-how-den-nachbarn
+            label: den Nachbarn?
+            text: den Nachbarn?
+            emoji: "🏘️"
+            color: "#D81B60"
+          - id: family-how-meinen-freunden
+            label: meinen Freunden?
+            text: meinen Freunden?
+            emoji: "🧑‍🤝‍🧑"
+            color: "#D81B60"
+          - id: family-how-deiner-familie
+            label: deiner Familie?
+            text: deiner Familie?
+            emoji: "👨‍👩‍👦"
+            color: "#D81B60"
+          - id: family-how-deinen-eltern
+            label: deinen Eltern?
+            text: deinen Eltern?
+            emoji: "👵"
+            color: "#D81B60"
+          - id: family-how-deinem-partner
+            label: deinem Partner?
+            text: deinem Partner?
+            emoji: "💑"
+            color: "#D81B60"
+          - id: family-how-deiner-partnerin
+            label: deiner Partnerin?
+            text: deiner Partnerin?
+            emoji: "💑"
+            color: "#D81B60"
+      - id: family-when
+        label: Wann kommt
+        text: Wann kommt
+        emoji: "🚪"
+        color: "#D81B60"
+        children:
+          - id: family-when-person
+            label: "{name}?"
+            text: "{name}?"
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-when-die-familie
+            label: die Familie?
+            text: die Familie?
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-when-jemand
+            label: jemand?
+            text: jemand?
+            emoji: "🧑"
+            color: "#D81B60"
+          - id: family-when-besuch
+            label: Besuch?
+            text: Besuch?
+            emoji: "🚪"
+            color: "#D81B60"
+          - id: family-when-der-pflegedienst
+            label: der Pflegedienst?
+            text: der Pflegedienst?
+            emoji: "🧑‍⚕️"
+            color: "#D81B60"
+          - id: family-when-der-arzt
+            label: der Arzt?
+            text: der Arzt?
+            emoji: "🩺"
+            color: "#D81B60"
+          - id: family-when-die-post
+            label: die Post?
+            text: die Post?
+            emoji: "📬"
+            color: "#D81B60"
+      - id: family-call
+        label: Ruf
+        text: Bitte ruf
+        emoji: "📞"
+        color: "#D81B60"
+        children:
+          - id: family-call-person-an
+            label: "{accusative} an"
+            text: "{accusative} an."
+            only: humans
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-call-die-familie-an
+            label: die Familie an
+            text: die Familie an.
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-call-die-kinder-an
+            label: die Kinder an
+            text: die Kinder an.
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-call-die-enkel-an
+            label: die Enkel an
+            text: die Enkel an.
+            emoji: "👶"
+            color: "#D81B60"
+          - id: family-call-meine-freunde-an
+            label: meine Freunde an
+            text: meine Freunde an.
+            emoji: "🧑‍🤝‍🧑"
+            color: "#D81B60"
+          - id: family-call-die-nachbarn-an
+            label: die Nachbarn an
+            text: die Nachbarn an.
+            emoji: "🏘️"
+            color: "#D81B60"
+          - id: family-call-den-arzt-an
+            label: den Arzt an
+            text: den Arzt an.
+            emoji: "🩺"
+            color: "#D81B60"
+          - id: family-call-den-pflegedienst-an
+            label: den Pflegedienst an
+            text: den Pflegedienst an.
+            emoji: "🧑‍⚕️"
+            color: "#D81B60"
+          - id: family-call-jemanden-fuer-mich-an
+            label: jemanden für mich an
+            text: jemanden für mich an.
+            emoji: "🙋"
+            color: "#D81B60"
+      - id: family-greet
+        label: Grüß
+        text: Grüß bitte
+        emoji: "💌"
+        color: "#D81B60"
+        children:
+          - id: family-greet-person-von-mir
+            label: "{accusative} von mir"
+            text: "{accusative} von mir."
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-greet-alle-von-mir
+            label: alle von mir
+            text: alle von mir.
+            emoji: "👥"
+            color: "#D81B60"
+          - id: family-greet-die-familie-von-mir
+            label: die Familie von mir
+            text: die Familie von mir.
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-greet-die-kinder-von-mir
+            label: die Kinder von mir
+            text: die Kinder von mir.
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-greet-die-enkel-von-mir
+            label: die Enkel von mir
+            text: die Enkel von mir.
+            emoji: "👶"
+            color: "#D81B60"
+          - id: family-greet-die-nachbarn-von-mir
+            label: die Nachbarn von mir
+            text: die Nachbarn von mir.
+            emoji: "🏘️"
+            color: "#D81B60"
+          - id: family-greet-meine-freunde-von-mir
+            label: meine Freunde von mir
+            text: meine Freunde von mir.
+            emoji: "🧑‍🤝‍🧑"
+            color: "#D81B60"
+          - id: family-greet-deine-familie-von-mir
+            label: deine Familie von mir
+            text: deine Familie von mir.
+            emoji: "👨‍👩‍👦"
+            color: "#D81B60"
+      - id: family-tell
+        label: Erzähl mir
+        text: Erzähl mir
+        emoji: "📖"
+        color: "#D81B60"
+        children:
+          - id: family-tell-von-dir
+            label: von dir
+            text: von dir.
+            emoji: "🫵"
+            color: "#D81B60"
+          - id: family-tell-von-person
+            label: "von {dative}"
+            text: "von {dative}."
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-tell-von-der-familie
+            label: von der Familie
+            text: von der Familie.
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-tell-von-den-kindern
+            label: von den Kindern
+            text: von den Kindern.
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-tell-von-den-enkeln
+            label: von den Enkeln
+            text: von den Enkeln.
+            emoji: "👶"
+            color: "#D81B60"
+          - id: family-tell-von-deiner-arbeit
+            label: von deiner Arbeit
+            text: von deiner Arbeit.
+            emoji: "💼"
+            color: "#D81B60"
+          - id: family-tell-von-deinem-urlaub
+            label: von deinem Urlaub
+            text: von deinem Urlaub.
+            emoji: "🏖️"
+            color: "#D81B60"
+          - id: family-tell-von-frueher
+            label: von früher
+            text: von früher.
+            emoji: "🕰️"
+            color: "#D81B60"
+          - id: family-tell-das-neueste
+            label: das Neueste
+            text: das Neueste.
+            emoji: "📰"
+            color: "#D81B60"
+      - id: family-visit
+        label: Besuch
+        speak: false
+        emoji: "🏠"
+        color: "#D81B60"
+        children:
+          - id: family-visit-schoen-dass-du-da
+            label: Schön, dass du da bist
+            text: Schön, dass du da bist.
+            emoji: "🤗"
+            color: "#D81B60"
+          - id: family-visit-wer-kommt-heute
+            label: Wer kommt heute?
+            text: Wer kommt heute?
+            emoji: "❓"
+            color: "#D81B60"
+          - id: family-visit-bleib-noch-ein-bisschen
+            label: Bleib noch ein bisschen
+            text: Bleib noch ein bisschen.
+            emoji: "⏳"
+            color: "#D81B60"
+          - id: family-visit-setz-dich-zu-mir
+            label: Setz dich zu mir
+            text: Setz dich zu mir.
+            emoji: "🪑"
+            color: "#D81B60"
+          - id: family-visit-danke-fuer-deinen-besuch
+            label: Danke für deinen Besuch
+            text: Danke für deinen Besuch.
+            emoji: "🙏"
+            color: "#D81B60"
+          - id: family-visit-wann-kommst-du-wieder
+            label: Wann kommst du wieder?
+            text: Wann kommst du wieder?
+            emoji: "🔙"
+            color: "#D81B60"
+          - id: family-visit-komm-gut-nach-hause
+            label: Komm gut nach Hause
+            text: Komm gut nach Hause.
+            emoji: "🏠"
+            color: "#D81B60"
+          - id: family-visit-jetzt-keinen-besuch
+            label: Jetzt keinen Besuch
+            text: Ich möchte jetzt keinen Besuch.
+            emoji: "🚫"
+            color: "#D81B60"
+          - id: family-visit-ich-moechte-mich-ausruhen
+            label: Ich möchte mich ausruhen
+            text: Ich bin müde, ich möchte mich ausruhen.
+            emoji: "😴"
+            color: "#D81B60"
+          - id: family-visit-bring-die-kinder-mit
+            label: Bring die Kinder mit
+            text: Bring doch mal die Kinder mit.
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-visit-wer-war-heute-da
+            label: Wer war heute da?
+            text: Wer war heute da?
+            emoji: "🚪"
+            color: "#D81B60"
+      - id: family-hat-jemand-angerufen
+        label: Hat jemand angerufen?
+        text: Hat jemand angerufen?
+        emoji: "☎️"
+        color: "#D81B60"
+      - id: family-ich-hab-dich-lieb
+        label: Ich hab dich lieb
+        text: Ich hab dich lieb.
+        emoji: "❤️"
+        color: "#D81B60"
+      - id: family-with
+        label: Ich möchte mit
+        text: Ich möchte mit
+        emoji: "🗣️"
+        color: "#D81B60"
+        children:
+          - id: family-with-dir-allein-reden
+            label: dir allein reden
+            text: dir allein reden, bitte.
+            emoji: "🫵"
+            color: "#D81B60"
+          - id: family-with-person-telefonieren
+            label: "{dative} telefonieren"
+            text: "{dative} telefonieren, bitte."
+            only: humans
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-with-der-familie-telefonieren
+            label: der Familie telefonieren
+            text: der Familie telefonieren, bitte.
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-with-den-kindern-telefonieren
+            label: den Kindern telefonieren
+            text: den Kindern telefonieren, bitte.
+            emoji: "🧒"
+            color: "#D81B60"
+          - id: family-with-den-enkeln-telefonieren
+            label: den Enkeln telefonieren
+            text: den Enkeln telefonieren, bitte.
+            emoji: "👶"
+            color: "#D81B60"
+          - id: family-with-der-familie-per-video
+            label: der Familie per Video
+            text: der Familie videotelefonieren, bitte.
+            emoji: "📹"
+            color: "#D81B60"
+          - id: family-with-jemandem-reden
+            label: jemandem reden
+            text: jemandem reden, bitte.
+            emoji: "🧑"
+            color: "#D81B60"
+      - id: family-wann-kommst-du-wieder
+        label: Wann kommst du wieder?
+        text: Wann kommst du wieder?
+        emoji: "🔙"
+        color: "#D81B60"
+      - id: family-miss
+        label: Ich vermisse
+        text: Ich vermisse
+        emoji: "💭"
+        color: "#D81B60"
+        children:
+          - id: family-miss-dich
+            label: dich
+            text: dich.
+            emoji: "🫵"
+            color: "#D81B60"
+          - id: family-miss-euch
+            label: euch
+            text: euch.
+            emoji: "👥"
+            color: "#D81B60"
+          - id: family-miss-person
+            label: "{accusative}"
+            text: "{accusative}."
+            emoji: "👤"
+            color: "#D81B60"
+          - id: family-miss-die-familie
+            label: die Familie
+            text: die Familie.
+            emoji: "👨‍👩‍👧"
+            color: "#D81B60"
+          - id: family-miss-meine-freunde
+            label: meine Freunde
+            text: meine Freunde.
+            emoji: "🧑‍🤝‍🧑"
+            color: "#D81B60"
+          - id: family-miss-mein-zuhause
+            label: mein Zuhause
+            text: mein Zuhause.
+            emoji: "🏡"
+            color: "#D81B60"
+          - id: family-miss-die-alten-zeiten
+            label: die alten Zeiten
+            text: die alten Zeiten.
+            emoji: "🕰️"
+            color: "#D81B60"
+          - id: family-miss-die-natur
+            label: die Natur
+            text: die Natur.
+            emoji: "🌳"
+            color: "#D81B60"
+      - id: family-ist-post-gekommen
+        label: Ist Post gekommen?
+        text: Ist Post gekommen?
+        emoji: "📬"
+        color: "#D81B60"
+
+  # Freizeit
+  - id: leisure
+    label: Freizeit
+    speak: false
+    emoji: "📺"
+    color: "#00897B"
+    children:
+      - id: leisure-tv
+        label: Fernsehen
+        speak: false
+        emoji: "📺"
+        color: "#00897B"
+        children:
+          - id: leisure-tv-ich-moechte-fernsehen
+            label: Ich möchte fernsehen
+            text: Ich möchte fernsehen, bitte.
+            emoji: "📺"
+            color: "#00897B"
+          - id: leisure-tv-set
+            label: Den Fernseher
+            text: Den Fernseher
+            emoji: "📺"
+            color: "#00897B"
+            children:
+              - id: leisure-tv-set-an
+                label: an
+                text: an, bitte.
+                emoji: "🔛"
+                color: "#00897B"
+              - id: leisure-tv-set-aus
+                label: aus
+                text: aus, bitte.
+                emoji: "📴"
+                color: "#00897B"
+              - id: leisure-tv-set-lauter
+                label: lauter
+                text: lauter, bitte.
+                emoji: "🔊"
+                color: "#00897B"
+              - id: leisure-tv-set-leiser
+                label: leiser
+                text: leiser, bitte.
+                emoji: "🔉"
+                color: "#00897B"
+          - id: leisure-tv-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🍿"
+            color: "#00897B"
+            children:
+              - id: leisure-tv-want-die-nachrichten-sehen
+                label: die Nachrichten sehen
+                text: die Nachrichten sehen, bitte.
+                emoji: "📰"
+                color: "#00897B"
+              - id: leisure-tv-want-einen-film-sehen
+                label: einen Film sehen
+                text: einen Film sehen, bitte.
+                emoji: "🎬"
+                color: "#00897B"
+              - id: leisure-tv-want-einen-krimi-sehen
+                label: einen Krimi sehen
+                text: einen Krimi sehen, bitte.
+                emoji: "🕵️"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-quizsendung-sehen
+                label: eine Quizsendung sehen
+                text: eine Quizsendung sehen, bitte.
+                emoji: "❓"
+                color: "#00897B"
+              - id: leisure-tv-want-sport-sehen
+                label: Sport sehen
+                text: Sport sehen, bitte.
+                emoji: "⚽"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-tiersendung-sehen
+                label: eine Tiersendung sehen
+                text: eine Tiersendung sehen, bitte.
+                emoji: "🐘"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-musiksendung-sehen
+                label: eine Musiksendung sehen
+                text: eine Musiksendung sehen, bitte.
+                emoji: "🎶"
+                color: "#00897B"
+              - id: leisure-tv-want-etwas-lustiges-sehen
+                label: etwas Lustiges sehen
+                text: etwas Lustiges sehen, bitte.
+                emoji: "😂"
+                color: "#00897B"
+              - id: leisure-tv-want-den-wetterbericht-sehen
+                label: den Wetterbericht sehen
+                text: den Wetterbericht sehen, bitte.
+                emoji: "🌦️"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-serie-sehen
+                label: eine Serie sehen
+                text: eine Serie sehen, bitte.
+                emoji: "📼"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-dokumentation-sehen
+                label: eine Dokumentation sehen
+                text: eine Dokumentation sehen, bitte.
+                emoji: "🌍"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-kochsendung-sehen
+                label: eine Kochsendung sehen
+                text: eine Kochsendung sehen, bitte.
+                emoji: "🍳"
+                color: "#00897B"
+              - id: leisure-tv-want-eine-reisesendung-sehen
+                label: eine Reisesendung sehen
+                text: eine Reisesendung sehen, bitte.
+                emoji: "✈️"
+                color: "#00897B"
+              - id: leisure-tv-want-einen-gottesdienst-sehen
+                label: einen Gottesdienst sehen
+                text: einen Gottesdienst sehen, bitte.
+                emoji: "⛪"
+                color: "#00897B"
+              - id: leisure-tv-want-das-zu-ende-sehen
+                label: das zu Ende sehen
+                text: das zu Ende sehen, bitte.
+                emoji: "🏁"
+                color: "#00897B"
+              - id: leisure-tv-want-etwas-anderes-sehen
+                label: etwas anderes sehen
+                text: etwas anderes sehen, bitte.
+                emoji: "🔀"
+                color: "#00897B"
+          - id: leisure-tv-was-kommt-heute
+            label: Was kommt heute?
+            text: Was kommt heute?
+            emoji: "🗓️"
+            color: "#00897B"
+          - id: leisure-tv-ein-anderes-programm
+            label: Ein anderes Programm
+            text: Bitte ein anderes Programm.
+            emoji: "🔀"
+            color: "#00897B"
+          - id: leisure-tv-die-untertitel-an
+            label: Die Untertitel an
+            text: Bitte die Untertitel an.
+            emoji: "💬"
+            color: "#00897B"
+          - id: leisure-tv-das-gefaellt-mir
+            label: Das gefällt mir
+            text: Das gefällt mir.
+            emoji: "👍"
+            color: "#00897B"
+          - id: leisure-tv-das-gefaellt-mir-nicht
+            label: Das gefällt mir nicht
+            text: Das gefällt mir nicht.
+            emoji: "👎"
+            color: "#00897B"
+      - id: leisure-music
+        label: Musik & Radio
+        speak: false
+        emoji: "🎵"
+        color: "#00897B"
+        children:
+          - id: leisure-music-ich-moechte-musik-hoeren
+            label: Ich möchte Musik hören
+            text: Ich möchte Musik hören, bitte.
+            emoji: "🎵"
+            color: "#00897B"
+          - id: leisure-music-ich-moechte-radio-hoeren
+            label: Ich möchte Radio hören
+            text: Ich möchte Radio hören, bitte.
+            emoji: "📻"
+            color: "#00897B"
+          - id: leisure-music-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🎧"
+            color: "#00897B"
+            children:
+              - id: leisure-music-want-schlager-hoeren
+                label: Schlager hören
+                text: Schlager hören, bitte.
+                emoji: "🎤"
+                color: "#00897B"
+              - id: leisure-music-want-volksmusik-hoeren
+                label: Volksmusik hören
+                text: Volksmusik hören, bitte.
+                emoji: "🪗"
+                color: "#00897B"
+              - id: leisure-music-want-klassische-musik-hoeren
+                label: klassische Musik hören
+                text: klassische Musik hören, bitte.
+                emoji: "🎻"
+                color: "#00897B"
+              - id: leisure-music-want-alte-lieder-hoeren
+                label: alte Lieder hören
+                text: alte Lieder hören, bitte.
+                emoji: "🎶"
+                color: "#00897B"
+              - id: leisure-music-want-oldies-hoeren
+                label: Oldies hören
+                text: Oldies hören, bitte.
+                emoji: "💿"
+                color: "#00897B"
+              - id: leisure-music-want-kirchenlieder-hoeren
+                label: Kirchenlieder hören
+                text: Kirchenlieder hören, bitte.
+                emoji: "⛪"
+                color: "#00897B"
+              - id: leisure-music-want-ein-hoerbuch-hoeren
+                label: ein Hörbuch hören
+                text: ein Hörbuch hören, bitte.
+                emoji: "📚"
+                color: "#00897B"
+              - id: leisure-music-want-nachrichten-hoeren
+                label: Nachrichten hören
+                text: Nachrichten hören, bitte.
+                emoji: "📰"
+                color: "#00897B"
+          - id: leisure-music-vol
+            label: Die Musik
+            text: Die Musik
+            emoji: "🎚️"
+            color: "#00897B"
+            children:
+              - id: leisure-music-vol-lauter
+                label: lauter
+                text: lauter, bitte.
+                emoji: "🔊"
+                color: "#00897B"
+              - id: leisure-music-vol-leiser
+                label: leiser
+                text: leiser, bitte.
+                emoji: "🔉"
+                color: "#00897B"
+              - id: leisure-music-vol-aus
+                label: aus
+                text: aus, bitte.
+                emoji: "🔇"
+                color: "#00897B"
+          - id: leisure-music-das-lied-gefaellt-mir
+            label: Das Lied gefällt mir
+            text: Das Lied gefällt mir.
+            emoji: "😊"
+            color: "#00897B"
+          - id: leisure-music-etwas-anderes
+            label: Etwas anderes
+            text: Bitte etwas anderes.
+            emoji: "🔀"
+            color: "#00897B"
+          - id: leisure-music-lass-uns-zusammen-singen
+            label: Lass uns zusammen singen
+            text: Lass uns zusammen singen.
+            emoji: "🎤"
+            color: "#00897B"
+          - id: leisure-music-ich-moechte-ruhe
+            label: Ich möchte Ruhe
+            text: Ich möchte Ruhe.
+            emoji: "🤫"
+            color: "#00897B"
+      - id: leisure-read
+        label: Lesen
+        speak: false
+        emoji: "📰"
+        color: "#00897B"
+        children:
+          - id: leisure-read-lies-mir-vor
+            label: Lies mir vor
+            text: Bitte lies mir vor.
+            emoji: "📖"
+            color: "#00897B"
+          - id: leisure-read-aloud
+            label: Lies mir
+            text: Bitte lies mir
+            emoji: "📖"
+            color: "#00897B"
+            children:
+              - id: leisure-read-aloud-die-zeitung-vor
+                label: die Zeitung vor
+                text: die Zeitung vor.
+                emoji: "📰"
+                color: "#00897B"
+              - id: leisure-read-aloud-die-post-vor
+                label: die Post vor
+                text: die Post vor.
+                emoji: "✉️"
+                color: "#00897B"
+              - id: leisure-read-aloud-aus-dem-buch-vor
+                label: aus dem Buch vor
+                text: aus dem Buch vor.
+                emoji: "📖"
+                color: "#00897B"
+              - id: leisure-read-aloud-die-nachricht-vor
+                label: die Nachricht vor
+                text: die Nachricht vor.
+                emoji: "💬"
+                color: "#00897B"
+              - id: leisure-read-aloud-das-raetsel-vor
+                label: das Rätsel vor
+                text: das Rätsel vor.
+                emoji: "🧩"
+                color: "#00897B"
+          - id: leisure-read-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "👓"
+            color: "#00897B"
+            children:
+              - id: leisure-read-want-die-zeitung-lesen
+                label: die Zeitung lesen
+                text: die Zeitung lesen, bitte.
+                emoji: "📰"
+                color: "#00897B"
+              - id: leisure-read-want-ein-buch-lesen
+                label: ein Buch lesen
+                text: ein Buch lesen, bitte.
+                emoji: "📚"
+                color: "#00897B"
+              - id: leisure-read-want-eine-zeitschrift-lesen
+                label: eine Zeitschrift lesen
+                text: eine Zeitschrift lesen, bitte.
+                emoji: "📔"
+                color: "#00897B"
+              - id: leisure-read-want-ein-raetsel-loesen
+                label: ein Rätsel lösen
+                text: ein Rätsel lösen, bitte.
+                emoji: "🧩"
+                color: "#00897B"
+          - id: leisure-read-blaettere-um
+            label: Blättere um
+            text: Bitte blättere um.
+            emoji: "📄"
+            color: "#00897B"
+          - id: leisure-read-gib-mir-meine-brille
+            label: Gib mir meine Brille
+            text: Bitte gib mir meine Brille.
+            emoji: "👓"
+            color: "#00897B"
+          - id: leisure-read-die-schrift-ist-zu
+            label: Die Schrift ist zu klein
+            text: Die Schrift ist zu klein.
+            emoji: "🔍"
+            color: "#00897B"
+          - id: leisure-read-ist-post-gekommen
+            label: Ist Post gekommen?
+            text: Ist Post gekommen?
+            emoji: "📬"
+            color: "#00897B"
+      - id: leisure-out
+        label: Nach draußen
+        speak: false
+        emoji: "🌳"
+        color: "#00897B"
+        children:
+          - id: leisure-out-ich-moechte-nach-draussen
+            label: Ich möchte nach draußen
+            text: Ich möchte nach draußen, bitte.
+            emoji: "🌳"
+            color: "#00897B"
+          - id: leisure-out-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🚶"
+            color: "#00897B"
+            children:
+              - id: leisure-out-want-spazieren-gehen
+                label: spazieren gehen
+                text: spazieren gehen, bitte.
+                emoji: "🚶"
+                color: "#00897B"
+              - id: leisure-out-want-in-den-garten
+                label: in den Garten
+                text: in den Garten, bitte.
+                emoji: "🌷"
+                color: "#00897B"
+              - id: leisure-out-want-auf-den-balkon
+                label: auf den Balkon
+                text: auf den Balkon, bitte.
+                emoji: "🏡"
+                color: "#00897B"
+              - id: leisure-out-want-in-die-sonne
+                label: in die Sonne
+                text: in die Sonne, bitte.
+                emoji: "☀️"
+                color: "#00897B"
+              - id: leisure-out-want-in-den-schatten
+                label: in den Schatten
+                text: in den Schatten, bitte.
+                emoji: "⛱️"
+                color: "#00897B"
+              - id: leisure-out-want-ins-caf
+                label: ins Café
+                text: ins Café, bitte.
+                emoji: "☕"
+                color: "#00897B"
+              - id: leisure-out-want-einkaufen
+                label: einkaufen
+                text: einkaufen, bitte.
+                emoji: "🛒"
+                color: "#00897B"
+              - id: leisure-out-want-eine-ausfahrt-machen
+                label: eine Ausfahrt machen
+                text: eine Ausfahrt machen, bitte.
+                emoji: "🚗"
+                color: "#00897B"
+              - id: leisure-out-want-in-den-park
+                label: in den Park
+                text: in den Park, bitte.
+                emoji: "🏞️"
+                color: "#00897B"
+              - id: leisure-out-want-ans-wasser
+                label: ans Wasser
+                text: ans Wasser, bitte.
+                emoji: "🌊"
+                color: "#00897B"
+              - id: leisure-out-want-in-die-kirche
+                label: in die Kirche
+                text: in die Kirche, bitte.
+                emoji: "⛪"
+                color: "#00897B"
+              - id: leisure-out-want-auf-den-friedhof
+                label: auf den Friedhof
+                text: auf den Friedhof, bitte.
+                emoji: "🪦"
+                color: "#00897B"
+              - id: leisure-out-want-zum-friseur
+                label: zum Friseur
+                text: zum Friseur, bitte.
+                emoji: "💇"
+                color: "#00897B"
+              - id: leisure-out-want-freunde-besuchen
+                label: Freunde besuchen
+                text: Freunde besuchen, bitte.
+                emoji: "🧑‍🤝‍🧑"
+                color: "#00897B"
+              - id: leisure-out-want-eis-essen-gehen
+                label: Eis essen gehen
+                text: Eis essen gehen, bitte.
+                emoji: "🍦"
+                color: "#00897B"
+              - id: leisure-out-want-wieder-hinein
+                label: wieder hinein
+                text: wieder hinein, bitte.
+                emoji: "🏠"
+                color: "#00897B"
+          - id: leisure-out-wie-ist-das-wetter
+            label: Wie ist das Wetter?
+            text: Wie ist das Wetter?
+            emoji: "🌦️"
+            color: "#00897B"
+          - id: leisure-out-need
+            label: Ich brauche
+            text: Ich brauche
+            emoji: "🧥"
+            color: "#00897B"
+            children:
+              - id: leisure-out-need-eine-jacke
+                label: eine Jacke
+                text: eine Jacke, bitte.
+                emoji: "🧥"
+                color: "#00897B"
+              - id: leisure-out-need-einen-hut
+                label: einen Hut
+                text: einen Hut, bitte.
+                emoji: "👒"
+                color: "#00897B"
+              - id: leisure-out-need-eine-sonnenbrille
+                label: eine Sonnenbrille
+                text: eine Sonnenbrille, bitte.
+                emoji: "🕶️"
+                color: "#00897B"
+              - id: leisure-out-need-eine-decke-fuer-die
+                label: eine Decke für die Beine
+                text: eine Decke für die Beine, bitte.
+                emoji: "🛌"
+                color: "#00897B"
+              - id: leisure-out-need-sonnencreme
+                label: Sonnencreme
+                text: Sonnencreme, bitte.
+                emoji: "🧴"
+                color: "#00897B"
+              - id: leisure-out-need-einen-schirm
+                label: einen Schirm
+                text: einen Schirm, bitte.
+                emoji: "☂️"
+                color: "#00897B"
+          - id: leisure-out-die-sonne-blendet
+            label: Die Sonne blendet
+            text: Die Sonne blendet.
+            emoji: "😎"
+            color: "#00897B"
+          - id: leisure-out-es-ist-zu-kalt
+            label: Es ist zu kalt draußen
+            text: Es ist zu kalt draußen.
+            emoji: "🥶"
+            color: "#00897B"
+          - id: leisure-out-es-ist-zu-warm
+            label: Es ist zu warm draußen
+            text: Es ist zu warm draußen.
+            emoji: "🥵"
+            color: "#00897B"
+          - id: leisure-out-with
+            label: Ich möchte mit
+            text: Ich möchte mit
+            emoji: "🚶"
+            color: "#00897B"
+            children:
+              - id: leisure-out-with-dir-spazieren-gehen
+                label: dir spazieren gehen
+                text: dir spazieren gehen, bitte.
+                emoji: "🫵"
+                color: "#00897B"
+              - id: leisure-out-with-person-spazieren-gehen
+                label: "{dative} spazieren gehen"
+                text: "{dative} spazieren gehen, bitte."
+                emoji: "👤"
+                color: "#00897B"
+              - id: leisure-out-with-jemandem-spazieren-gehen
+                label: jemandem spazieren gehen
+                text: jemandem spazieren gehen, bitte.
+                emoji: "🧑"
+                color: "#00897B"
+      - id: leisure-games
+        label: Spiele
+        speak: false
+        emoji: "🎲"
+        color: "#00897B"
+        children:
+          - id: leisure-games-spielst-du-mit-mir
+            label: Spielst du mit mir?
+            text: Spielst du mit mir?
+            emoji: "🎲"
+            color: "#00897B"
+          - id: leisure-games-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🃏"
+            color: "#00897B"
+            children:
+              - id: leisure-games-want-karten-spielen
+                label: Karten spielen
+                text: Karten spielen, bitte.
+                emoji: "🃏"
+                color: "#00897B"
+              - id: leisure-games-want-ein-brettspiel-spielen
+                label: ein Brettspiel spielen
+                text: ein Brettspiel spielen, bitte.
+                emoji: "♟️"
+                color: "#00897B"
+              - id: leisure-games-want-ein-gedaechtnisspiel
+                label: ein Gedächtnisspiel
+                text: ein Gedächtnisspiel spielen, bitte.
+                emoji: "🧠"
+                color: "#00897B"
+              - id: leisure-games-want-ein-raetsel-machen
+                label: ein Rätsel machen
+                text: ein Rätsel machen, bitte.
+                emoji: "🧩"
+                color: "#00897B"
+              - id: leisure-games-want-ein-quiz-machen
+                label: ein Quiz machen
+                text: ein Quiz machen, bitte.
+                emoji: "❓"
+                color: "#00897B"
+              - id: leisure-games-want-wuerfeln
+                label: würfeln
+                text: würfeln, bitte.
+                emoji: "🎲"
+                color: "#00897B"
+              - id: leisure-games-want-puzzeln
+                label: puzzeln
+                text: puzzeln, bitte.
+                emoji: "🧩"
+                color: "#00897B"
+              - id: leisure-games-want-malen
+                label: malen
+                text: malen, bitte.
+                emoji: "🎨"
+                color: "#00897B"
+              - id: leisure-games-want-mit-person-spielen
+                label: "mit {dative} spielen"
+                text: "mit {dative} spielen, bitte."
+                emoji: "👤"
+                color: "#00897B"
+          - id: leisure-games-du-bist-dran
+            label: Du bist dran
+            text: Du bist dran.
+            emoji: "👉"
+            color: "#00897B"
+          - id: leisure-games-ich-bin-dran
+            label: Ich bin dran
+            text: Ich bin dran.
+            emoji: "☝️"
+            color: "#00897B"
+          - id: leisure-games-ich-habe-gewonnen
+            label: Ich habe gewonnen
+            text: Ich habe gewonnen!
+            emoji: "🏆"
+            color: "#00897B"
+          - id: leisure-games-noch-eine-runde
+            label: Noch eine Runde?
+            text: Noch eine Runde?
+            emoji: "🔁"
+            color: "#00897B"
+          - id: leisure-games-ich-moechte-aufhoeren
+            label: Ich möchte aufhören
+            text: Ich möchte aufhören.
+            emoji: "✋"
+            color: "#00897B"
+          - id: leisure-games-gut-gespielt
+            label: Gut gespielt
+            text: Gut gespielt!
+            emoji: "👏"
+            color: "#00897B"
+      - id: leisure-photos
+        label: Fotos & Erinnerungen
+        speak: false
+        emoji: "📷"
+        color: "#00897B"
+        children:
+          - id: leisure-photos-fotos-anschauen
+            label: Fotos anschauen
+            text: Ich möchte Fotos anschauen, bitte.
+            emoji: "🖼️"
+            color: "#00897B"
+          - id: leisure-photos-show
+            label: Zeig mir
+            text: Zeig mir bitte
+            emoji: "📷"
+            color: "#00897B"
+            children:
+              - id: leisure-photos-show-fotos-von-person
+                label: "Fotos von {dative}"
+                text: "Fotos von {dative}."
+                emoji: "👤"
+                color: "#00897B"
+              - id: leisure-photos-show-fotos-von-der-familie
+                label: Fotos von der Familie
+                text: Fotos von der Familie.
+                emoji: "👨‍👩‍👧"
+                color: "#00897B"
+              - id: leisure-photos-show-fotos-von-frueher
+                label: Fotos von früher
+                text: Fotos von früher.
+                emoji: "🕰️"
+                color: "#00897B"
+              - id: leisure-photos-show-fotos-vom-urlaub
+                label: Fotos vom Urlaub
+                text: Fotos vom Urlaub.
+                emoji: "🏖️"
+                color: "#00897B"
+              - id: leisure-photos-show-die-neuen-fotos
+                label: die neuen Fotos
+                text: die neuen Fotos.
+                emoji: "✨"
+                color: "#00897B"
+              - id: leisure-photos-show-ein-video
+                label: ein Video
+                text: ein Video.
+                emoji: "🎥"
+                color: "#00897B"
+          - id: leisure-photos-wer-ist-das
+            label: Wer ist das?
+            text: Wer ist das?
+            emoji: "👤"
+            color: "#00897B"
+          - id: leisure-photos-wann-war-das
+            label: Wann war das?
+            text: Wann war das?
+            emoji: "📅"
+            color: "#00897B"
+          - id: leisure-photos-weisst-du-noch
+            label: Weißt du noch?
+            text: Weißt du noch?
+            emoji: "💭"
+            color: "#00897B"
+          - id: leisure-photos-erzaehl-mir-von-frueher
+            label: Erzähl mir von früher
+            text: Erzähl mir von früher.
+            emoji: "🕰️"
+            color: "#00897B"
+          - id: leisure-photos-das-war-eine-schoene
+            label: Das war eine schöne Zeit
+            text: Das war eine schöne Zeit.
+            emoji: "🌅"
+            color: "#00897B"
+          - id: leisure-photos-das-erinnert-mich-an
+            label: Das erinnert mich an was
+            text: Das erinnert mich an etwas.
+            emoji: "💡"
+            color: "#00897B"
+          - id: leisure-photos-frueher-war-das-anders
+            label: Früher war das anders
+            text: Früher war das anders.
+            emoji: "🎞️"
+            color: "#00897B"
+      - id: leisure-phone
+        label: Telefon
+        speak: false
+        emoji: "📞"
+        color: "#00897B"
+        children:
+          - id: leisure-phone-ich-moechte-telefonieren
+            label: Ich möchte telefonieren
+            text: Ich möchte telefonieren, bitte.
+            emoji: "📞"
+            color: "#00897B"
+          - id: leisure-phone-call
+            label: Ruf
+            text: Bitte ruf
+            emoji: "📱"
+            color: "#00897B"
+            children:
+              - id: leisure-phone-call-person-an
+                label: "{accusative} an"
+                text: "{accusative} an."
+                only: humans
+                emoji: "👤"
+                color: "#00897B"
+              - id: leisure-phone-call-jemanden-fuer-mich-an
+                label: jemanden für mich an
+                text: jemanden für mich an.
+                emoji: "🙋"
+                color: "#00897B"
+          - id: leisure-phone-videoanruf-machen
+            label: Videoanruf machen
+            text: Ich möchte einen Videoanruf machen, bitte.
+            emoji: "📹"
+            color: "#00897B"
+          - id: leisure-phone-wer-hat-angerufen
+            label: Wer hat angerufen?
+            text: Wer hat angerufen?
+            emoji: "❓"
+            color: "#00897B"
+          - id: leisure-phone-nachricht-vorlesen
+            label: Nachricht vorlesen
+            text: Bitte lies mir die Nachricht vor.
+            emoji: "💬"
+            color: "#00897B"
+          - id: leisure-phone-schreib-eine-antwort
+            label: Schreib eine Antwort
+            text: Bitte schreib eine Antwort.
+            emoji: "✍️"
+            color: "#00897B"
+          - id: leisure-phone-ruf-zurueck
+            label: Ruf zurück
+            text: Bitte ruf zurück.
+            emoji: "↩️"
+            color: "#00897B"
+          - id: leisure-phone-stell-das-telefon-laut
+            label: Stell das Telefon laut
+            text: Bitte stell das Telefon laut.
+            emoji: "🔊"
+            color: "#00897B"
+          - id: leisure-phone-jetzt-nicht-telefonieren
+            label: Jetzt nicht telefonieren
+            text: Ich möchte jetzt nicht telefonieren.
+            emoji: "📵"
+            color: "#00897B"
+      - id: leisure-mir-ist-langweilig
+        label: Mir ist langweilig
+        text: Mir ist langweilig.
+        emoji: "🥱"
+        color: "#00897B"
+      - id: leisure-company
+        label: Gesellschaft
+        speak: false
+        emoji: "🫂"
+        color: "#00897B"
+        children:
+          - id: leisure-company-setz-dich-zu-mir
+            label: Setz dich zu mir
+            text: Setz dich zu mir.
+            emoji: "🪑"
+            color: "#00897B"
+          - id: leisure-company-etwas-zusammen-machen
+            label: Etwas zusammen machen
+            text: Lass uns etwas zusammen machen.
+            emoji: "🤝"
+            color: "#00897B"
+          - id: leisure-company-erzaehl-mir-etwas
+            label: Erzähl mir etwas
+            text: Erzähl mir etwas.
+            emoji: "💬"
+            color: "#00897B"
+          - id: leisure-company-was-koennen-wir-machen
+            label: Was können wir machen?
+            text: Hast du eine Idee, was wir machen können?
+            emoji: "💡"
+            color: "#00897B"
+          - id: leisure-company-ich-moechte-allein-sein
+            label: Ich möchte allein sein
+            text: Ich möchte allein sein.
+            emoji: "🚪"
+            color: "#00897B"
+          - id: leisure-company-ich-moechte-meine-ruhe
+            label: Ich möchte meine Ruhe
+            text: Ich möchte meine Ruhe.
+            emoji: "🤫"
+            color: "#00897B"
+      - id: leisure-hobby
+        label: Hobbys
+        speak: false
+        emoji: "🧶"
+        color: "#00897B"
+        children:
+          - id: leisure-hobby-want
+            label: Ich möchte
+            text: Ich möchte
+            emoji: "🙋"
+            color: "#00897B"
+            children:
+              - id: leisure-hobby-want-stricken
+                label: stricken
+                text: stricken, bitte.
+                emoji: "🧶"
+                color: "#00897B"
+              - id: leisure-hobby-want-blumen-giessen
+                label: Blumen gießen
+                text: Blumen gießen, bitte.
+                emoji: "🪴"
+                color: "#00897B"
+              - id: leisure-hobby-want-beim-kochen-helfen
+                label: beim Kochen helfen
+                text: beim Kochen helfen, bitte.
+                emoji: "🍳"
+                color: "#00897B"
+              - id: leisure-hobby-want-backen
+                label: backen
+                text: backen, bitte.
+                emoji: "🧁"
+                color: "#00897B"
+              - id: leisure-hobby-want-etwas-basteln
+                label: etwas basteln
+                text: etwas basteln, bitte.
+                emoji: "✂️"
+                color: "#00897B"
+              - id: leisure-hobby-want-voegel-beobachten
+                label: Vögel beobachten
+                text: Vögel beobachten, bitte.
+                emoji: "🐦"
+                color: "#00897B"

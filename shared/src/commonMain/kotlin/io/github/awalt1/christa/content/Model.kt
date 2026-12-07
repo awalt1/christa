@@ -23,6 +23,21 @@ data class Content(
     fun imagePaths(): Set<String> =
         (allTiles().mapNotNull { it.motif.image } + people.mapNotNull { it.motif.image }).toSet()
 
+    /** Schreibt alle Bildpfade um; liefert [rename] `null`, entfällt das Bild (Platzhalter). */
+    fun mapImages(rename: (String) -> String?): Content {
+        fun Motif.mapped(): Motif = if (image == null) this else copy(image = rename(image))
+        fun Tile.mapped(): Tile = copy(motif = motif.mapped(), children = children.map { it.mapped() })
+        return copy(people = people.map { it.copy(motif = it.motif.mapped()) }, tiles = tiles.map { it.mapped() })
+    }
+
+    /** Für jeden Bildpfad die id der ersten Person oder Kachel, die ihn verwendet (für neutrale Dateinamen, ADR 0006). */
+    fun imageOwners(): Map<String, String> {
+        val owners = LinkedHashMap<String, String>()
+        people.forEach { p -> p.motif.image?.let { owners.getOrPut(it) { p.id } } }
+        allTiles().forEach { t -> t.motif.image?.let { owners.getOrPut(it) { t.id } } }
+        return owners
+    }
+
     companion object {
         val EMPTY = Content()
     }

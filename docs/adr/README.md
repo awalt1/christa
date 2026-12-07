@@ -70,3 +70,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0021](0021-app-id.md) | App-ID `io.github.awalt1.christa` | Akzeptiert |
 | [0022](0022-englische-datei-und-ordnernamen.md) | Englische Datei- und Ordnernamen | Akzeptiert |
 | [0023](0023-bibliotheken.md) | Bibliotheken: wenige Abhängigkeiten, Eingebautes zuerst | Akzeptiert |
+| [0024](0024-bilder-laden-ohne-bibliothek.md) | Bilder laden ohne Bibliothek | Vorgeschlagen |
