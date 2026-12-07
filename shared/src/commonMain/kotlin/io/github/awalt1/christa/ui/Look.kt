@@ -16,7 +16,9 @@ object Look {
     val panelWidth = 240.dp            // ~3,8 cm, fest sichtbar (ADR 0027). Bei 4 × 2 bis ~250 dp, ohne dass Kacheln schrumpfen
     val panelIcon = 60.dp
     val pagingBarMin = 80.dp           // ~1,3 cm; die Blätterleisten bekommen zusätzlich die Resthöhe (ADR 0026)
-    const val previewAlpha = 0.35f     // Deckkraft der angedeuteten Kachelreihe in den Blätterleisten
+    const val previewNearAlpha = 0.8f  // Vorschau in den Blätterleisten: Deckkraft zum Raster hin …
+    const val previewFarAlpha = 0.05f  // … und am Bildschirmrand (Verlauf, ADR 0026)
+    val pagingArrow = 64.dp            // Kreis mit dem Pfeil in der Blätterleiste
     val gap = 12.dp
 
     // Kacheln (ADR 0020)
@@ -40,6 +42,8 @@ object Look {
     val emergency = Color(0xFFC62828)  // Rot bleibt dem Notfall vorbehalten (ADR 0020)
     val emergencyActive = Color(0xFFFF5252)
     val disabled = Color(0xFFCFD8DC)
+    val previewBorder = Color(0xFFB0B7BB)  // Rand der grauen Vorschau-Kacheln
+    val pagingNeutral = Color(0xFF546E7A)  // Blätterpfeil ohne Themenfarbe (Startseite, Verlauf)
 
     /** Dauer des Aufleuchtens nach dem Antippen (ADR 0012). */
     const val FLASH_MS = 350

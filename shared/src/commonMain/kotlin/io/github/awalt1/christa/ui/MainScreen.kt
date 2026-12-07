@@ -35,10 +35,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
@@ -269,9 +273,11 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
     val previous = if (c.page > 0) tiles.drop(start - g.cols).take(g.cols) else emptyList()
     val next = tiles.drop(start + g.perPage).take(g.cols)
     val barHeight = (height - g.height) / 2 - Look.gap
+    // Pfeil in der Farbe des Themas: die nächste Kachel im Pfad mit eigener Farbe, auf der Startseite neutral.
+    val accent = c.path.steps.lastOrNull { it.tile.color != null }?.let { tileColor(it.tile.color) } ?: Look.pagingNeutral
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.width(g.width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(Look.gap)) {
-            PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }) {
+            PagingBar(c, up = true, active = c.page > 0, Modifier.fillMaxWidth().height(barHeight), { c.pageUp() }, accent) {
                 PreviewRow(c, previous, g.edge, showBottom = true)
             }
             Box(Modifier.size(g.width, g.height)) {
@@ -291,7 +297,7 @@ private fun TileArea(c: AppController, width: Dp, height: Dp) {
             }
             PagingBar(
                 c, up = false, active = c.page < pageCount - 1, Modifier.fillMaxWidth().height(barHeight),
-                { c.pageDown(pageCount) }, overlay = { PageIndicator(c.page, pageCount) },
+                { c.pageDown(pageCount) }, accent, overlay = { PageIndicator(c.page, pageCount) },
             ) {
                 PreviewRow(c, next, g.edge, showBottom = false)
             }
@@ -323,6 +329,7 @@ private fun PagingBar(
     active: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
+    accent: Color = Look.pagingNeutral,
     overlay: @Composable BoxScope.() -> Unit = {},
     preview: @Composable () -> Unit = {},
 ) {
@@ -331,12 +338,13 @@ private fun PagingBar(
             val label = if (up) c.strings.pageUp else c.strings.pageDown
             FlatButton(c, if (up) "page-up" else "page-down", label, Modifier.fillMaxSize(), action = onClick) {
                 preview()
+                // Der Pfeil ist das Einzige in der Leiste mit Farbe: Hier wird geblättert, die Kacheln sind nur angedeutet.
                 Box(
-                    Modifier.size(64.dp).clip(CircleShape).background(Look.surface)
-                        .border(2.dp, Look.buttonBorder, CircleShape),
+                    Modifier.size(Look.pagingArrow).clip(CircleShape).background(accent)
+                        .border(3.dp, Look.surface, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Triangle(up = up, color = Look.text)
+                    Triangle(up = up, color = Look.surface)
                 }
             }
         }
@@ -344,17 +352,32 @@ private fun PagingBar(
     }
 }
 
-/** Angeschnittene, blasse Kachelreihe in einer Blätterleiste; sie ist kein eigenes Ziel, die Leiste blättert. */
+/**
+ * Angeschnittene Kachelreihe in einer Blätterleiste, grau und zum Bildschirmrand hin ausgeblendet: Zum Raster hin
+ * ist sie am deutlichsten. Sie ist kein eigenes Ziel, die ganze Leiste blättert.
+ */
 @Composable
 private fun PreviewRow(c: AppController, tiles: List<VisibleTile>, edge: Dp, showBottom: Boolean) {
-    Box(Modifier.fillMaxSize(), contentAlignment = if (showBottom) Alignment.BottomStart else Alignment.TopStart) {
+    // showBottom: obere Leiste, das Raster liegt darunter. Sonst untere Leiste, das Raster liegt darüber.
+    val near = Color.Black.copy(alpha = Look.previewNearAlpha)
+    val far = Color.Black.copy(alpha = Look.previewFarAlpha)
+    val mask = Brush.verticalGradient(if (showBottom) listOf(far, near) else listOf(near, far))
+    Box(
+        Modifier.fillMaxSize()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(mask, blendMode = BlendMode.DstIn)
+            },
+        contentAlignment = if (showBottom) Alignment.BottomStart else Alignment.TopStart,
+    ) {
         Row(
             Modifier.wrapContentHeight(if (showBottom) Alignment.Bottom else Alignment.Top, unbounded = true)
-                .requiredHeight(edge).alpha(Look.previewAlpha),
+                .requiredHeight(edge),
             horizontalArrangement = Arrangement.spacedBy(Look.gap),
         ) {
             for (t in tiles) {
-                TileCard(t.displayLabel, t.motif, tileColor(t.tile.color), c.services.images, null, Modifier.size(edge))
+                TileCard(t.displayLabel, t.motif, Look.previewBorder, c.services.images, null, Modifier.size(edge), muted = true)
             }
         }
     }

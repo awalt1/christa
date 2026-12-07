@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -44,7 +46,7 @@ import kotlinx.coroutines.delay
 
 /** Zeigt ein Motiv: Bild, ein bis drei Emojis nebeneinander oder einen neutralen Platzhalter (ADR 0007, 0014). */
 @Composable
-fun MotifView(motif: Motif, images: ImageLoader, modifier: Modifier = Modifier, crop: Boolean = false) {
+fun MotifView(motif: Motif, images: ImageLoader, modifier: Modifier = Modifier, crop: Boolean = false, gray: Boolean = false) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val px = with(LocalDensity.current) { maxOf(maxWidth, maxHeight).roundToPx() }.coerceIn(48, 1024)
         when {
@@ -56,6 +58,7 @@ fun MotifView(motif: Motif, images: ImageLoader, modifier: Modifier = Modifier, 
                         b,
                         contentDescription = null,
                         contentScale = if (crop) ContentScale.Crop else ContentScale.Fit,
+                        colorFilter = if (gray) grayFilter else null,
                         modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp)),
                     )
                 } else {
@@ -66,7 +69,7 @@ fun MotifView(motif: Motif, images: ImageLoader, modifier: Modifier = Modifier, 
                 val list = remember(motif.emoji) { Emoji.split(motif.emoji).emojis.take(3) }
                 val each = if (list.size <= 1) minOf(maxWidth, maxHeight) else minOf(maxWidth / list.size, maxHeight)
                 Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    for (e in list) EmojiView(e, images, each)
+                    for (e in list) EmojiView(e, images, each, gray)
                 }
             }
             else -> Placeholder(minOf(maxWidth, maxHeight))
@@ -75,13 +78,13 @@ fun MotifView(motif: Motif, images: ImageLoader, modifier: Modifier = Modifier, 
 }
 
 @Composable
-fun EmojiView(emoji: String, images: ImageLoader, size: Dp) {
+fun EmojiView(emoji: String, images: ImageLoader, size: Dp, gray: Boolean = false) {
     val px = with(LocalDensity.current) { size.roundToPx() }.coerceIn(24, 512)
     val bmp by produceState<ImageBitmap?>(null, emoji, px) { value = images.loadEmoji(emoji, px) }
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) {
-            Image(b, contentDescription = null, modifier = Modifier.fillMaxSize())
+            Image(b, contentDescription = null, modifier = Modifier.fillMaxSize(), colorFilter = if (gray) grayFilter else null)
         } else {
             // Ersatz, bis die OpenMoji-Grafik geladen ist oder falls sie fehlt: Schrift des Geräts.
             val fs = with(LocalDensity.current) { (size * 0.7f).toSp() }
@@ -100,6 +103,7 @@ private fun Placeholder(size: Dp) {
 /**
  * Eine Kachel: helle Fläche, farbiger Rand ([color], ADR 0020), Motiv und Beschriftung.
  * [flashTrigger] wechselt bei jeder Auslösung dieser Kachel und lässt sie kurz aufleuchten (ADR 0012).
+ * [muted] zeichnet sie grau, als Vorschau in den Blätterleisten (ADR 0026).
  */
 @Composable
 fun TileCard(
@@ -109,6 +113,7 @@ fun TileCard(
     images: ImageLoader,
     flashTrigger: Int?,
     modifier: Modifier = Modifier,
+    muted: Boolean = false,
 ) {
     var flashing by remember { mutableStateOf(false) }
     LaunchedEffect(flashTrigger) {
@@ -124,16 +129,16 @@ fun TileCard(
         modifier
             .clip(shape)
             .background(bg)
-            .border(Look.tileBorder, color, shape)
+            .border(Look.tileBorder, if (muted) Look.previewBorder else color, shape)
             .padding(Look.tileBorder + 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        MotifView(motif, images, Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp))
+        MotifView(motif, images, Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp), gray = muted)
         BasicText(
             label,
             modifier = Modifier.fillMaxWidth().weight(0.55f),
             style = TextStyle(
-                color = Look.text,
+                color = if (muted) Look.textMuted else Look.text,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
                 lineHeight = 1.1.em(),
@@ -143,6 +148,9 @@ fun TileCard(
         )
     }
 }
+
+/** Entsättigt Bilder und Emojis (Vorschau in den Blätterleisten, ADR 0026). */
+private val grayFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
 
 private fun Double.em() = androidx.compose.ui.unit.TextUnit(this.toFloat(), androidx.compose.ui.unit.TextUnitType.Em)
 
