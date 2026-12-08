@@ -1,6 +1,6 @@
 # 0032: Eigene Änderungen beim Neuladen des Standardinhalts übernehmen
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-08
 - **Beteiligte:** AW, Claude
 

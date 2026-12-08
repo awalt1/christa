@@ -26,6 +26,8 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
   tremor and accidental double taps, and explicit page buttons instead of swipe scrolling.
 - **Fast to a full sentence:** a flat hierarchy, as a rule 2–3 levels deep. Yes/No, an attention signal (bell) and an
   emergency signal are always within reach.
+- **Rich default vocabulary:** about 5,000 tiles in eleven topics, about 4,500 of them complete statements, in German
+  and English. Own changes survive when an improved default content is loaded later.
 - **100 % offline:** content, images, settings and speech output stay on the device. No backend, no account, no tracking.
 - **Customizable on the device:** an admin mode for caregivers to add and edit tiles directly on the tablet.
   Family members, friends and pets are set up once and appear automatically wherever a sentence needs them.
