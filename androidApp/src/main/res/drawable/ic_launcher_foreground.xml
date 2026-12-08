@@ -1,18 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sprechblase (angelehnt an das OpenMoji-Motiv "Sprechblase"), eigene Vektorzeichnung.
-     Sicherer Bereich eines Adaptive Icons: 66 x 66 dp in der Mitte von 108 x 108. -->
+<!-- Sprechender Kopf mit Schallwellen, eigene Vektorzeichnung. Sagt auch in kleiner Größe "hier wird gesprochen".
+     Sicherer Bereich eines Adaptive Icons: 66 x 66 dp in der Mitte von 108 x 108.
+     Dieselben Formen zeichnet tools/icon/StoreGraphics.java für die Store-Grafiken. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M30,52a24,24 0 1,0 48,0a24,24 0 1,0 -48,0Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M33,62L30,81L52,73Z" />
-    <path
-        android:fillColor="#1565C0"
-        android:pathData="M42,52a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0ZM50.5,52a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0ZM59,52a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0Z" />
+    <!-- Motiv auf 70 % verkleinert, damit es auch in runden Masken vollständig sichtbar bleibt. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.7"
+        android:scaleY="0.7">
+        <!-- Kopf -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M29,44a13,13 0 1,0 26,0a13,13 0 1,0 -26,0Z" />
+        <!-- Schultern -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M21,82C21,68 31,62 42,62C53,62 63,68 63,82Z" />
+        <!-- Schallwellen -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M62,38A8,8 0 0,1 62,50M68,32A15,15 0 0,1 68,56M74,26A22,22 0 0,1 74,62" />
+    </group>
 </vector>

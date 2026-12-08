@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Hintergrund des App-Icons. Rot bleibt dem Notfall vorbehalten (ADR 0020). -->
-    <color name="ic_launcher_background">#1565C0</color>
+    <!-- Hintergrund des App-Icons: Violett wie die Knöpfe der Optionen, hebt sich von den vielen blauen Apps ab.
+         Rot bleibt dem Notfall vorbehalten (ADR 0020). -->
+    <color name="ic_launcher_background">#5E35B1</color>
 </resources>
