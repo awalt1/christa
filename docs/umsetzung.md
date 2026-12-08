@@ -35,6 +35,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Auslösung beim Berühren mit Sperrzeit, Aufleuchten, Klick-Ton (ADR 0012)
 - [x] Verlauf und „Nochmal sagen“, Rückkehr zur Startseite nach dem Satz
 - [x] Zugang zu den Optionen: Zahnrad etwa 3 Sekunden halten
+- [x] Andere Bildschirmgrößen: ganze Oberfläche proportional skaliert, auf dem Zieltablet unverändert (ADR 0033)
 
 ## 4. Plattformfunktionen
 

@@ -13,6 +13,7 @@ import io.github.awalt1.christa.platform.AppServices
 import io.github.awalt1.christa.ui.LanguageScreen
 import io.github.awalt1.christa.ui.Look
 import io.github.awalt1.christa.ui.MainScreen
+import io.github.awalt1.christa.ui.ScaledToReference
 import io.github.awalt1.christa.ui.options.OptionsScreen
 
 /** Einstiegspunkt der Oberfläche, gemeinsam für Android und Desktop. */
@@ -22,13 +23,16 @@ fun App(services: AppServices) {
     val controller = remember { AppController(services, scope).also { it.start() } }
     MaterialTheme(colorScheme = lightColorScheme()) {
         Box(Modifier.fillMaxSize().background(Look.background)) {
-            // Bis der Inhalt geladen ist, bleibt die Fläche ruhig und leer, ohne Ladedialog.
-            if (controller.loaded) {
-                when {
-                    // Erster Start: erst die Sprache wählen (ADR 0025).
-                    controller.needsLanguageChoice -> LanguageScreen(controller)
-                    controller.screen == Screen.OPTIONS -> OptionsScreen(controller)
-                    else -> MainScreen(controller)
+            // Auf anderen Bildschirmen gleichmäßig skaliert, auf dem Zieltablet unverändert (ADR 0033).
+            ScaledToReference {
+                // Bis der Inhalt geladen ist, bleibt die Fläche ruhig und leer, ohne Ladedialog.
+                if (controller.loaded) {
+                    when {
+                        // Erster Start: erst die Sprache wählen (ADR 0025).
+                        controller.needsLanguageChoice -> LanguageScreen(controller)
+                        controller.screen == Screen.OPTIONS -> OptionsScreen(controller)
+                        else -> MainScreen(controller)
+                    }
                 }
             }
         }

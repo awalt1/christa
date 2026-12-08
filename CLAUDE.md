@@ -77,6 +77,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   ([ADR 0023](docs/adr/0023-bibliotheken.md)).
 - **Inhaltsmodell:** Sätze entstehen aus Satzbausteinen (ganze Wortgruppen) entlang eines Pfads
   ([ADR 0004](docs/adr/0004-satzbausteine-als-pfad.md)).
+- **Bildschirmgrößen:** Die Oberfläche ist auf 1280 × 800 dp (Zieltablet quer) ausgelegt und wird auf anderen Geräten
+  als Ganzes proportional skaliert, auf dem Zieltablet mit Faktor genau 1 ([ADR 0033](docs/adr/0033-proportionale-skalierung.md)).
 - **Ausrichtung:** Quadratische Kacheln. Vorerst fest im Querformat. Hochformat als manuelle Admin-Einstellung
   ist für später vorgesehen, keine Auto-Drehung ([ADR 0005](docs/adr/0005-ausrichtung-quadratische-kacheln.md)).
 

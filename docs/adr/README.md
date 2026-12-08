@@ -79,3 +79,4 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0030](0030-inhaltsstand-je-sprache.md) | Eigener Inhaltsstand je Sprache | Akzeptiert, ersetzt Teile von 0025 |
 | [0031](0031-wiederherstellen-behaelt-personen.md) | „Standardinhalt wiederherstellen“ behält die Personen | Akzeptiert, teilweise ersetzt durch 0032 |
 | [0032](0032-eigene-aenderungen-beim-neuladen.md) | Eigene Änderungen beim Neuladen des Standardinhalts übernehmen | Akzeptiert |
+| [0033](0033-proportionale-skalierung.md) | Proportionale Skalierung auf andere Bildschirmgrößen | Vorgeschlagen |
