@@ -9,7 +9,7 @@ Schritte für den Play Store nach [ADR 0034](adr/0034-verteilung-ueber-app-store
 |---|---|
 | Store-Texte Deutsch (Standardsprache) | `fastlane/metadata/android/de-DE/` |
 | Store-Texte Englisch | `fastlane/metadata/android/en-US/` |
-| Screenshots 10" Englisch | `fastlane/metadata/android/en-US/images/tenInchScreenshots/` |
+| Screenshots 10" (Emulator „New_Lenovo“, 1920 × 1200) | `fastlane/metadata/android/<Sprache>/images/tenInchScreenshots/` |
 | Datenschutzerklärung (zweisprachig) | [`PRIVACY.md`](../PRIVACY.md), URL: `https://github.com/awalt1/christa/blob/main/PRIVACY.md` |
 | App Bundle | `dist/christa-X.Y.Z-store.aab`, entsteht mit `tools\release.ps1` (oder `gradlew :androidApp:bundleStoreRelease`) |
 
@@ -17,8 +17,6 @@ Grenzen von Google: Titel höchstens 30 Zeichen, Kurzbeschreibung 80, Beschreibu
 
 ## Noch zu erstellen
 
-- [ ] Deutsche Screenshots (mindestens 2, im Querformat, gleiche Motive wie die englischen) nach
-      `fastlane/metadata/android/de-DE/images/tenInchScreenshots/`. Nur generische Inhalte, keine echten Namen.
 - [ ] Optional Screenshots für 7"-Tablets (`sevenInchScreenshots/`) und Smartphones (`phoneScreenshots/`).
       Ohne Smartphone-Screenshots verlangt die Console mindestens zwei, notfalls dieselben Bilder.
 - [ ] App-Icon 512 × 512 PNG (`images/icon.png`) aus dem Vektor-Icon der App.

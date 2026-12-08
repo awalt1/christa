@@ -12,11 +12,11 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 ## Screenshots
 
 <p>
-  <img src="docs/screenshots/home.png" alt="Home page with eight topic tiles and the side panel (Home, History, Bell, Emergency, Yes, No)" width="49%">
-  <img src="docs/screenshots/conversation.png" alt="Conversation topic with sub-tiles and the page bar showing a preview of the next row" width="49%">
+  <img src="docs/screenshots/home.png" alt="Home page with topic tiles, the page bar showing a preview of the next row, and the side panel (Emergency, Bell, History, Yes, No, Home)" width="49%">
+  <img src="docs/screenshots/topic.png" alt="The topic 'Help &amp; care' with its most frequent statements and sentence starters" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/sentence.png" alt="Building a sentence: 'Please give me …' with object tiles and the upper page bar showing the previous row" width="49%">
+  <img src="docs/screenshots/sentence.png" alt="Building a sentence: 'Please give me …' with object tiles" width="49%">
   <img src="docs/screenshots/options-people.png" alt="Options: managing people and animals used in sentences" width="49%">
 </p>
 
