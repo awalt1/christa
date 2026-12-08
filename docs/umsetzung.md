@@ -36,6 +36,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Verlauf und „Nochmal sagen“, Rückkehr zur Startseite nach dem Satz
 - [x] Zugang zu den Optionen: Zahnrad etwa 3 Sekunden halten
 - [x] Andere Bildschirmgrößen: ganze Oberfläche proportional skaliert, auf dem Zieltablet unverändert (ADR 0033)
+- [x] Andere Bildschirmgrößen: ganze Oberfläche proportional skaliert, auf dem Zieltablet unverändert (ADR 0033)
 
 ## 4. Plattformfunktionen
 
