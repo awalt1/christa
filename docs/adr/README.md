@@ -80,5 +80,5 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0031](0031-wiederherstellen-behaelt-personen.md) | „Standardinhalt wiederherstellen“ behält die Personen | Akzeptiert, teilweise ersetzt durch 0032 |
 | [0032](0032-eigene-aenderungen-beim-neuladen.md) | Eigene Änderungen beim Neuladen des Standardinhalts übernehmen | Akzeptiert |
 | [0033](0033-proportionale-skalierung.md) | Proportionale Skalierung auf andere Bildschirmgrößen | Akzeptiert |
-| [0034](0034-verteilung-ueber-app-stores.md) | Verteilung über Play Store und F-Droid mit eigener Store-Variante | Vorgeschlagen |
+| [0034](0034-verteilung-ueber-app-stores.md) | Verteilung über Play Store und F-Droid mit eigener Store-Variante | Akzeptiert, ergänzt 0010 |
 | [0035](0035-neutrale-platzhalter-personen.md) | Neutrale Platzhalter statt Kürzel im Standardpaket | Akzeptiert |

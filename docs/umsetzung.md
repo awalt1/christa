@@ -60,7 +60,7 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Verlauf löschen, Absturzprotokoll ansehen, Hinweis auf `content.broken/`, Info mit Lizenzen
 - [x] Kachel-Editor (anlegen, bearbeiten, sortieren, löschen, Motiv wählen)
 - [~] Update über GitHub Releases (ADR 0010): Suche geprüft; Download und Installation erst mit einem echten Release testbar; Release-Skript `tools/release.ps1`
-- [x] Zwei Android-Varianten (ADR 0034, vorgeschlagen): `github` mit Update, `store` für Play Store und F-Droid ohne Update-Funktion und ohne Internet-Berechtigung; das Release-Skript baut zusätzlich das Store-AAB. Store-Texte in `fastlane/metadata/android/`, Schritte in [`veroeffentlichung.md`](veroeffentlichung.md)
+- [x] Zwei Android-Varianten (ADR 0034): `github` mit Update, `store` für Play Store und F-Droid ohne Update-Funktion und ohne Internet-Berechtigung; das Release-Skript baut zusätzlich das Store-AAB. Store-Texte in `fastlane/metadata/android/`, Schritte in [`veroeffentlichung.md`](veroeffentlichung.md)
 
 ## 6. Standardinhalt
 

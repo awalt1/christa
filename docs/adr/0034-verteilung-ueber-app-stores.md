@@ -1,6 +1,6 @@
 # 0034: Verteilung über Play Store und F-Droid mit eigener Store-Variante
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-08
 - **Beteiligte:** AW
 

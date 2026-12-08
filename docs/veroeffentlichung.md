@@ -63,4 +63,3 @@ Grenzen von Google: Titel höchstens 30 Zeichen, Kurzbeschreibung 80, Beschreibu
 ## Nach der ersten Veröffentlichung
 
 - README ergänzen: Link zum Play Store neben der APK-Installation.
-- Status von ADR 0034 auf `Akzeptiert` setzen und die Rahmenbedingung „kein Play Store“ in `CLAUDE.md` streichen.

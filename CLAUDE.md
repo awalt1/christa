@@ -40,14 +40,16 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Sperrzeit gegen Doppelauslösung, große Blätter-Buttons statt Wischen.
 - **Personalisierung:** Ein Admin-Modus direkt auf dem Gerät zum Anlegen und Bearbeiten von Kacheln,
   dazu Export und Import als ZIP-Paket aus YAML und Bildern für den Abgleich (mit Validierung, Import ersetzt den Stand).
-- **Distribution:** APK direkt aufs Gerät, optional Update-Prüfung gegen GitHub Releases.
+- **Distribution:** APK über GitHub Releases mit Update-Prüfung in der App, dazu Play Store (und später F-Droid)
+  mit einer eigenen Store-Variante ohne Update-Funktion ([ADR 0034](docs/adr/0034-verteilung-ueber-app-stores.md)).
 
 ## Rahmenbedingungen (gesetzt)
 
 - **Zielgerät:** Lenovo Yoga Smart Tab YT-X705F, Android 10 (API 29), 10,1", Kickstand, eingebaute Lautsprecher.
   `minSdk = 29`.
 - **Vollständig offline:** Inhalte, Bilder, Konfiguration und Sprachausgabe liegen lokal. Ohne Netz darf nichts fehlen.
-- **Kein Backend, kein Server, kein Play Store, kein Developer Account.**
+- **Kein Backend, kein Server.** Verteilt wird über GitHub Releases und den Play Store mit Google-Entwicklerkonto
+  ([ADR 0034](docs/adr/0034-verteilung-ueber-app-stores.md)).
 - **Sprachausgabe:** Android-eigenes TextToSpeech mit deutschem Offline-Sprachpaket.
 - **Entwicklung unter Windows**, ohne macOS oder Xcode. Kenntnisse in Kotlin und Java sind vorhanden.
   Zuerst am PC entwickeln und emulieren (Desktop-Target, Android-Emulator), die Prüfung auf dem Gerät folgt am Ende.
@@ -92,7 +94,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   und `text` (gesprochen) ([ADR 0017](docs/adr/0017-yaml-schema-label-text-englisch.md), ersetzt ADR 0009).
   Konfigurierbar sind nur die Hauptkonversationspfade und die Personen. Schnellzugriff, Klingel, Notfall, Admin-Menü
   und App-Einstellungen sind fest in der App und nicht in der YAML.
-- **Update:** Manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
+- **Update:** In der Variante `github` manuell im Admin-Modus über die GitHub-API des Haupt-Repositorys (`releases/latest`), APK-Download und
   Installation über den System-Dialog. Nur ein Schlüssel für alles (auch Debug), nie im Repository, zweifach gesichert, Releases lokal
   gebaut und signiert ([ADR 0010](docs/adr/0010-update-ueber-github-releases.md)).
 - **Persistenz:** Dateien im privaten App-Speicher, alles YAML, keine Datenbank, keine Cloud-Sicherung. Der Verlauf
