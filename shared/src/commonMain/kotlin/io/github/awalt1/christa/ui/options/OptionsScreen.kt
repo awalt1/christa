@@ -543,7 +543,7 @@ private fun InfoSection(c: AppController) {
     var log by remember { mutableStateOf(c.services.storage.crashLog()) }
     val str = c.strings
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("christa ${c.services.appVersion}", fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
+        Text("Christa ${c.services.appVersion}", fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
         Text(str.aboutText)
         Text(str.emojiCredits)
         Text(str.emergencyNote, color = Look.emergency)

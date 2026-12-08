@@ -1,8 +1,8 @@
-# christa
+# Christa
 
 **An offline AAC (Augmentative and Alternative Communication) app for Android tablets: large tiles, text-to-speech, and no account, no cloud, no tracking.**
 
-christa helps people who can no longer speak reliably, and who have limited fine motor control, to communicate quickly and with dignity.
+Christa helps people who can no longer speak reliably, and who have limited fine motor control, to communicate quickly and with dignity.
 The user picks a statement from a shallow grid of large picture-and-text tiles, and the tablet speaks it aloud.
 As a rule, a complete sentence is reachable within 2–3 taps (more in rare, special cases).
 
@@ -49,14 +49,14 @@ As a rule, a complete sentence is reachable within 2–3 taps (more in rare, spe
 
 ## Installation
 
-christa is not in an app store. It is installed directly from an APK file.
+Christa is not in an app store. It is installed directly from an APK file.
 
 1. On the tablet, open [github.com/awalt1/christa/releases](https://github.com/awalt1/christa/releases) in the browser.
 2. Under **Assets** of the latest release, tap `christa-X.Y.Z.apk` to download it.
    (Alternatively, download it on a PC and copy it to the tablet's `Download` folder via USB cable.)
 3. Open the downloaded file. On the first install, Android asks whether the browser (or file manager) may
    **install unknown apps**: allow it, go back and tap **Install**.
-4. Start christa and choose the language. The app comes with a generic default vocabulary and works fully offline.
+4. Start Christa and choose the language. The app comes with a generic default vocabulary and works fully offline.
 5. Make sure an offline voice for the chosen language is installed (Android settings, *Text-to-speech output*;
    the exact path depends on the device).
 
@@ -65,7 +65,7 @@ touch settings, set up people and pets, edit tiles, and import or export the con
 
 **Updates:** in the options, open *About* > *Check for updates* (needs Wi-Fi briefly). The app downloads the new APK
 and hands it to Android's install dialog; content and settings are kept. On the first update, Android asks once
-whether christa may install apps: allow it. Exporting the content beforehand is still a good idea.
+whether Christa may install apps: allow it. Exporting the content beforehand is still a good idea.
 
 **Editing content on a PC:** export the content as a ZIP package, edit `content.yaml` and the images, and import the
 package again. Step-by-step guide and format reference (German): [`docs/inhalt-pflegen.md`](docs/inhalt-pflegen.md).
@@ -84,7 +84,7 @@ The project documentation is written in German:
 
 Copyright (C) 2026 awalt1
 
-christa is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+Christa is free software, licensed under the [GNU General Public License v3.0](LICENSE).
 
 ## Third-party assets
 

@@ -15,7 +15,7 @@ fun main() {
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "christa",
+            title = "Christa",
             state = rememberWindowState(size = DpSize(1280.dp, 800.dp)),
         ) {
             App(services)

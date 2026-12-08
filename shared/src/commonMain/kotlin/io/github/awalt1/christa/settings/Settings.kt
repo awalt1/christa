@@ -107,7 +107,7 @@ object SettingsCodec {
     }
 
     fun write(s: Settings): String = buildString {
-        append("# Einstellungen dieses Geräts (christa). Unbekannte oder ungültige Werte werden ignoriert.\n")
+        append("# Einstellungen dieses Geräts (Christa). Unbekannte oder ungültige Werte werden ignoriert.\n")
         s.language?.let { append("language: ").append(it.code).append('\n') }
         append("partial_steps: ").append(s.partialSteps).append('\n')
         append("lock_ms: ").append(s.lockMs).append('\n')

@@ -183,7 +183,7 @@ object StringsEn : Strings {
     override val updateInstallText =
         "The app's data is kept. To be safe, export the current content under “Import & export” first. " +
             "Android will then ask whether to update the app. The first time, “Install unknown apps” must be " +
-            "allowed for christa there."
+            "allowed for Christa there."
     override val updateHandedOver = "Installation handed over to Android. Please confirm in the system dialog."
     override val updateInstallFailed = "Installation failed."
     override val updateDownloadAndInstall = "Download and install"
@@ -193,7 +193,7 @@ object StringsEn : Strings {
     override fun updHttpError(code: Int) = "GitHub responded with error $code."
     override val updResponseTooLarge = "Response from GitHub too large."
     override val updAllowUnknownSources =
-        "Android first has to allow christa to install updates. Please turn on “Allow from this source” in the " +
+        "Android first has to allow Christa to install updates. Please turn on “Allow from this source” in the " +
             "settings, come back and tap “Install” again."
     override fun updDownloadFailed(code: Int) = "Download failed (error $code)."
     override val updApkTooLarge = "The app file is unusually large, download cancelled."

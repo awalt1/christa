@@ -161,11 +161,11 @@ if (-not $Yes) {
 if ($NotesFile) {
     $notesPath = (Resolve-Path $NotesFile).Path
 } else {
-    if (-not $Notes) { $Notes = "christa $version`n`nInstallation: APK auf das Tablet laden und öffnen, oder in der App unter Optionen > Info > Nach Update suchen." }
+    if (-not $Notes) { $Notes = "Christa $version`n`nInstallation: APK auf das Tablet laden und öffnen, oder in der App unter Optionen > Info > Nach Update suchen." }
     $notesPath = Join-Path $env:TEMP "christa-release-notes-$version.md"
     [System.IO.File]::WriteAllText($notesPath, $Notes, (New-Object System.Text.UTF8Encoding($false)))
 }
-Invoke-Native "git" @("tag", "-a", $tag, "-m", "christa $version")
+Invoke-Native "git" @("tag", "-a", $tag, "-m", "Christa $version")
 Invoke-Native "git" @("push", "origin", $tag)
-Invoke-Native "gh" @("release", "create", $tag, $out, "--title", "christa $version", "--notes-file", $notesPath)
+Invoke-Native "gh" @("release", "create", $tag, $out, "--title", "Christa $version", "--notes-file", $notesPath)
 Write-Host "Fertig: Release $tag veröffentlicht." -ForegroundColor Green

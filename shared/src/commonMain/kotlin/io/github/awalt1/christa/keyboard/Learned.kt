@@ -98,7 +98,7 @@ object LearnedCodec {
     fun write(l: Learned): String = buildString {
         fun q(s: String) = ContentWriter.forceQuote(s)
         fun list(items: List<String>) = items.joinToString(", ", "[", "]") { q(it) }
-        append("# Gelerntes der Tastatur (christa, ADR 0028). Enthält persönliche Sätze: nur privat aufbewahren.\n")
+        append("# Gelerntes der Tastatur (Christa, ADR 0028). Enthält persönliche Sätze: nur privat aufbewahren.\n")
         append("schema: ").append(Learned.SCHEMA).append('\n')
         append("texts:").append(if (l.texts.isEmpty()) " []\n" else "\n")
         for (t in l.texts) {

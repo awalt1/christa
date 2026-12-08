@@ -181,7 +181,7 @@ object StringsDe : Strings {
     override val updateInstallText =
         "Die Daten der App bleiben erhalten. Zur Sicherheit vorher unter „Import & Export“ den aktuellen Stand " +
             "exportieren. Danach fragt Android, ob die App aktualisiert werden soll. Beim ersten Mal muss dort " +
-            "„Unbekannte Apps installieren“ für christa erlaubt werden."
+            "„Unbekannte Apps installieren“ für Christa erlaubt werden."
     override val updateHandedOver = "Installation an Android übergeben. Bitte im System-Dialog bestätigen."
     override val updateInstallFailed = "Installation fehlgeschlagen."
     override val updateDownloadAndInstall = "Herunterladen und installieren"
@@ -191,7 +191,7 @@ object StringsDe : Strings {
     override fun updHttpError(code: Int) = "GitHub antwortet mit Fehler $code."
     override val updResponseTooLarge = "Antwort von GitHub zu groß."
     override val updAllowUnknownSources =
-        "Android muss christa erst erlauben, Updates zu installieren. Bitte in den Einstellungen " +
+        "Android muss Christa erst erlauben, Updates zu installieren. Bitte in den Einstellungen " +
             "„Dieser Quelle vertrauen“ einschalten, zurückkehren und erneut auf „Installieren“ tippen."
     override fun updDownloadFailed(code: Int) = "Download fehlgeschlagen (Fehler $code)."
     override val updApkTooLarge = "Die App-Datei ist ungewöhnlich groß, Download abgebrochen."
