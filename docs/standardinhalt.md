@@ -16,8 +16,8 @@
 >
 > Danach wurde alles mit dem bisherigen Baum zusammengeführt.
 >
-> Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
-> vorbereitet (5.12). Persönliches ergänzen Bezugspersonen im Admin-Modus (Abschnitt 7).
+> Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als zwei
+> neutrale Platzhalter vorbereitet (5.12). Persönliches ergänzen Bezugspersonen im Admin-Modus (Abschnitt 7).
 >
 > **Neuen Standard übernehmen:** In den Optionen „Standardinhalt wiederherstellen“ drücken. Die gepflegten Personen bleiben
 > dabei erhalten ([ADR 0031](adr/0031-wiederherstellen-behaelt-personen.md)). Eigene Änderungen an Kacheln werden ersetzt.
@@ -70,7 +70,7 @@
 10. **Personen nur einmal anlegen.** Familie, Freunde und Haustiere werden im Optionsmenü einmal angelegt (ADR 0016).
     - Der Standard enthält an allen passenden Stellen Platzhalter. Dort erscheinen **immer alle** Personen
       automatisch mit Foto.
-    - Das Standardpaket bringt zwölf Platzhalter-Personen mit Kürzeln mit (5.12).
+    - Das Standardpaket bringt zwei Platzhalter mit, „person1“ und „animal1“ (5.12).
     - Ohne Personen bleiben diese Stellen unsichtbar.
 
 ## 2. Kachelarten und Sprachregeln
@@ -663,45 +663,31 @@ Orientierung in der Zeit und Organisatorisches.
 
 (ADR 0016 verweist auf diesen Abschnitt noch unter seiner früheren Nummer 5.9.)
 
-Das Standardpaket enthält zwölf Platzhalter-Personen mit **Kürzeln statt Namen** und ohne Fotos (ADR 0016).
-Bezugspersonen ersetzen sie im Optionsmenü durch Namen und Fotos, ergänzen weitere oder löschen sie. Kürzel bleiben
-wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `dative` oder `accusative`. „Standardinhalt
-wiederherstellen“ lässt die Personen unverändert (ADR 0031).
+Das Standardpaket enthält zwei neutrale Platzhalter ohne Fotos, einen Menschen und ein Tier
+([ADR 0035](adr/0035-neutrale-platzhalter-personen.md), ersetzt die zwölf Kürzel aus ADR 0016). Sie zeigen, wo
+Personen in den Sätzen erscheinen. Bezugspersonen benennen sie im Optionsmenü um, ergänzen weitere oder löschen sie.
+Die Platzhalter bleiben in allen Fällen gleich, deshalb braucht kein Eintrag `dative` oder `accusative`.
+„Standardinhalt wiederherstellen“ lässt die Personen unverändert (ADR 0031).
 
-| Nr. | Kürzel | `id` | Art | Motiv (bis ein Foto da ist) |
+| Nr. | Name | `id` | Art | Motiv (bis ein Foto da ist) |
 |---|---|---|---|---|
-| 1 | An | `an` | Mensch | 👤 |
-| 2 | Sa | `sa` | Mensch | 👤 |
-| 3 | In | `in` | Mensch | 👤 |
-| 4 | Mi | `mi` | Mensch | 👤 |
-| 5 | Ad | `ad` | Mensch | 👤 |
-| 6 | Ke | `ke` | Mensch | 👤 |
-| 7 | Se | `se` | Mensch | 👤 |
-| 8 | Mc | `mc` | Mensch | 👤 |
-| 9 | Em | `em` | Mensch | 👤 |
-| 10 | He | `he` | Mensch | 👤 |
-| 11 | Fr | `fr` | Tier (`animal: true`) | 🐾 |
-| 12 | Sa | `sa-animal` | Tier (`animal: true`) | 🐾 |
+| 1 | person1 | `person1` | Mensch | 👤 |
+| 2 | animal1 | `animal1` | Tier (`animal: true`) | 🐾 |
+
+Beide Sprachen haben dieselben Platzhalter.
 
 ```yaml
 people:
-  - id: an
-    name: An
+  - id: person1
+    name: person1
     emoji: "👤"
-  # … weitere Menschen wie oben …
-  - id: fr
-    name: Fr
-    animal: true
-    emoji: "🐾"
-  - id: sa-animal
-    name: Sa
+  - id: animal1
+    name: animal1
     animal: true
     emoji: "🐾"
 ```
 
 - Die Reihenfolge ist die der Tabelle. Sie gilt in allen Listen und lässt sich im Optionsmenü ändern.
-- „Sa“ kommt zweimal vor, einmal als Mensch und einmal als Tier. Die Einträge unterscheiden sich durch `id` und Motiv.
-  In Listen mit `only: humans` oder `only: animals` erscheint jeweils nur einer davon, in den übrigen beide.
 - Mit zwölf Personen beginnt *Familie & Freunde* mit zwölf Fotokacheln (eineinhalb Seiten bei 4×2). Die festen
   Kacheln wie „Wie geht es …“ folgen dahinter.
 
@@ -746,7 +732,7 @@ Der Standard bleibt generisch. Diese Muster zeigen, wie Bezugspersonen ihn pers�
 Platzhalter in spitzen Klammern.
 
 **Personen (Optionsmenü › Personen, ADR 0016).** Jede Person und jedes Haustier wird einmal angelegt: Name, Foto, bei
-Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwölf Kürzel bereit (5.12), bei denen nur Name und Foto
+Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwei Platzhalter bereit (5.12), bei denen nur Name und Foto
 nachzutragen sind. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
 
 - als Fotokachel vorn in *Familie & Freunde*. Sie öffnet die Personenseite mit je 23 Sätzen für Menschen
@@ -808,8 +794,8 @@ so einsortiert, dass man sie nicht versehentlich auslöst. Jede davon lässt sic
 
 ## 9. Bewusst nicht im Standardinhalt
 
-- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Das Standardpaket enthält nur Kürzel
-  als Platzhalter (5.12).
+- Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Das Standardpaket enthält nur zwei
+  neutrale Platzhalter (5.12).
 - Konkrete Diagnosen, Medikamentennamen, Hilfsmittel einer bestimmten Person.
 - **Aussagen mit großer Tragweite:**
   - Wiederbelebung, Patientenverfügung, „nicht ins Krankenhaus“, Ablehnung einer bestimmten Behandlung.

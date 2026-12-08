@@ -49,7 +49,7 @@ class StorageTest {
             if (r !is ParseResult.Ok) fail("Standardinhalt ($language) abgelehnt: $r")
             assertEquals(emptyList(), r.warnings, r.warnings.joinToString("\n"))
             assertEquals(11, r.content.tiles.size)
-            assertEquals(12, r.content.people.size)
+            assertEquals(listOf("person1", "animal1"), r.content.people.map { it.id })
         }
     }
 

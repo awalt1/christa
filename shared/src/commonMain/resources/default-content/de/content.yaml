@@ -3,42 +3,11 @@
 schema: 1
 
 people:
-  - id: an
-    name: An
+  - id: person1
+    name: person1
     emoji: "👤"
-  - id: sa
-    name: Sa
-    emoji: "👤"
-  - id: in
-    name: In
-    emoji: "👤"
-  - id: mi
-    name: Mi
-    emoji: "👤"
-  - id: ad
-    name: Ad
-    emoji: "👤"
-  - id: ke
-    name: Ke
-    emoji: "👤"
-  - id: se
-    name: Se
-    emoji: "👤"
-  - id: mc
-    name: Mc
-    emoji: "👤"
-  - id: em
-    name: Em
-    emoji: "👤"
-  - id: he
-    name: He
-    emoji: "👤"
-  - id: fr
-    name: Fr
-    animal: true
-    emoji: "🐾"
-  - id: sa-animal
-    name: Sa
+  - id: animal1
+    name: animal1
     animal: true
     emoji: "🐾"
 
