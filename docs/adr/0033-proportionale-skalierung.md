@@ -1,6 +1,6 @@
 # 0033: Proportionale Skalierung auf andere Bildschirmgrößen
 
-- **Status:** Vorgeschlagen
+- **Status:** Akzeptiert
 - **Datum:** 2026-12-08
 - **Beteiligte:** AW, Claude
 
