@@ -40,7 +40,7 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
   Sperrzeit gegen Doppelauslösung, große Blätter-Buttons statt Wischen.
 - **Personalisierung:** Ein Admin-Modus direkt auf dem Gerät zum Anlegen und Bearbeiten von Kacheln,
   dazu Export und Import als ZIP-Paket aus YAML und Bildern für den Abgleich (mit Validierung, Import ersetzt den Stand).
-- **Distribution:** APK über GitHub Releases mit Update-Prüfung in der App, dazu Play Store (und später F-Droid)
+- **Distribution:** APK über GitHub Releases mit Update-Prüfung in der App. Play Store und F-Droid sind vorbereitet
   mit einer eigenen Store-Variante ohne Update-Funktion ([ADR 0034](docs/adr/0034-verteilung-ueber-app-stores.md)).
 
 ## Rahmenbedingungen (gesetzt)
@@ -48,7 +48,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Zielgerät:** Lenovo Yoga Smart Tab YT-X705F, Android 10 (API 29), 10,1", Kickstand, eingebaute Lautsprecher.
   `minSdk = 29`.
 - **Vollständig offline:** Inhalte, Bilder, Konfiguration und Sprachausgabe liegen lokal. Ohne Netz darf nichts fehlen.
-- **Kein Backend, kein Server.** Verteilt wird über GitHub Releases und den Play Store mit Google-Entwicklerkonto
+- **Kein Backend, kein Server.** Verteilt wird über GitHub Releases. Der Play Store ist vorbereitet (Store-Variante,
+  Texte, Grafiken), aber vorerst zurückgestellt, weil das Google-Entwicklerkonto Geld kostet
   ([ADR 0034](docs/adr/0034-verteilung-ueber-app-stores.md)).
 - **Sprachausgabe:** Android-eigenes TextToSpeech mit deutschem Offline-Sprachpaket.
 - **Entwicklung unter Windows**, ohne macOS oder Xcode. Kenntnisse in Kotlin und Java sind vorhanden.
