@@ -124,11 +124,10 @@ Geklärte Punkte werden hier entfernt und als ADR in `docs/adr/` festgehalten.
 
 ### A. UX und Menüführung
 
-- Hauptkategorien und Vokabular: Entwurf in [`docs/standardinhalt.md`](docs/standardinhalt.md)
-  (acht Themen auf der Startseite, darunter Satzbausteine, rund 950 Kacheln). Grundlage sind
+- Hauptkategorien und Vokabular: [`docs/standardinhalt.md`](docs/standardinhalt.md), im Dezember 2026 überarbeitet
+  (elf Themen auf der Startseite, darunter Satzbausteine, rund 5000 Kacheln). Grundlage sind
   [ADR 0015](docs/adr/0015-kacheln-ohne-sprachausgabe.md) und [ADR 0016](docs/adr/0016-personen-und-platzhalter.md)
-  (beide `Akzeptiert`). Die offenen Fragen des Entwurfs (Abschnitt 9) sind entschieden, als Nächstes wird das
-  Paket als YAML angelegt.
+  (beide `Akzeptiert`). Ob die Themen auf Anhieb gefunden werden, wird mit der Person geprüft.
 - Bildschirmaufbau (Kopfleiste, festes Panel von oben nach unten Notfall, Klingel, Verlauf, Ja, Nein, Startseite,
   [ADR 0027](docs/adr/0027-panel-immer-sichtbar.md), [ADR 0029](docs/adr/0029-panel-reihenfolge-und-tastatur.md);
   auf der Tastatur nur Notfall und Startseite):

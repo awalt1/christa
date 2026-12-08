@@ -90,7 +90,7 @@ Auslegungen bei der Umsetzung (zur Bestätigung):
   nach dem Wörterbuch; bei zwei Schreibweisen („Essen“/„essen“) entscheidet das Wort davor.
 - **Ein bewusst getippter Umlaut** („ü“) schlägt nur Wörter mit Umlaut vor, ein einfacher Buchstabe findet beide.
 - **Vorschläge nach einer Änderung** sind 400 ms gesperrt und werden in dieser Zeit sichtbar kräftiger.
-- **Startseite:** Mit acht Themen und vier Spalten steht „anderes …“ dort auf einer zweiten Seite.
+- **Startseite:** Mit elf Themen und vier Spalten steht „anderes …“ dort auf der zweiten Seite hinter den letzten drei Themen.
 - **Gelerntes** speichert zu jedem Freitext die Kennungen und Beschriftungen des Pfads (Personen eingesetzt).
 
 ## Entschieden (2026-12-07, AW)

@@ -1,43 +1,75 @@
 # Standardinhalt: Struktur und Vokabular
 
-> Umgesetzt in `shared/src/commonMain/resources/default-content/de/content.yaml`. Eine englische Übersetzung mit
-> demselben Baum liegt in `default-content/en/content.yaml` ([ADR 0025](adr/0025-zweisprachigkeit.md)); sie wird
-> nicht automatisch nachgezogen, wenn sich der deutsche Inhalt ändert.
+> Umgesetzt in `shared/src/commonMain/resources/default-content/de/content.yaml`. Die englische Fassung liegt in
+> `default-content/en/content.yaml` ([ADR 0025](adr/0025-zweisprachigkeit.md)). Sie ist eine Übersetzung, deren Satzbausteine
+> an die englische Grammatik angepasst sind. Ändert sich der deutsche Inhalt, wird sie nicht automatisch mitgeändert.
 >
-> **Status: Entwurf zur Abstimmung.** Grundlage für das mitgelieferte Standardpaket ([ADR 0011](adr/0011-persistenz-dateibasiert.md)).
+> **Status: umgesetzt, im Dezember 2026 überarbeitet.** Das ist die Grundlage für das mitgelieferte Standardpaket
+> ([ADR 0011](adr/0011-persistenz-dateibasiert.md)). Für die Überarbeitung wurde der Bedarf neu gesammelt, in drei
+> getrennten Durchgängen:
+>
+> - Alltagssituationen,
+> - soziale Gesprächssituationen (Alltag, Familie, Freunde, Spiel),
+> - Gesundheit.
+>
+> Danach wurde alles mit dem bisherigen Baum zusammengeführt.
+>
 > Der Inhalt ist generisch: keine Namen, keine Diagnosen, keine Personenbezüge. Personen sind nur als Kürzel
-> vorbereitet (5.9). Persönliches ergänzen Bezugspersonen
-> im Admin-Modus (Abschnitt 7). Die Gliederung setzt Themenkacheln voraus, also Kacheln
-> mit dem Feld `speak: false` ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)).
-> Personen werden zentral im Optionsmenü angelegt und über Platzhalter eingesetzt
-> ([ADR 0016](adr/0016-personen-und-platzhalter.md)). Feldnamen und Schema: [ADR 0017](adr/0017-yaml-schema-label-text-englisch.md).
+> vorbereitet (5.12). Persönliches ergänzen Bezugspersonen im Admin-Modus (Abschnitt 7).
+>
+> **Neuen Standard übernehmen:** In den Optionen „Standardinhalt wiederherstellen“ drücken. Die gepflegten Personen bleiben
+> dabei erhalten ([ADR 0031](adr/0031-wiederherstellen-behaelt-personen.md)). Eigene Änderungen an Kacheln werden ersetzt.
+> Jede Sprache hat ihren eigenen Stand ([ADR 0030](adr/0030-inhaltsstand-je-sprache.md)).
+>
+> Die Gliederung setzt Themenkacheln voraus ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)). Weitere Grundlagen:
+>
+> - Personen und Platzhalter: [ADR 0016](adr/0016-personen-und-platzhalter.md),
+> - Feldnamen und Schema: [ADR 0017](adr/0017-yaml-schema-label-text-englisch.md),
+> - Freitext über „anderes…“: [ADR 0028](adr/0028-freitext-tastatur-mit-wortvorschlaegen.md).
 
 ## 1. Leitlinien
 
 1. **Finden geht vor Sparen.** Die Startseite gliedert nach Themen, die man ohne Nachdenken zuordnet
-   („Durst? → Essen & Trinken“). Erst darunter werden Sätze aus Bausteinen gebaut.
+   („Durst? → Essen & Trinken“). Erst darunter werden Sätze aus Bausteinen gebaut. Lieber ein Thema mehr, das man auf
+   Anhieb findet, als ein Sammelthema, unter dem man suchen muss. Deshalb hat die Startseite elf Themen (Abschnitt 4).
 2. **Klickbudget**
-   - **1 Klick:** Ja, Nein, Klingel, Notfall, Verlauf, Startseite (Panel, [ADR 0013](adr/0013-bildschirmaufbau.md)). Sie kommen im Baum nicht vor.
+   - **1 Klick:** Notfall, Klingel, Verlauf, Ja, Nein und Startseite. Sie liegen im Panel
+     ([ADR 0027](adr/0027-panel-immer-sichtbar.md), [ADR 0029](adr/0029-panel-reihenfolge-und-tastatur.md)) und
+     kommen im Baum nicht vor.
    - **2 Klicks:** die häufigsten Aussagen (Thema → Aussage).
    - **3 Klicks:** Kombinationen (Thema → Satzanfang → Ergänzung).
-   - **4–5 Klicks:** Spezielles (Seite des Körpers, Teesorte, Brotbelag, Sie-Form).
-   - Ein Blätter-Klick (▼) zählt mit. Deshalb stehen Themen möglichst auf Seite 1 ihrer Ebene.
-3. **Reihenfolge nach Häufigkeit.** Die ersten **6** Kacheln jeder Ebene sind die wichtigsten (passt auch bei 3×2),
-   Kachel 7 und 8 die nächsten (4×2). Seltenes kommt auf Seite 2 und 3. Mehr als drei Seiten pro Ebene gibt es nicht.
+   - **4–6 Klicks:** Spezielles, etwa Körperseite, Schmerzzahl, Sie-Form, Brotbelag.
+   - Jeder Blätter-Klick zählt mit. Deshalb stehen die wichtigsten Kacheln jeder Ebene auf deren erster Seite.
+3. **Reihenfolge nach Häufigkeit.** Die ersten **6** Kacheln jeder Ebene sind die wichtigsten, das passt auch bei 3×2.
+   Kachel 7 und 8 sind die nächsten (bei 4×2). Seltenes steht auf Seite 2 und 3.
+   - Eine Ebene hat höchstens 23 Kacheln. Die App hängt „anderes…“ an, so passt alles auf drei Seiten.
+   - Auf der Personenseite gilt die Grenze getrennt für Menschen und für Tiere.
 4. **Teilschritte tragen schon die Botschaft.** Teilschritte werden gesprochen ([ADR 0012](adr/0012-bedienung-und-sprachausgabe.md)).
    Nach „Kaffee …“ weiß das Gegenüber schon Bescheid, die letzte Ebene präzisiert nur noch.
-5. **Joker statt Vollständigkeit.** Viele Listen enden mit „etwas anderes“ oder „ich zeige es dir“. Dann fragt das
-   Gegenüber nach, und die Antwort kommt per Ja/Nein aus dem Panel. Der Baum muss nicht jede Sorte kennen.
-6. **Selbstbestimmung und Würde.** Aussagen wie „Ich möchte das selbst entscheiden.“, „Ich verstehe alles, ich kann
-   nur schwer sprechen.“ und „Lass mir bitte Zeit.“ gehören zum Standard. Pflegethemen sind knapp und sachlich formuliert.
-7. **Redundanz ist erlaubt.** Eine Aussage darf an zwei Stellen stehen, wenn man sie an beiden natürlich sucht
-   (z. B. „Wann kommt …“ unter *Gespräch & Fragen* und unter *Familie & Menschen*).
-8. **Generisch und erweiterbar.** Der Standard deckt den Alltag ab. Lieblingsgetränke, Sendungen und Orte kommen im
+5. **Joker statt Vollständigkeit.** Am Ende jeder Ebene steht „anderes…“. Es öffnet die Tastatur, in der der bisherige
+   Satz schon steht (ADR 0028). Dazu kommen Joker wie „Ich zeige es dir.“, auf die das Gegenüber nachfragt.
+   Der Baum muss nicht jede Sorte kennen.
+6. **Selbstbestimmung und Würde.** Zum Standard gehören zum Beispiel:
+   - Aussagen wie „Ich verstehe alles, ich kann nur schlecht sprechen.“, „Bitte nicht raten, ich tippe es.“ und
+     „Ich kann selbst entscheiden.“,
+   - Bitten, die die Pflege würdevoll machen: „Bitte sag mir vorher, was du machst.“, *Würde & Intimsphäre*,
+   - Beschwerde und Schutz (Abschnitt 8).
+
+   Pflegethemen sind knapp und sachlich formuliert.
+7. **Situationen vor Körperteilen.** *Schmerzen & Gesundheit* ordnet nach Situationen: Warnzeichen, Medikamente,
+   Arzt kommt, Praxis, Krankenhaus, Unfall. Die Körperbereiche stehen als Nachschlagewerk unter *Beschwerden*.
+8. **Redundanz ist erlaubt.** Eine Aussage darf an zwei Stellen stehen, wenn man sie an beiden natürlich sucht.
+   Beispiele:
+   - „Wann kommt …“ unter *Familie & Freunde* und *Alltag & Termine*,
+   - „Ich brauche ein Schmerzmittel.“ auf der ersten Ebene von *Schmerzen & Gesundheit* und unter *Medikamente*,
+   - „Mehr, bitte.“ auf der ersten Ebene von *Essen & Trinken* und unter *Beim Essen*.
+9. **Generisch und erweiterbar.** Der Standard deckt den Alltag ab. Lieblingsgetränke, Sendungen und Orte kommen im
    Admin-Modus dazu und stehen dann vorn in ihrer Ebene.
-9. **Personen nur einmal anlegen.** Familie, Freunde und Haustiere werden im Optionsmenü einmal angelegt (ADR 0016).
-   Der Standard enthält an allen passenden Stellen Platzhalter, dort erscheinen **immer alle** Personen automatisch
-   mit Foto. Das Standardpaket bringt zwölf Platzhalter-Personen mit Kürzeln mit (5.9). Ohne Personen bleiben diese
-   Stellen unsichtbar.
+10. **Personen nur einmal anlegen.** Familie, Freunde und Haustiere werden im Optionsmenü einmal angelegt (ADR 0016).
+    - Der Standard enthält an allen passenden Stellen Platzhalter. Dort erscheinen **immer alle** Personen
+      automatisch mit Foto.
+    - Das Standardpaket bringt zwölf Platzhalter-Personen mit Kürzeln mit (5.12).
+    - Ohne Personen bleiben diese Stellen unsichtbar.
 
 ## 2. Kachelarten und Sprachregeln
 
@@ -47,49 +79,64 @@
 | **Aussage** | Ende des Pfads, der Text ist ein ganzer Satz | „Ich habe Durst.“ |
 | **Satzanfang** | öffnet Ergänzungen, der Text ist der Anfang des Satzes | „Ich habe Schmerzen“ → „im Rücken.“ |
 | **Ding + Ergänzung** | erst der Gegenstand, dann der Wunsch | „Kaffee“ → „mit Milch, bitte.“ |
-| **Abweichende Beschriftung** | `label` zeigt eine Kurzform, `text` spricht den vollen Baustein (ADR 0017) | „Kaffee …“ spricht „eine Tasse Kaffee“ |
+| **Abweichende Beschriftung** | `label` zeigt eine Kurzform, `text` spricht den vollen Baustein (ADR 0017) | „Schmerzmittel“ spricht „Ich brauche ein Schmerzmittel.“ |
 | **Ganzer Satz** (`sentence`) | gesprochen wird nur dieser Satz, der Pfad davor entfällt | „Pfefferminz“ unter „Tee …“ spricht „Einen Pfefferminztee, bitte.“ |
-| **Joker** | offenes Ende, Gegenüber fragt nach | „etwas anderes.“, „hier, ich zeige es dir.“ |
+| **Thema im Satz** | gliedert lange Ergänzungslisten. Der Satz läuft über das Thema hinweg | „Bitte gib mir“ → *Bei Tisch* → „einen Löffel.“ ergibt „Bitte gib mir einen Löffel.“ |
+| **Joker** | offenes Ende, Gegenüber fragt nach | „das da, ich zeige es dir.“ |
 | **Personen-Platzhalter** | erscheint einmal je Person, mit Foto und passendem Fall (ADR 0016) | „Wie geht es“ → „{dative}?“ ergibt „Wie geht es Oma?“ |
 
 **Sprachregeln für Bausteine**
 
-- Jede Kachel hat ein `label` (Anzeige) und einen `text` (Sprache), ADR 0017. Im Baum unten steht der gesprochene
-  `text`. Das `label` ist gleich, außer wo `Label → „Text“` notiert ist, und ohne das „bitte“ der Wünsche
-  (siehe Höflichkeit unten). Weitere Kurzformen für Labels legen wir beim Anlegen des Pakets fest.
+- Jede Kachel hat ein `label` (Anzeige) und einen `text` (Sprache), ADR 0017.
+  - Im Überblick unten steht der gesprochene `text`.
+  - Das `label` ist gleich, außer wo `Label → „Text“` notiert ist. Ohne eigene Notation fehlt im `label` nur das „bitte“
+    der Wünsche (siehe Höflichkeit unten).
 - Die App fügt die `text`-Bausteine mit einem Leerzeichen zusammen und schreibt den ersten Buchstaben groß.
-  **Jede erreichbare Kombination muss ein korrekter Satz sein**, ohne weitere Hilfe der App.
-- Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge tragen im `text` kein Satzzeichen.
-  Kacheln mit Unterkacheln zeigt die App automatisch mit „…“ an (ADR 0018). Im `label` steht es nicht.
+  Themenkacheln im Pfad werden übersprungen. **Jede erreichbare Kombination muss ein korrekter Satz sein**, ohne weitere
+  Hilfe der App.
+- Nur die letzte Kachel trägt das Satzzeichen (`.` `?` `!`). Satzanfänge tragen kein Endzeichen.
+  - Ein Komma, das die Ergänzung verlangt, gehört in den Satzanfang. Ein Beispiel ist „Ich habe Angst,“ → „zu fallen.“.
+    Deshalb haben Infinitivgruppen eigene Satzanfänge.
+  - Kacheln mit Unterkacheln zeigt die App automatisch mit „…“ an (ADR 0018). Im `label` steht es nicht.
 - Ergänzungen beginnen klein, außer bei Nomen.
 - Ding-Kacheln bekommen als erste Ergänzungen den schlichten Abschluss: „bitte.“ und „wie immer, bitte.“
   („Kaffee wie immer, bitte.“). „Wie immer“ lässt sich persönlich deuten, ohne dass es im Repository steht.
 - **Höflichkeit:** Jeder Wunsch an das Gegenüber enthält **genau einmal „bitte“**, und zwar nur im gesprochenen
   `text`. Das `label` bleibt kurz: Die Kachel zeigt „mit Milch“, gesprochen wird „Kaffee mit Milch, bitte.“
-  - Steht „bitte“ schon im Satzanfang („Bitte gib mir …“, „Kannst du mir bitte …“, „Zeig mir bitte …“), wiederholt
-    die Ergänzung es nicht.
+  - Steht „bitte“ schon im Satzanfang („Bitte gib mir …“, „Ich möchte bitte …“), wiederholt die Ergänzung es nicht.
   - Sonst endet die letzte Kachel auf „, bitte.“. Steht der ganze Satz auf einer Kachel, steht „bitte“ dort, wo es
     natürlich klingt („Ein Glas Wasser, bitte.“, „Grüß Oma bitte von mir.“).
   - Wünsche sind Bitten, etwas zu geben, zu bringen, zu holen, zu machen oder zu verstellen, und Bitten um Hilfe.
-    Das gilt auch in der Form „Ich möchte …“, „Ich hätte gern …“ und „Ich brauche …“. Sie stehen vor allem in
-    *Hilfe & Pflege*, *Essen & Trinken* und *Freizeit*.
-  - **Ohne „bitte“** bleiben: Aussagen über sich und Gefühle (*Befinden & Gefühle*), Schmerzen und Beschwerden,
-    alles Dringende („Ich muss auf die Toilette.“, „den Notarzt!“, der Bereich *Toilette*), Fragen, Grüße, Meinungen,
-    Einladungen und Gesprächsanstöße („Setz dich zu mir.“, „Erzähl mal!“), Grenzen und Selbstbestimmung
-    („Ich möchte allein sein.“, „Ich möchte das selbst machen.“) sowie Sätze, in denen „bitte“ unnatürlich klingt
-    („Ich habe Lust auf Kuchen.“).
-- Beschriftungen sind kurz: Richtwert höchstens etwa 25 Zeichen beziehungsweise zwei Zeilen. Ist der gesprochene Text
-  länger, bekommt die Kachel ein kürzeres `label`.
-- Personen stehen nie fest im Baum, sondern als Platzhalter: `{name}` (Nominativ), `{dative}` (Dativ), `{accusative}` (Akkusativ).
-  Jeder Satz mit Platzhalter muss für eine einzelne Person oder ein einzelnes Tier stimmen (Einzahl). Sätze, die nur
-  für Menschen oder nur für Tiere passen, tragen `only: humans` bzw. `only: animals`.
+    Das gilt auch in der Form „Ich möchte …“, „Ich hätte gern …“ und „Ich brauche …“.
+  - **Ohne „bitte“** bleiben:
+    - Aussagen über sich und Gefühle, Schmerzen und Beschwerden,
+    - alles Dringende („Ich muss auf die Toilette.“, „Stopp, das tut weh.“, „Ruf den Rettungsdienst!“),
+    - Fragen, Grüße und Meinungen,
+    - Einladungen und Gesprächsanstöße („Erzähl mal!“),
+    - Grenzen und Selbstbestimmung,
+    - Sätze, in denen „bitte“ unnatürlich klingt („Ich habe Lust auf Kuchen.“).
+- **Beschriftungen haben höchstens 25 Zeichen.** Ist der gesprochene Text länger, bekommt die Kachel ein kürzeres
+  `label` („Schmerzmittel“, „Nicht raten“). Ein Platzhalter zählt dabei wie ein Name mit sechs Buchstaben.
+- **Personen** stehen nie fest im Baum, sondern als Platzhalter: `{name}` (Nominativ), `{dative}` (Dativ), `{accusative}` (Akkusativ).
+  - Jeder Satz mit Platzhalter muss für eine einzelne Person oder ein einzelnes Tier stimmen (Einzahl).
+  - Sätze, die nur für Menschen oder nur für Tiere passen, tragen `only: humans` bzw. `only: animals`.
+  - Platzhalter stehen auch außerhalb von *Familie & Freunde* als Ergänzung, etwa „Wann kommt“ → „{name}?“ in
+    *Alltag & Termine*. Die Person wählt man dort mit dem letzten Klick.
 - **Reihenfolge in Listen mit Platzhalter:** Die Position des Platzhalters in der YAML legt fest, wo die Personen
-  erscheinen (ADR 0017). Im Standard gilt: zuerst die Anrede an das Gegenüber („dir?“, „euch?“), dann die Personen,
-  dann die Gruppen („der Familie?“, „den Kindern?“ …), dann die übrigen festen Kacheln. Bei vielen Personen rücken
-  die Gruppen auf spätere Seiten. Ausnahme sind Listen, in denen Wichtigeres vorgeht (z. B. „den Notarzt!“ unter
-  *Arzt & Medikamente*).
-- Anrede: **du** (Familie, vertraute Pflege). Für Fremde gibt es eine kleine Sammlung in Sie-Form (5.6).
+  erscheinen (ADR 0017).
+  - Im Standard kommt zuerst die Anrede an das Gegenüber („dir?“, „euch?“), dann die Personen, dann die Gruppen
+    („der Familie?“, „den Kindern?“ …), dann die übrigen festen Kacheln.
+  - Bei vielen Personen rücken die Gruppen auf spätere Seiten.
+  - Ausnahme sind Listen, in denen Wichtigeres vorgeht, etwa „Bitte ruf“ unter *Schmerzen & Gesundheit*: Dort stehen
+    Hausarztpraxis, Pflegedienst und Rettungsdienst vor den Personen.
+- **Anrede:** **du** für Familie, Freunde und vertraute Pflege. In **Sie-Form** stehen die Bereiche, in denen man
+  Fremde oder Fachleute anspricht:
+  - *Plaudern › Mit Fremden*,
+  - *Freizeit › Ausflug & Café › Mit Bedienung*,
+  - *Alltag & Termine › Haustür & Handwerker › An der Tür*,
+  - in *Schmerzen & Gesundheit* die Themen *Arzt kommt*, *Therapie*, *Praxis & Termine* und *Krankenhaus*.
 - Der Text ist in der Ich-Form ohne grammatisches Geschlecht formuliert („Ich bin müde.“), damit er für alle passt.
+  Berufe sind neutral benannt („Hausarztpraxis“, „Ärztin oder Arzt“, „Pflegedienst“).
 
 ## 3. Bedarfssammlung mit Fundort
 
@@ -98,1169 +145,526 @@ liegt. Sie dient auch als Nachschlagetabelle „Wo finde ich …?“ für Bezugs
 
 | Bereich | Typische Anliegen | Fundort |
 |---|---|---|
-| Kurze Antworten | Moment, Danke, weiß nicht, vielleicht, genau, nochmal, falsch gedrückt, später | Kurz gesagt |
-| Gesprächssteuerung | etwas sagen wollen, noch nicht fertig, Zeit lassen, Ja/Nein-Fragen, „verstehe alles“ | Kurz gesagt › Gesprächshilfe |
-| Trinken | Durst, Wasser, Kaffee, Tee, Saft, Milch, warm/kalt, Bier, Wein | Essen & Trinken |
-| Essen | Hunger, Lust auf …, Brot und Belag, Ei, Obst, Süßes, warme Gerichte | Essen & Trinken |
-| Beim Essen | schmeckt, mehr/weniger, zu heiß, schneiden, Besteck, Salz, verschluckt, satt | Essen & Trinken › Beim Essen |
-| Toilette | muss, dringend, fertig, Hilfe, frische Wäsche, Missgeschick | Hilfe & Pflege (und › Körperpflege › Toilette) |
-| Lage und Bewegung | aufstehen, hinlegen, umdrehen, Kissen, Kopfteil, unbequem, etwas drückt | Hilfe & Pflege › Liegen & Sitzen |
-| Temperatur | kalt, warm, Decke, Jacke, Socken, Fenster, Heizung, es zieht | Hilfe & Pflege |
-| Körperpflege, Kleidung | waschen, Zähne, Haare, Nase, eincremen, an- und ausziehen, „selbst machen“ | Hilfe & Pflege › Körperpflege |
-| Dinge reichen | Brille, Taschentuch, Telefon, Fernbedienung, Zeitung, Decke | Hilfe & Pflege › Bitte gib mir |
-| Zimmer und Geräte | Licht, Fenster, Heizung, Vorhang, Tür, Fernseher, Tablet, zu hell, zu laut | Hilfe & Pflege › Zimmer & Licht |
-| Schmerzen | wo, wie stark, wie (stechend, drückend …), Skala 1–10, besser/schlimmer | Schmerzen & Beschwerden |
-| Beschwerden | übel, schwindelig, schlecht Luft, Husten, verschluckt, juckt, schwach, Fieber | Schmerzen & Beschwerden |
-| Arzt und Medikamente | Medikamente, schon genommen?, Arzt anrufen, erklären lassen | Schmerzen & Beschwerden › Arzt & Medikamente |
-| Befinden | gut, schlecht, besser als gestern | Befinden & Gefühle › Mir geht es |
-| Gefühle | froh, traurig, wütend, Angst, Sorgen, Spaß, Langeweile, einsam, freue mich, vermisse | Befinden & Gefühle |
-| Ruhe und Schlaf | müde, schlafen, nicht schlafen können, wecken, Licht und Tür in der Nacht | Befinden & Gefühle › Ruhe & Schlaf |
-| Nähe | Hand halten, in den Arm nehmen, bleib bei mir, allein sein, hab dich lieb | Befinden & Gefühle › Über Gefühle reden |
-| Begrüßen | Hallo, Guten Morgen, Tschüss, Gute Nacht, komm gut nach Hause | Gespräch & Fragen › Hallo & Tschüss |
-| Plaudern | Neues, Tag, Wetter, Wochenende, Gäste bewirten | Gespräch & Fragen › Plaudern |
-| Fragen | was ist los, warum, wer, wohin, erklären | Gespräch & Fragen › Fragen |
-| Zeit und Termine | Uhrzeit, Tag, Datum, Termine, „Wann kommt …“, „Denk an …“ | Gespräch & Fragen › Zeit & Termine |
-| Suchen | Wo ist meine Brille, mein Telefon … | Gespräch & Fragen › Wo ist |
-| Meinung, Selbstbestimmung | gut finden, anderer Meinung, selbst entscheiden, umentschieden | Gespräch & Fragen › Meine Meinung |
-| Anlässe | Geburtstag, Feiertage, Gute Besserung, Beileid, Prost | Gespräch & Fragen › Glückwünsche |
-| Fremde | Sie-Form, Geduld, „Sprechen Sie mit mir“ | Gespräch & Fragen › Mit Fremden |
-| Familie, Freunde | Wie geht es …, Wann kommt …, anrufen, grüßen, holen, vermissen, erzählen lassen | Familie & Menschen (Personenseite und Listen), dazu Platzhalter in anderen Themen |
-| Haustiere | wie geht es, Futter, streicheln, zu mir bringen | Familie & Menschen (Personen mit `animal: true`) |
-| Besuch | schön, dass du da bist, bleib noch, wann kommst du wieder, kein Besuch | Familie & Menschen › Besuch |
-| Fernsehen | an/aus, laut/leise, Art der Sendung, Untertitel | Freizeit › Fernsehen |
-| Musik und Radio | Musikrichtung, Hörbuch, lauter/leiser, singen | Freizeit › Musik & Radio |
-| Lesen | vorlesen, Zeitung, Post, umblättern, Schrift zu klein | Freizeit › Lesen |
-| Draußen | spazieren, Garten, Café, Kirche, Kleidung, die Sonne blendet | Freizeit › Nach draußen |
-| Spiele | Karten, Brettspiel, du bist dran, noch eine Runde | Freizeit › Spiele |
-| Erinnerungen | Fotos, früher, weißt du noch | Freizeit › Fotos & Erinnerungen |
-| Telefon | anrufen, Videoanruf, Nachricht vorlesen | Freizeit › Telefon (und Familie & Menschen) |
-| Gesellschaft | setz dich zu mir, Langeweile, gemeinsam etwas tun | Freizeit |
+| Kurze Antworten | Danke, weiß nicht, vielleicht, genau, toll, schade, später, jetzt nicht, Ausrufe | Kurz gesagt |
+| Gespräch steuern | ich tippe noch, etwas sagen wollen, ausreden lassen, noch einmal, falsch verstanden, Ja/Nein-Fragen, nicht raten | Gesprächshilfe |
+| Die eigene Lage erklären | „verstehe alles“, Sprechen ist mühsam, Tablet erklären, Tablet zu weit weg oder stumm | Gesprächshilfe › Meine Lage erklären, Das Tablet |
+| Toilette | muss, dringend, auf der Toilette, Missgeschick, Katheter | Hilfe & Pflege (erste Ebene, › Toilette) |
+| Lage und Bewegung | sitze oder liege nicht gut, etwas drückt, aufstehen, umsetzen, Rollstuhl | Hilfe & Pflege › Liegen & Sitzen, Aufstehen & Umsetzen |
+| Bei der Pflege | Stopp, langsam, vorsichtig, vorher sagen, nicht so fest, Intimsphäre | Hilfe & Pflege › Bei der Pflege |
+| Waschen, Kleidung | waschen, Zähne, Rasur, Nägel, eincremen, an- und ausziehen | Hilfe & Pflege › Waschen, Anziehen |
+| Dinge reichen | Brille, Taschentuch, Handy, Fernbedienung, Besteck, Lesesachen | Hilfe & Pflege › Bitte gib mir |
+| Zimmer und Geräte | Licht, Fenster, Heizung, Rollladen, Tür, Fernseher, Radio | Hilfe & Pflege › Zimmer & Licht |
+| Hilfsmittel, Suchen, Pannen | Brille, Hörgerät, Zahnprothese, Rollstuhl; wo ist …; etwas runtergefallen | Hilfe & Pflege › Hilfsmittel, Suchen & Aufräumen, Kleine Pannen |
+| Schmerzen | wo und auf welcher Seite, wie stark (Wort oder 0–10), wie, seit wann, was hilft | Schmerzen & Gesundheit (erste Ebene, › Mehr zu Schmerzen) |
+| Warnzeichen | plötzlich schwach, Gesicht taub, Brustschmerz, keine Luft, Blut, seit wann | Schmerzen & Gesundheit › Warnzeichen |
+| Beschwerden | nach Körperbereichen: Fieber, Kopf, Atmung, Herz, Magen, Blase, Haut, Schwindel | Schmerzen & Gesundheit › Beschwerden |
+| Medikamente | einnehmen, schlucken, Wirkung, bei Bedarf, Salben, Rezept | Schmerzen & Gesundheit › Medikamente |
+| Arzt, Praxis, Klinik, Therapie | Fragen stellen, erklären lassen, Untersuchung, Station, Entlassung, Übungen | Schmerzen & Gesundheit › Arzt kommt, Praxis & Termine, Krankenhaus, Therapie |
+| Unfall | gestürzt, verschluckt, Wunde, Blutung | Schmerzen & Gesundheit › Unfall |
+| Mitbestimmen | erklären lassen, Bedenkzeit, Begleitung, Würde, Beschwerde, Schutz | Schmerzen & Gesundheit › Mitbestimmen |
+| Trinken | Durst, Wasser, Kaffee, Tee, Saft, warm/kalt, Bier, Wein, nachfüllen, Strohhalm | Essen & Trinken (› Andere Getränke, Beim Trinken) |
+| Essen | Hunger, Lust auf …, Brot und Belag, Ei, Obst, Süßes, Mahlzeiten, kochen | Essen & Trinken |
+| Beim Essen | schneiden, mehr, langsamer, Besteck, schmeckt, zu heiß, satt, verträgt nicht | Essen & Trinken › Beim Essen, Wie schmeckt es?, Appetit & Gewicht |
+| Befinden | gut, schlecht, es geht so, besser als gestern, müde | Befinden & Gefühle › Mir geht es, Wie es mir geht |
+| Gefühle | froh, traurig, wütend, einsam, freue mich, vermisse, Ärger | Befinden & Gefühle |
+| Angst und schwere Gedanken | Angst vor …, Sorgen, Gedanken an den Tod | Befinden & Gefühle › Angst & Sorgen |
+| Nähe | Hand halten, in den Arm nehmen, bleib bei mir, allein sein | Befinden & Gefühle › Nähe & Gesellschaft |
+| Ruhe und Schlaf | schlafen, nicht schlafen können, wecken, abends, nachts, morgens | Befinden & Gefühle › Ruhe & Schlaf |
+| Begrüßen | Hallo, Guten Morgen, Tschüss, Gute Nacht, komm gut heim | Plaudern › Hallo & Tschüss |
+| Plaudern | wie geht es, wie war …, Neues, Alltag, Wetter, Humor, zuhören | Plaudern |
+| Meinung, Rat, Selbstbestimmung | gut finden, anderer Meinung, an deiner Stelle, selbst entscheiden | Plaudern › Meine Meinung |
+| Mitfühlen | mitfreuen, loben, trösten, danken, verzeihen | Plaudern › Mitfreuen & loben, Trösten & Sorgen, Danke & Verzeihung |
+| Fremde | Sie-Form, sich vorstellen, Geduld | Plaudern › Mit Fremden |
+| Ernste Gespräche | über Wichtiges reden, Abschied, Wünsche | Plaudern › Ernste Gespräche |
+| Familie, Freunde | Personenseite, wie geht es, wann kommt, anrufen, grüßen, vermissen | Familie & Freunde |
+| Besuch | schön, dass du da bist, bleib noch, bewirten, gemeinsam essen | Familie & Freunde › Besuch |
+| Telefon und Nachrichten | anrufen, Videoanruf, Nachricht schreiben, Karten | Familie & Freunde › Telefon & Nachrichten |
+| Kinder und Enkel | Schule, spielen, malen, „das Tablet spricht für mich“ | Familie & Freunde › Kinder & Enkel |
+| Anlässe | Geburtstag, Feiertage, Geschenke, Trauer | Familie & Freunde › Anlässe & Feste |
+| Haustiere | füttern, streicheln, Tierarzt | Familie & Freunde (Personenseite der Tiere, › Haustiere) |
+| Spielen | ich bin dran, Karten halten, würfeln, Brett, Quiz, Regeln, Punkte, Revanche | Spielen |
+| Fernsehen, Musik, Lesen | an/aus, lauter, Sendung, Lieblingsmusik, vorlesen | Freizeit › Fernsehen, Musik & Radio, Lesen & Vorlesen |
+| Draußen und unterwegs | spazieren, Garten, im Rollstuhl, im Auto, Ausflug, Café | Freizeit › Nach draußen, Ausflug & Café |
+| Erinnerungen | Fotos, Kindheit, Arbeit, Reisen, erzählen | Freizeit › Fotos, Erinnerungen |
+| Interessen | Nachrichten, Sport, Garten, Kochen, Glaube, Technik | Freizeit › Interessen |
+| Zeit und Termine | Uhrzeit, Tag, was steht an, erinnern, Termin machen | Alltag & Termine (erste Ebene, › Zeit & Datum, Termine) |
+| Pflegedienst | wann kommt, Übergabe, Bescheid sagen | Alltag & Termine › Pflegedienst |
+| Haushalt, Einkauf | Wäsche, putzen, Blumen, Müll, Einkaufszettel | Alltag & Termine › Haushalt, Einkaufen |
+| Post und Geld | Post vorlesen, Papierkram, Überweisung, Geld | Alltag & Termine › Post & Geld |
+| Haustür und Haus | es klingelt, Fremde an der Tür, etwas kaputt, Handwerker, Gefahr im Haus | Alltag & Termine › Haustür & Handwerker |
 
 ## 4. Startseite
 
-Acht Themen, ausschließlich Themenkacheln. Reihenfolge von oben links nach unten rechts:
+Elf Themen, ausschließlich Themenkacheln. Reihenfolge von oben links nach unten rechts, bei 4×2:
 
 ```
+Seite 1
 ┌──────────────────┬──────────────────┬──────────────────┬──────────────────┐
-│  Kurz gesagt     │  Hilfe & Pflege  │  Schmerzen &     │  Essen & Trinken │
-│                  │                  │  Beschwerden     │                  │
+│  Kurz gesagt     │  Gesprächshilfe  │  Hilfe & Pflege  │  Schmerzen &     │
+│                  │                  │                  │  Gesundheit      │
 ├──────────────────┼──────────────────┼──────────────────┼──────────────────┤
-│  Befinden &      │  Gespräch &      │  Familie &       │  Freizeit        │
-│  Gefühle         │  Fragen          │  Menschen        │                  │
+│  Essen & Trinken │  Befinden &      │  Plaudern        │  Familie &       │
+│                  │  Gefühle         │                  │  Freunde         │
 └──────────────────┴──────────────────┴──────────────────┴──────────────────┘
+Seite 2
+┌──────────────────┬──────────────────┬──────────────────┐
+│  Spielen         │  Freizeit        │  Alltag &        │
+│                  │                  │  Termine         │
+└──────────────────┴──────────────────┴──────────────────┘
 ```
 
-| Nr. | Thema | Emoji | Farbe (Vorschlag) | Inhalt in Kürze |
+| Nr. | Thema | Emoji | Farbe | Inhalt in Kürze |
 |---|---|---|---|---|
-| 1 | Kurz gesagt | 💬 | Grau-Blau | Antworten, Höflichkeit, Gesprächshilfe |
-| 2 | Hilfe & Pflege | 🤲 | Blau | Toilette, Lage, Temperatur, Pflege, Dinge, Zimmer |
-| 3 | Schmerzen & Beschwerden | 🤕 | Orange (Rot bleibt dem Notfall vorbehalten) | Schmerzort, Stärke, Beschwerden, Arzt |
-| 4 | Essen & Trinken | 🍽️ | Grün | Durst, Hunger, Getränke, Essen, beim Essen |
-| 5 | Befinden & Gefühle | 🙂 | Gelb | Mir geht es, Ich bin, Gefühle, Ruhe & Schlaf |
-| 6 | Gespräch & Fragen | 🗨️ | Violett | Begrüßen, Plaudern, Fragen, Zeit, Meinung, Anlässe |
-| 7 | Familie & Menschen | 👨‍👩‍👧 | Rosa | Wie geht es …, anrufen, grüßen, Besuch |
-| 8 | Freizeit | 📺 | Türkis | Fernsehen, Musik, Lesen, draußen, Spiele, Fotos |
+| 1 | Kurz gesagt | 💬 | `#607D8B` Grau-Blau | Antworten, Höflichkeit, Ausrufe |
+| 2 | Gesprächshilfe | 🗣️ | `#00ACC1` Cyan | Rederecht, klären, raten lassen, die eigene Lage, das Tablet |
+| 3 | Hilfe & Pflege | 🤲 | `#1E88E5` Blau | Toilette, Lage, Pflege, Waschen, Anziehen, Dinge, Zimmer, Hilfsmittel |
+| 4 | Schmerzen & Gesundheit | 🤕 | `#FB8C00` Orange (Rot bleibt dem Notfall vorbehalten) | Schmerzen, Warnzeichen, Beschwerden, Medikamente, Arzt, Klinik, Unfall |
+| 5 | Essen & Trinken | 🍽️ | `#43A047` Grün | Durst, Hunger, Getränke, Mahlzeiten, beim Essen, Geschmack |
+| 6 | Befinden & Gefühle | 🙂 | `#F9A825` Gelb | Mir geht es, Ich bin, Angst, Ärger, Nähe, Ruhe & Schlaf |
+| 7 | Plaudern | ☕ | `#8E24AA` Violett | Begrüßen, Fragen, Meinung, mitfühlen, Alltag, Wetter, Humor, Fremde |
+| 8 | Familie & Freunde | 👨‍👩‍👧 | `#D81B60` Rosa | Personenseiten, Besuch, Telefon, Kinder, Anlässe, Haustiere |
+| 9 | Spielen | 🎲 | `#3949AB` Indigo | dran sein, Hilfe beim Spielen, Karten, Würfel, Quiz, Regeln, Punkte |
+| 10 | Freizeit | 📺 | `#00897B` Türkis | Fernsehen, Musik, Lesen, draußen, Fotos, Erinnerungen, Interessen |
+| 11 | Alltag & Termine | 🗓️ | `#6D4C41` Braun | Uhrzeit, Termine, Pflegedienst, Haushalt, Einkauf, Post, Haustür |
 
-- Bei 3×2 liegen *Familie & Menschen* und *Freizeit* auf Seite 2. Die Reihenfolge lässt sich im Admin-Modus ändern.
+**Warum elf Themen** (statt acht wie im ersten Entwurf):
+
+- **Gesprächshilfe** ist ein eigenes Thema, weil man sie in jedem Gespräch braucht. Bei Sprachausgabe hält
+  „Bitte warte, ich tippe noch.“ das Gespräch offen. Bisher lag sie eine Ebene tief unter *Kurz gesagt*.
+- **Plaudern** und **Familie & Freunde** sind getrennt. Plaudern sammelt die Gesprächsformen: begrüßen, fragen,
+  Meinung sagen, mitfühlen, vom Tag erzählen, Wetter, Humor. Familie & Freunde ordnet nach Menschen.
+  Das soziale Gespräch ist der größte Zuwachs der Überarbeitung.
+- **Spielen** ist ein eigenes Thema. Beim Spielen fallen dieselben kurzen Sätze in schneller Folge, dazu kommen die
+  Bitten um Hilfe beim Halten, Ziehen und Würfeln. Unter *Freizeit* lägen sie einen Klick tiefer.
+- **Alltag & Termine** bündelt das Organisatorische: Uhrzeit, Termine, Pflegedienst, Haushalt, Post, Haustür.
+  Es war bisher auf *Gespräch & Fragen* verteilt.
+- **Schmerzen & Gesundheit** (vorher *Schmerzen & Beschwerden*) umfasst jetzt auch Arzt, Praxis, Krankenhaus,
+  Therapie und Unfall.
+
+**Reihenfolge**
+
+- Seite 1 beginnt mit den Antworten und der Gesprächshilfe, die in jedem Gespräch vorkommen.
+- Danach folgen die Anliegen, die nicht warten können: Pflege, Gesundheit, Essen.
+- Den Abschluss von Seite 1 bilden Befinden und die sozialen Themen.
+- *Spielen*, *Freizeit* und *Alltag & Termine* liegen bei 4×2 auf Seite 2, bei 3×2 kommen *Plaudern* und
+  *Familie & Freunde* dazu.
+- Ob die Reihenfolge stimmt, wird mit der Person geprüft. Im Admin-Modus lässt sie sich ändern.
+
+Weitere Hinweise zur Startseite:
+
 - Unterkacheln tragen die Farbe ihres Themas (im Paket ausdrücklich gesetzt). Die Farbe erscheint als Rand oder
-  Streifen auf einer hellen Kachel (ADR 0020). Die endgültigen Farbwerte werden im Prototyp festgelegt.
-- Warum Themen und nicht Satzanfänge („Ich möchte …“, „Ich habe …“) auf der Startseite: siehe ADR 0015.
+  Streifen auf einer hellen Kachel (ADR 0020). Die Farbwerte sind Vorschläge und werden im Prototyp festgelegt.
+- Warum Themen und nicht Satzanfänge („Ich möchte …“, „Ich habe …“) auf der Startseite stehen, begründet ADR 0015.
 
-**Beispiel für einen Ablauf:** Die Person tippt *Essen & Trinken* (nichts wird gesprochen, die Kopfleiste zeigt das
-Thema zur Orientierung), dann „Kaffee“ (gesprochen: „Kaffee“), dann „mit Milch“ (gesprochen: „Kaffee mit Milch, bitte.“).
+**Beispiel für einen Ablauf**
+
+1. Die Person tippt *Essen & Trinken*. Nichts wird gesprochen, die Kopfleiste zeigt das Thema zur Orientierung.
+2. Sie tippt „Kaffee“. Gesprochen wird „Kaffee“.
+3. Sie tippt „mit Milch“. Gesprochen wird „Kaffee mit Milch, bitte.“
+
 Danach kehrt die App zur Startseite zurück.
 
-## 5. Die Themen im Detail
+## 5. Die Themen im Überblick
+
+Der Standard umfasst rund 5000 Kacheln und gut 4500 verschiedene Sätze. Die vollständige Fassung ist die YAML-Datei.
+Hier steht je Thema die erste Ebene. Bei Themenkacheln stehen in Klammern die Zahl der Kacheln darunter und ihre
+Unterthemen.
 
 **Notation**
 
 ```
 Name [T]            Themenkachel (speak: false): öffnet die nächste Ebene, wird nicht gesprochen
-Satzanfang …        öffnet Ergänzungen, ist Teil des Satzes ("…" zeigt die App automatisch, ADR 0018)
+Satzanfang          öffnet Ergänzungen, ist Teil des Satzes ("…" zeigt die App automatisch, ADR 0018)
 Aussage.            Ende des Pfads: der Satz aus allen Bausteinen wird gesprochen
 Label → „Text“      Kachel zeigt „Label“, gesprochen wird „Text“ (label und text verschieden)
-Label ⇒ „Satz.“     gesprochen wird nur dieser ganze Satz, der Pfad davor entfällt (Feld sentence)
 {name} {dative} {accusative}
                     Personen-Platzhalter: an dieser Stelle erscheint je Person eine Kachel (ADR 0016)
-[nur Menschen]      Kachel erscheint nur für Menschen (only: humans), entsprechend [nur Tiere] (only: animals)
 -- Seite 2 --       ab hier nächste Seite (bei 4×2, also 8 Kacheln pro Seite)
 ```
 
 Seitenumbrüche sind **ohne Personen** gezählt. Jede Person verschiebt die Kacheln hinter ihrem Platzhalter um einen
-Platz. Mit den zwölf Standardpersonen (5.9) kommen an jedem Platzhalter 12 Kacheln dazu, bei [nur Menschen] 10.
-
-Emojis sind Vorschläge für die ersten beiden Ebenen und werden beim Anlegen gegen OpenMoji geprüft
-([ADR 0008](adr/0008-openmoji-als-emoji-grafiken.md)). Tiefere Ebenen bekommen ihre Motive erst im Paket.
+Platz. Mit den zwölf Standardpersonen (5.12) kommen an jedem Platzhalter 12 Kacheln dazu, bei `only: humans` 10.
 
 ### 5.1 Kurz gesagt 💬
 
-Das häufigste Thema im Gespräch. Ja und Nein liegen im Panel. Hier stehen die Antworten dazwischen und die Hilfen,
-die ein Gespräch mit Sprachausgabe flüssiger machen.
+Antworten zwischen Ja und Nein (die im Panel liegen), Höflichkeit und Ausrufe. Seltene Antworten und Ausrufe stehen
+gesammelt auf Seite 3.
 
 ```
-Kurz gesagt [T]
-   ⏳ Moment, bitte.
    🙏 Danke.
-   🤷 Ich weiß nicht.
+   🤷 Ich weiß es nicht.
    🤔 Vielleicht.
    👍 Genau.
-   🔁 Sag das bitte noch einmal.
-   ↩️ Falsch gedrückt, Entschuldigung.
-   🗣️ Gesprächshilfe [T]
-      Ich möchte etwas sagen.
-      Warte, ich bin noch nicht fertig.
-      Lass mir bitte Zeit.
-      Frag mich bitte mit Ja oder Nein.
-      Das meine ich nicht.
-      Fast richtig.
-      Ich zeige es dir.
-      Ich verstehe alles → „Ich verstehe alles, ich kann nur schwer sprechen.“
-      -- Seite 2 --
-      Ich habe dich nicht verstanden.
-      Bitte sprich lauter.
-      Bitte sprich langsamer.
-      Es geht um etwas anderes.
-      Lass uns über etwas anderes reden.
-      Rate mal.
-      Es ist wichtig.
-      Es ist nicht so wichtig.
+   😮 Wirklich?
+   🤩 Toll!
+   😱 Oh nein!
+   😕 Schade.
    -- Seite 2 --
-   Ja, bitte.
-   Nein, danke.
-   Gern.
-   Es ist dringend!
-   So ist es gut.
-   Entschuldigung.
-   In Ordnung.
-   Später.
+   😂 Haha! → „Haha, das ist lustig!“
+   ✔️ Stimmt.
+   🤏 Fast.
+   💡 Ach so.
+   🙇 Entschuldigung.
+   👌 So ist es gut.
+   🆗 In Ordnung.
+   😊 Gern.
    -- Seite 3 --
-   Jetzt nicht.
-   Das stimmt nicht.
-   Wirklich?
-   Ach so.
-   Toll!
-   Schade.
-   Oh nein!
-   Das ist lustig!
+   ✅ Ja, bitte → „Ja, bitte.“
+   🚫 Nein, danke.
+   🕐 Später.
+   ⛔ Jetzt nicht.
+   🚨 Es ist dringend!
+   🗨️ Weitere Antworten [T]  (23 Kacheln)
+   😲 Ausrufe [T]  (23 Kacheln)
 ```
 
-### 5.2 Hilfe & Pflege 🤲
+### 5.2 Gesprächshilfe 🗣️
 
-Alles, wobei das Gegenüber anpacken soll. Die zwei dringendsten Anliegen (Toilette, Hilfe) und die Temperatur stehen
-direkt auf Seite 1.
+Alles, was ein Gespräch mit Sprachausgabe flüssig hält:
+
+- Zeit zum Tippen, Rederecht, Wiederholen, Missverständnisse klären,
+- dem Gegenüber erklären, wie man mit dem Tablet spricht,
+- Hilfe, wenn das Tablet selbst Probleme macht.
 
 ```
-Hilfe & Pflege [T]
+   ⏳ Bitte warte, ich tippe noch.
+   ☝️ Ich möchte etwas sagen.
+   ✋ Bitte lass mich ausreden.
+   🔁 Bitte sag das noch einmal.
+   🙅 Das meine ich nicht → „Nein, das meine ich nicht.“
+   ↩️ Falsch gedrückt → „Falsch gedrückt, Entschuldigung.“
+   👍👎 Frag mit Ja oder Nein → „Bitte frag mich so, dass ich mit Ja oder Nein antworten kann.“
+   ⌨️ Nicht raten → „Bitte nicht raten, ich tippe es.“
+   -- Seite 2 --
+   🗣️ Bitte sprich
+   👂 Nicht verstanden → „Das habe ich nicht verstanden.“
+   🔀 Falsch verstanden → „Du hast mich falsch verstanden.“
+   🎯 Du bist ganz nah dran.
+   ✅ Genau das meine ich.
+   💭 Ich muss kurz nachdenken.
+   ⏪ Zurück zu vorhin.
+   🔀 Anderes Thema → „Lass uns über etwas anderes reden.“
+   -- Seite 3 --
+   ⏸️ Ich brauche eine Pause.
+   🧠 Ich verstehe alles → „Ich verstehe alles, ich kann nur schlecht sprechen.“
+   ⏳ Rederecht & Zeit [T]  (22 Kacheln)
+   🧩 Klären & raten [T]  (23 Kacheln)
+   👥 Thema & Runde [T]  (22 Kacheln)
+   🧠 Meine Lage erklären [T]  (11 Kacheln)
+   📱 Das Tablet [T]  (20 Kacheln)
+```
+
+### 5.3 Hilfe & Pflege 🤲
+
+Alles, wobei das Gegenüber anpacken soll.
+
+- Seite 1 enthält die dringenden Anliegen: Toilette, Schmerz bei der Pflege, Lage und Temperatur, dazu „Bitte gib mir“.
+  Unter „Bitte gib mir“ stehen die acht häufigsten Dinge direkt, der Rest in Gruppen wie *Bei Tisch*.
+- *Bei der Pflege* beginnt mit Sofortsignalen: Stopp, langsam, warte, Pause, weiter, so ist es gut.
+
+```
    🚽 Ich muss auf die Toilette.
-   🙋 Kannst du mir bitte helfen?
+   🛑 Stopp, das tut weh.
+   🪑 Ich sitze nicht gut.
+   🤲 Bitte gib mir
    🥶 Mir ist kalt.
    🥵 Mir ist zu warm.
-   🛋️ Liegen & Sitzen [T]
-      Ich möchte …
-         aufstehen, bitte.
-         mich hinsetzen, bitte.
-         mich hinlegen, bitte.
-         aufrecht sitzen, bitte.
-         ins Bett, bitte.
-         in den Sessel, bitte.
-         an den Tisch, bitte.
-         mich etwas bewegen, bitte.
-         -- Seite 2 --
-         in den Rollstuhl, bitte.
-         ans Fenster, bitte.
-         ein paar Schritte gehen, bitte.
-         die Beine hochlegen, bitte.
-      Ich sitze unbequem.
-      Ich liege unbequem.
-      Etwas drückt.
-      Bitte dreh mich …
-         auf die linke Seite.
-         auf die rechte Seite.
-         auf den Rücken.
-      Ich bin heruntergerutscht.
-      Bitte rück das Kissen zurecht.
-      Das Kopfteil …
-         höher, bitte.
-         tiefer, bitte.
-      -- Seite 2 --
-      Das Bett …
-         höher, bitte.
-         tiefer, bitte.
-      Bitte deck mich zu.
-      Bitte deck mich auf.
-      So ist es gut.
-   👓 Bitte gib mir …
-      meine Brille.
-      ein Taschentuch.
-      etwas zu trinken.
-      das Telefon.
-      die Fernbedienung.
-      die Decke.
-      das Kissen.
-      die Zeitung.
-      -- Seite 2 --
-      mein Buch.
-      meine Tasche.
-      mein Hörgerät.
-      einen Kamm.
-      die Creme.
-      meine Uhr.
-      meine Jacke.
-      das da, ich zeige es dir.
-   💡 Zimmer & Licht [T]
-      Das Licht an, bitte.
-      Das Licht aus, bitte.
-      Das Fenster …
-         auf, bitte.
-         zu, bitte.
-         kippen, bitte.
-      Die Heizung …
-         an, bitte.
-         aus, bitte.
-         wärmer, bitte.
-         kälter, bitte.
-      Den Vorhang …
-         auf, bitte.
-         zu, bitte.
-      Die Tür …
-         auf, bitte.
-         zu, bitte.
-         einen Spalt offen, bitte.
-      Das Tablet …
-         näher, bitte.
-         weiter weg, bitte.
-         lauter, bitte.
-         leiser, bitte.
-         aufladen, bitte.
-      Es ist zu hell.
-      -- Seite 2 --
-      Den Fernseher …
-         an, bitte.
-         aus, bitte.
-         lauter, bitte.
-         leiser, bitte.
-      Die Rollläden …
-         hoch, bitte.
-         runter, bitte.
-      Das Licht …
-         heller, bitte.
-         dunkler, bitte.
-      Es ist zu dunkel.
-      Es ist zu laut.
-      Es zieht.
-      Mir ist etwas heruntergefallen.
-   🧼 Körperpflege [T]
-      Ich möchte …
-         mich waschen, bitte.
-         duschen, bitte.
-         baden, bitte.
-         mir die Zähne putzen, bitte.
-         mich frisch machen, bitte.
-         mich umziehen, bitte.
-         mich eincremen, bitte.
-         mich rasieren, bitte.
-      Kannst du mir bitte …
-         die Nase putzen?
-         den Mund abwischen?
-         die Haare kämmen?
-         die Brille putzen?
-         beim Anziehen helfen?
-         die Lippen eincremen?
-         die Nägel schneiden?
-         die Zähne putzen?
-      Bitte zieh mir …
-         eine Jacke an.
-         Socken an.
-         die Schuhe an.
-         die Schuhe aus.
-         etwas Warmes an.
-         die Jacke aus.
-      Toilette [T]
-         Ich muss auf die Toilette.
-         Es ist dringend.
-         Ich bin fertig.
-         Ich brauche Hilfe auf der Toilette.
-         Bitte lass mich kurz allein.
-         Bitte mach die Tür zu.
-         Ich brauche frische Wäsche.
-         Mir ist ein Missgeschick passiert.
-      Das Wasser ist …
-         zu heiß.
-         zu kalt.
-         gut so.
-      Ich möchte das selbst machen.
-      Bitte vorsichtig.
-      Das tut weh.
-      -- Seite 2 --
-      Das kratzt.
-      Das ist zu eng.
-      So ist es gut.
+   🛏️ Ich liege nicht gut.
+   🙋 Kannst du mir bitte helfen?
    -- Seite 2 --
-   Ich hätte gern …
-      eine Decke, bitte.
-      eine Jacke, bitte.
-      warme Socken, bitte.
-      eine Wärmflasche, bitte.
-      einen Schal, bitte.
-      etwas Leichteres zum Anziehen, bitte.
-   Bitte hol …
-      {accusative}.                      [nur Menschen]
-      jemanden.
-   Bitte bleib kurz bei mir.
-   Bitte lass mich kurz allein.
-   Mir ist etwas heruntergefallen.
-   So ist es gut.
+   🚻 Toilette [T]  (53 Kacheln: Auf der Toilette, Missgeschick, Intimpflege & Katheter)
+   🛋️ Liegen & Sitzen [T]  (57 Kacheln: Etwas drückt)
+   🧍 Aufstehen & Umsetzen [T]  (60 Kacheln)
+   🧑‍⚕️ Bei der Pflege [T]  (44 Kacheln: Würde & Intimsphäre)
+   🧼 Waschen [T]  (61 Kacheln: Zähne & Mund, Nägel & Rasur)
+   👕 Anziehen [T]  (54 Kacheln)
+   💡 Zimmer & Licht [T]  (53 Kacheln)
+   👓 Hilfsmittel [T]  (56 Kacheln: Brille, Hörgerät, Zahnprothese, Rollstuhl & Rollator, Bett & Schiene)
+   -- Seite 3 --
+   🔍 Suchen & Aufräumen [T]  (52 Kacheln)
+   🫳 Kleine Pannen [T]  (22 Kacheln)
+   🙋 Bitte hol
+   🤝 Bitte bleib kurz bei mir.
+   🚪 Bitte lass mich kurz allein.
+   🐢 Bitte langsam.
+   👌 So ist es gut.
 ```
 
-### 5.3 Schmerzen & Beschwerden 🤕
+### 5.4 Schmerzen & Gesundheit 🤕
 
-Getrennt von *Hilfe & Pflege*, damit Schmerzen immer in 3 Klicks benannt sind. Der Notfall-Button im Panel bleibt
-der schnellste Weg in einer akuten Lage. Hier geht es ums **Beschreiben**.
+Schmerzen werden in zwei kurzen Äußerungen beschrieben:
+
+1. Zuerst die Stelle mit Seite: „Ich habe Schmerzen“ → „im Knie“ → „links.“
+2. Dann die Stärke: „Die Schmerzen sind“ → „stark.“. Die Zahl von 0 bis 10 steht eine Ebene tiefer.
+
+Weitere Inhalte:
+
+- *Warnzeichen* stehen auf Seite 1 und beginnen mit der Zeitangabe („Es hat vor wenigen Minuten angefangen.“),
+  weil sie für den Rettungsdienst zählt.
+- Die Situationen mit Fachleuten (*Arzt kommt*, *Therapie*, *Praxis & Termine*, *Krankenhaus*) sind in Sie-Form.
+- *Krankenhaus* beginnt mit den Sätzen, die das Personal über das Tablet aufklären.
+- Unter „Bitte ruf“ stehen Hausarztpraxis, Pflegedienst, Bereitschaftsdienst und Rettungsdienst vor den Personen.
 
 ```
-Schmerzen & Beschwerden [T]
-   🤕 Ich habe Schmerzen …
-      im Kopf.
-      im Bauch.
-      im Rücken.
-      in der Brust.
-      im Bein …
-         links.
-         rechts.
-         links und rechts.
-      im Arm …
-         links.
-         rechts.
-         links und rechts.
-      im Nacken.
-      hier, ich zeige es dir.
-      -- Seite 2 --
-      in der Hüfte …              (links. / rechts. / links und rechts.)
-      im Knie …                   (dto.)
-      im Fuß …                    (dto.)
-      in der Hand …               (dto.)
-      in der Schulter …           (dto.)
-      im Hals.
-      im Mund.
-      beim Schlucken.
-      -- Seite 3 --
-      beim Atmen.
-      an den Zähnen.
-      in den Augen.
-      in den Ohren.
-      beim Liegen.
-      beim Sitzen.
-      beim Bewegen.
-      überall.
-   📊 Die Schmerzen sind …
-      leicht.
-      stark.
-      sehr stark.
-      besser.
-      schlimmer.
-      wieder da.
-      weg.
-      bei …
-         eins von zehn.
-         zwei von zehn.
-         … (bis)
-         zehn von zehn.
-      -- Seite 2 --
-      stechend.
-      drückend.
-      brennend.
-      ziehend.
-      pochend.
-      dumpf.
-      wie vorhin.
-      kaum auszuhalten.
+   🤕 Ich habe Schmerzen
+   📊 Die Schmerzen sind
    🤢 Mir ist übel.
-   😵 Mir ist schwindelig.
    😮‍💨 Ich bekomme schlecht Luft.
-   🤮 Ich muss mich übergeben.
-   🩹 Weitere Beschwerden [T]
-      Ich habe Husten.
-      Ich habe mich verschluckt.
-      Ich kann schlecht schlucken.
-      Ich fühle mich schwach.
-      Ich habe Druck auf der Brust.
-      Ich habe Herzklopfen.
-      Ich habe einen Krampf.
-      Mein Mund ist trocken.
-      -- Seite 2 --
-      Ich glaube, ich habe Fieber.
-      Ich habe Durchfall.
-      Ich habe Verstopfung.
-      Ich sehe schlecht.
-      Ich höre schlecht.
-      Meine Augen brennen.
-      Ich habe mich gestoßen.
-      Ich bin gestürzt.
-      -- Seite 3 --
-      Es juckt …
-         am Rücken.
-         am Kopf.
-         an den Armen.
-         an den Beinen.
-         am Bauch.
-         im Gesicht.
-         überall.
-      Etwas drückt.
-   💊 Arzt & Medikamente [T]
-      Ich brauche meine Medikamente.
-      Habe ich meine Medikamente schon genommen?
-      Ich brauche ein Schmerzmittel.
-      Ich kann die Tablette nicht schlucken.
-      Bitte ruf …
-         den Arzt an.
-         den Pflegedienst an.
-         den Notarzt!
-         {accusative} an.                [nur Menschen]
-         die Familie an.
-      Wann kommt der Arzt?
-      Was hat der Arzt gesagt?
-      Bitte erklär mir das.
-      -- Seite 2 --
-      Ich möchte zum Arzt.
-      Muss ich heute zum Arzt?
+   😵‍💫 Mir ist schwindelig.
+   ⚠️ Warnzeichen [T]  (28 Kacheln)
+   💊 Schmerzmittel → „Ich brauche ein Schmerzmittel.“
+   🥣 Schnell eine Schüssel → „Ich brauche schnell eine Schüssel.“
    -- Seite 2 --
-   Es geht schon besser.
-   Ich fühle mich krank.
+   😵 Ich habe mich verschluckt.
+   🤒 Vielleicht Fieber → „Ich glaube, ich habe Fieber.“
+   🤒 Ich fühle mich krank.
+   📈 Es geht schon besser.
+   🩹 Mehr zu Schmerzen [T]  (111 Kacheln: Was hilft)
+   🩺 Beschwerden [T]  (227 Kacheln: Allgemein & Fieber, Kopf, Augen, Ohren, Mund & Hals, Atmung, Herz & Kreislauf, Magen & Darm, Blase, Haut, Muskeln & Nerven, Schwindel)
+   💊 Medikamente [T]  (146 Kacheln: Beim Einnehmen, Schlucken, Wirkung, Bei Bedarf, Salben & Spritzen, Rezept & Vorrat)
+   🩺 Werte & Wunden [T]  (37 Kacheln: Wunde & Verband)
+   -- Seite 3 --
+   🩺 Arzt kommt [T]  (120 Kacheln: Fragen an die Praxis, Antworten)
+   🤸 Therapie [T]  (45 Kacheln: Über die Übungen)
+   🏥 Praxis & Termine [T]  (79 Kacheln: In der Praxis, Untersuchung)
+   🏥 Krankenhaus [T]  (66 Kacheln: Auf Station, Nachts, Eingriff, Entlassung)
+   🤕 Unfall [T]  (103 Kacheln: Sturz, Verschluckt, Wunde & Blutung, Danach)
+   ⚖️ Mitbestimmen [T]  (48 Kacheln: Begleitung & Familie, Würde, Beschwerde & Schutz)
+   📞 Bitte ruf
 ```
 
-### 5.4 Essen & Trinken 🍽️
+### 5.5 Essen & Trinken 🍽️
 
-Durst und Hunger sind Aussagen (2 Klicks). Die häufigsten Getränke sind Ding-Kacheln mit Ergänzungen.
-„Ich habe Lust auf …“ deckt Essenswünsche ab, ohne Mahlzeiten nachzubilden.
+Durst und Hunger, die Standardgetränke und die häufigsten Bitten bei Tisch stehen auf Seite 1.
+
+- Kaffee und Tee sind Ding-Kacheln mit Ergänzungen.
+- Getränke, Brot und Obst stehen gesammelt in Themen.
+- Neu sind *Beim Trinken*, *Mahlzeiten* (mit „Bitte koch heute“), *Wie schmeckt es?* und *Appetit & Gewicht*.
 
 ```
-Essen & Trinken [T]
    🥤 Ich habe Durst.
    🍽️ Ich habe Hunger.
    💧 Ein Glas Wasser, bitte.
-   ☕ Kaffee …
-      bitte.
-      wie immer, bitte.
-      mit Milch, bitte.
-      mit Milch und Zucker, bitte.
-      mit Zucker, bitte.
-      schwarz, bitte.
-      koffeinfrei, bitte.
-      nur eine halbe Tasse, bitte.
-   🍵 Tee …
-      bitte.
-      wie immer, bitte.
-      mit Zitrone, bitte.
-      mit Honig, bitte.
-      mit Zucker, bitte.
-      mit Milch, bitte.
-      Pfefferminz ⇒ „Einen Pfefferminztee, bitte.“
-      Kamille ⇒ „Einen Kamillentee, bitte.“
-      -- Seite 2 --
-      Früchte ⇒ „Einen Früchtetee, bitte.“
-      Kräuter ⇒ „Einen Kräutertee, bitte.“
-      Schwarz ⇒ „Einen schwarzen Tee, bitte.“
-      Grün ⇒ „Einen grünen Tee, bitte.“
-   🧃 Andere Getränke [T]
-      Sprudelwasser, bitte.
-      Stilles Wasser, bitte.
-      Apfelsaft, bitte.
-      Orangensaft, bitte.
-      Eine Saftschorle, bitte.
-      Milch, bitte.
-      Kakao, bitte.
-      Eine warme Brühe, bitte.
-      -- Seite 2 --
-      Ein Bier, bitte.
-      Ein alkoholfreies Bier, bitte.
-      Ein Glas Wein, bitte.
-      Eine Limonade, bitte.
-      Etwas Warmes zu trinken, bitte.
-      Etwas Kaltes zu trinken, bitte.
-      Bitte nachschenken.
-      Ich möchte etwas anderes trinken, bitte.
-   😋 Ich habe Lust auf …
-      ein Brot.
-      eine Suppe.
-      Obst.
-      etwas Süßes.
-      Kuchen.
-      etwas Warmes.
-      etwas Herzhaftes.
-      einen Joghurt.
-      -- Seite 2 --
-      Kartoffeln.
-      Nudeln.
-      Reis.
-      Gemüse.
-      Salat.
-      Fisch.
-      Fleisch.
-      ein Ei.
-      -- Seite 3 --
-      Pfannkuchen.
-      Eintopf.
-      Pudding.
-      Eis.
-      Schokolade.
-      Kekse.
-      ein Brötchen.
-      etwas anderes.
-   🍴 Beim Essen [T]
-      Das schmeckt gut.
-      Das schmeckt mir nicht.
-      Mehr, bitte.
-      Nur ein bisschen, bitte.
-      Ich bin satt.
-      Es ist zu heiß.
-      Bitte kleiner schneiden.
-      Bitte hilf mir beim Essen.
-      -- Seite 2 --
-      Ich brauche …
-         einen Löffel, bitte.
-         eine Gabel, bitte.
-         ein Messer, bitte.
-         eine Serviette, bitte.
-         einen Strohhalm, bitte.
-         einen anderen Becher, bitte.
-         Salz, bitte.
-         Zucker, bitte.
-      Es ist kalt geworden.
-      Es ist zu salzig.
-      Es ist zu scharf.
-      Langsamer, bitte.
-      Ich mache eine Pause.
-      Ich habe mich verschluckt.
-      Du kannst abräumen.
+   ☕ Kaffee
+   🍵 Tee
+   🔪 Bitte schneid es mir klein.
+   ➕ Mehr, bitte.
+   🧃 Andere Getränke [T]  (17 Kacheln)
    -- Seite 2 --
-   🥐 Frühstück & Brot [T]
-      Ein Brot …
-         wie immer, bitte.
-         mit Butter, bitte.
-         mit Käse, bitte.
-         mit Wurst, bitte.
-         mit Marmelade, bitte.
-         mit Honig, bitte.
-         mit Frischkäse, bitte.
-         mit Schinken, bitte.
-         -- Seite 2 --
-         mit Quark, bitte.
-         mit Tomate, bitte.
-         mit Ei, bitte.
-         mit Nussnougatcreme, bitte.
-         ohne Rinde, bitte.
-      Ein Brötchen …              (gleiche Ergänzungen wie „Ein Brot“)
-      Ein Ei …
-         weich gekocht, bitte.
-         hart gekocht, bitte.
-         als Rührei, bitte.
-         als Spiegelei, bitte.
-      Müsli, bitte.
-      Einen Joghurt, bitte.
-      Haferbrei, bitte.
-      Ein Croissant, bitte.
-   🍎 Obst & Süßes [T]
-      Einen Apfel, bitte.
-      Eine Banane, bitte.
-      Weintrauben, bitte.
-      Erdbeeren, bitte.
-      Ein Stück Kuchen, bitte.
-      Kekse, bitte.
-      Schokolade, bitte.
-      Ein Eis, bitte.
-      -- Seite 2 --
-      Eine Birne, bitte.
-      Eine Mandarine, bitte.
-      Kompott, bitte.
-      Pudding, bitte.
-   Was gibt es zu essen?
-   Wann gibt es Essen?
-   Ich habe keinen Appetit.
-   Ich bin satt.
-   Das war lecker.
-   Guten Appetit!
+   🥤 Beim Trinken [T]  (15 Kacheln)
+   🍴 Beim Essen [T]  (30 Kacheln)
+   😋 Ich habe Lust auf
+   🥐 Frühstück & Brot [T]  (39 Kacheln)
+   🍎 Obst & Süßes [T]  (16 Kacheln)
+   🕛 Mahlzeiten [T]  (23 Kacheln)
+   😋 Wie schmeckt es? [T]  (30 Kacheln)
+   ⚖️ Appetit & Gewicht [T]  (12 Kacheln)
+   -- Seite 3 --
+   🍲 Was gibt es zu essen?
+   🕛 Wann gibt es Essen?
+   🙅 Ich habe keinen Appetit.
+   😌 Ich bin satt.
+   😋 Das war lecker.
+   🍽️ Guten Appetit!
 ```
 
-### 5.5 Befinden & Gefühle 🙂
+### 5.6 Befinden & Gefühle 🙂
 
-Drei natürliche Satzanfänge („Mir geht es“, „Ich bin“, „Ich habe“) decken die meisten Zustände ab. Wer deutsch denkt,
-weiß, ob es „Ich habe Angst“ oder „Ich bin traurig“ heißt.
-
-```
-Befinden & Gefühle [T]
-   🙂 Mir geht es …
-      gut.
-      sehr gut.
-      ganz gut.
-      nicht so gut.
-      schlecht.
-      besser als gestern.
-      schlechter als gestern.
-      wie immer.
-   😌 Ich bin …
-      müde.
-      froh.
-      zufrieden.
-      traurig.
-      wütend.
-      ungeduldig.
-      nervös.
-      erschöpft.
-      -- Seite 2 --
-      einsam.
-      gelangweilt.
-      glücklich.
-      erleichtert.
-      enttäuscht.
-      dankbar.
-      überrascht.
-      verwirrt.
-      -- Seite 3 --
-      gut gelaunt.
-      schlecht gelaunt.
-      aufgeregt.
-      gespannt.
-      stolz.
-      genervt.
-      ruhig.
-      unruhig.
-   😟 Ich habe …
-      Angst.
-      Sorgen.
-      Langeweile.
-      Spaß.
-      Heimweh.
-      gute Laune.
-      schlechte Laune.
-      Sehnsucht.
-   🫶 Ich fühle mich …
-      wohl.
-      nicht wohl.
-      allein.
-      sicher.
-      unsicher.
-      gut aufgehoben.
-      schwach.
-      fit.
-   🥳 Ich freue mich …
-      auf {accusative}.
-      auf den Besuch.
-      über den Besuch.
-      auf das Essen.
-      auf morgen.
-      auf das Wochenende.
-      für dich.
-      darüber.
-      sehr.
-   💭 Ich vermisse …
-      dich.
-      euch.
-      {accusative}.
-      die Familie.
-      meine Freunde.
-      mein Zuhause.
-      die alten Zeiten.
-      die Natur.
-   😴 Ruhe & Schlaf [T]
-      Ich bin müde.
-      Ich möchte schlafen.
-      Ich möchte mich ausruhen.
-      Ich kann nicht schlafen.
-      Bitte weck mich …
-         in einer Stunde.
-         zum Essen.
-         bei Besuch.
-         morgen früh.
-         nachher.
-      Bitte lass das Licht an.
-      Bitte lass die Tür offen.
-      Ich habe gut geschlafen.
-      -- Seite 2 --
-      Ich habe schlecht geschlafen.
-      Ich hatte einen schlechten Traum.
-      Ich möchte meine Ruhe.
-      Es ist zu laut.
-      Gute Nacht.
-   🤗 Über Gefühle reden [T]
-      Ich möchte darüber reden.
-      Ich möchte nicht darüber reden.
-      Bleib bitte bei mir.
-      Ich möchte allein sein.
-      Nimm mich bitte in den Arm.
-      Halt bitte meine Hand.
-      Ich brauche einen Moment.
-      Das tut mir gut.
-      -- Seite 2 --
-      Ich hab dich lieb.
-      Danke, dass du da bist.
-      Mach dir keine Sorgen.
-      Es tut mir leid.
-      Das ist mir peinlich.
-      Sprechen fällt schwer → „Es ärgert mich, dass mir das Sprechen so schwerfällt.“
-      Ich möchte das selbst entscheiden.
-      Ich bin froh, dass es dich gibt.
-   -- Seite 2 --
-   Das macht mir Spaß.
-   Mir ist langweilig.
-```
-
-### 5.6 Gespräch & Fragen 🗨️
-
-Alles, was ein Gespräch ausmacht: begrüßen, plaudern, fragen, meinen, gratulieren.
+Satzanfänge für Zustand und Gefühle stehen auf Seite 1. Gefühle wie Angst, Ärger und Nähe sowie Ruhe und Schlaf mit
+Tageszeiten haben eigene Themen. Unter *Angst & Sorgen* liegt *Schwere Gedanken* (Abschnitt 8).
 
 ```
-Gespräch & Fragen [T]
-   ❓ Wie geht es dir?
-   👋 Hallo & Tschüss [T]
-      Hallo!
-      Guten Morgen!
-      Guten Tag!
-      Guten Abend!
-      Gute Nacht!
-      Schön, dass du da bist.
-      Tschüss!
-      Bis bald!
-      -- Seite 2 --
-      Bis morgen!
-      Komm gut nach Hause.
-      Pass auf dich auf.
-      Schlaf gut.
-      Schönen Tag noch!
-   ☕ Plaudern [T]
-      Was gibt es Neues?
-      Wie war dein Tag?
-      Erzähl mal!
-      Was hast du heute gemacht?
-      Hast du gut geschlafen?
-      Wie ist das Wetter?
-      Schönes Wetter heute!
-      Was machst du am Wochenende?
-      -- Seite 2 --
-      Wie war der Urlaub?
-      Wie läuft es bei der Arbeit?
-      Was gibt es Neues in der Nachbarschaft?
-      Was kommt in den Nachrichten?
-      Möchtest du etwas trinken?
-      Hast du Hunger?
-      Setz dich doch.
-      Mach es dir bequem.
-   🤨 Fragen [T]
-      Was ist los?
-      Was ist passiert?
-      Warum?
-      Wer war das?
-      Was machst du da?
-      Wohin gehen wir?
-      Kannst du mir das erklären?
-      Was meinst du?
-      -- Seite 2 --
-      Stimmt das?
-      Hast du kurz Zeit?
-      Wer ist das?
-      Wie heißt das?
-      Was kostet das?
-      Was soll ich tun?
-      Darf ich mitkommen?
-      Ist alles in Ordnung?
-   🕒 Zeit & Termine [T]
-      Wie spät ist es?
-      Welcher Tag ist heute?
-      Was steht heute an?
-      Wann gibt es Essen?
-      Wann kommst du wieder?
-      Wie lange dauert es noch?
-      Wann ist der nächste Termin?
-      Wann kommt …
-         {name}?
-         die Familie?
-         jemand?
-         Besuch?
-         der Pflegedienst?
-         der Arzt?
-         die Post?
-         das Essen?
-         die Fußpflege?
-      -- Seite 2 --
-      Welches Datum haben wir?
-      Muss ich heute irgendwohin?
-      Bitte denk an …
-         den Termin.
-         den Geburtstag.
-         meine Medikamente.
-         die Einkäufe.
-         die Rechnung.
-      Bitte schreib das auf.
-      Bitte erinnere mich daran.
-   🔍 Wo ist …
-      meine Brille?
-      mein Telefon?
-      die Fernbedienung?
-      meine Tasche?
-      mein Geldbeutel?
-      der Schlüssel?
-      die Zeitung?
-      mein Buch?
-      -- Seite 2 --
-      {name}?
-      mein Hörgerät?
-      die Post?
-      meine Jacke?
-      meine Uhr?
-   💡 Meine Meinung [T]
-      Das finde ich gut.
-      Das gefällt mir.
-      Das gefällt mir nicht.
-      Da hast du recht.
-      Da bin ich anderer Meinung.
-      Das ist eine gute Idee.
-      Ich möchte das selbst entscheiden.
-      Lass mich darüber nachdenken.
-      -- Seite 2 --
-      Das ist mir wichtig.
-      Das ist mir egal.
-      Das finde ich nicht gut.
-      Ich bin einverstanden.
-      Ich habe es mir anders überlegt.
-      Lass uns darüber reden.
-      Das sehe ich auch so.
-      Mach, wie du denkst.
-   🎉 Glückwünsche [T]
-      Alles Gute zum Geburtstag!
-      Herzlichen Glückwunsch!
-      Gute Besserung!
-      Viel Glück!
-      Viel Spaß!
-      Gute Reise!
-      Schönes Wochenende!
-      Ich bin stolz auf dich.
-      -- Seite 2 --
-      Frohe Weihnachten!
-      Frohe Ostern!
-      Ein gutes neues Jahr!
-      Mein herzliches Beileid.
-      Danke für das Geschenk.
-      Das hast du toll gemacht.
-      Zum Wohl!
-      Guten Appetit!
-   -- Seite 2 --
-   🤝 Mit Fremden [T]
-      Guten Tag.
-      Können Sie mir bitte helfen?
-      Ich verstehe alles → „Ich verstehe alles, ich kann nur schwer sprechen.“
-      Sprechen Sie mit mir → „Bitte sprechen Sie mit mir, nicht über mich.“
-      Bitte haben Sie etwas Geduld.
-      Bitte fragen Sie mich mit Ja oder Nein.
-      Wie heißen Sie?
-      Vielen Dank für Ihre Hilfe.
-      -- Seite 2 --
-      Entschuldigen Sie bitte.
-      Das habe ich nicht verstanden.
-      Können Sie das bitte wiederholen?
-      Auf Wiedersehen.
-```
-
-### 5.7 Familie & Menschen 👨‍👩‍👧
-
-Personen werden einmal im Optionsmenü angelegt (ADR 0016) und erscheinen hier auf zwei Wegen:
-
-- **Gesicht zuerst:** Ganz vorn steht je Person eine Kachel mit Foto. Sie öffnet die **Personenseite** mit den
-  üblichen Sätzen über diese Person. Die Seite ist nur einmal angelegt und gilt für alle Personen.
-- **Satz zuerst:** In den Listen wie „Wie geht es …“ oder „Bitte ruf …“ stehen die Personen vorn, die allgemeinen
-  Gruppen direkt dahinter.
-
-Gruppen (Familie, Kinder, Enkel, Freunde, Nachbarn) bleiben feste Kacheln, weil Personeneinträge immer Einzahl sind.
-Mit vielen Personen rücken sie auf spätere Seiten, bleiben aber erreichbar. Ohne angelegte Personen sieht man nur
-die Gruppen.
-
-```
-Familie & Menschen [T]
-   {name} [T]                      je Person eine Kachel mit Foto: die Personenseite
-      Wie geht es {dative}?
-      Wann kommt {name}?
-      Bitte ruf {accusative} an.          [nur Menschen]
-      Grüß {accusative} bitte von mir.
-      Ich vermisse {accusative}.
-      Hat {name} angerufen?         [nur Menschen]
-      Erzähl mir von {dative}.
-      Bitte hol {accusative}.             [nur Menschen]
-      -- Seite 2 --
-      Wo ist {name}?
-      Ich möchte {accusative} sehen, bitte.
-      Ich freue mich auf {accusative}.
-      Zeig mir bitte Fotos von {dative}.
-      Ich möchte mit {dative} telefonieren, bitte.     [nur Menschen]
-      Ich möchte mit {dative} spazieren gehen, bitte.
-      Sag {dative} bitte danke von mir.     [nur Menschen]
-      Wann war {name} zuletzt hier? [nur Menschen]
-      -- Seite 3 --
-      Ich möchte {accusative} streicheln, bitte. [nur Tiere]
-      Hat {name} schon Futter bekommen?       [nur Tiere]
-      Bring {accusative} bitte zu mir.    [nur Tiere]
-   💬 Wie geht es …
-      dir?
-      euch?
-      {dative}?
-      der Familie?
-      den Kindern?
-      den Enkeln?
-      den Nachbarn?
-      meinen Freunden?
-      deiner Familie?
-      -- Seite 2 --
-      deinen Eltern?
-      deinem Partner?
-      deiner Partnerin?
-   🚪 Wann kommt …
-      {name}?
-      die Familie?
-      jemand?
-      Besuch?
-      der Pflegedienst?
-      der Arzt?
-      die Post?
-   📞 Bitte ruf …
-      {accusative} an.                   [nur Menschen]
-      die Familie an.
-      die Kinder an.
-      die Enkel an.
-      meine Freunde an.
-      die Nachbarn an.
-      den Arzt an.
-      den Pflegedienst an.
-      jemanden für mich an.
-   💌 Grüß bitte …
-      {accusative} von mir.
-      alle von mir.
-      die Familie von mir.
-      die Kinder von mir.
-      die Enkel von mir.
-      die Nachbarn von mir.
-      meine Freunde von mir.
-      deine Familie von mir.
-   📖 Erzähl mir …
-      von dir.
-      von {dative}.
-      von der Familie.
-      von den Kindern.
-      von den Enkeln.
-      von deiner Arbeit.
-      von deinem Urlaub.
-      von früher.
-      das Neueste.
-   🏠 Besuch [T]
-      Schön, dass du da bist.
-      Wer kommt heute?
-      Bleib noch ein bisschen.
-      Setz dich zu mir.
-      Danke für deinen Besuch.
-      Wann kommst du wieder?
-      Komm gut nach Hause.
-      Ich möchte jetzt keinen Besuch.
-      -- Seite 2 --
-      Ich bin müde, ich möchte mich ausruhen.
-      Bring doch mal die Kinder mit.
-      Wer war heute da?
-   ☎️ Hat jemand angerufen?
-   ❤️ Ich hab dich lieb.
-   -- Seite 2 --
-   Ich möchte mit …
-      dir allein reden, bitte.
-      {dative} telefonieren, bitte.         [nur Menschen]
-      der Familie telefonieren, bitte.
-      den Kindern telefonieren, bitte.
-      den Enkeln telefonieren, bitte.
-      der Familie videotelefonieren, bitte.
-      jemandem reden, bitte.
-   Wann kommst du wieder?
-   Ich vermisse …                 (wie in 5.5, mit {accusative}.)
-   Ist Post gekommen?
-```
-
-Die Seitenumbrüche der Personenseite sind für Menschen gezählt. Bei Tieren fallen die Sätze mit [nur Menschen] weg,
-die Sätze für Tiere rücken dann nach vorn.
-
-### 5.8 Freizeit 📺
-
-Jede Freizeitart ist ein eigenes Thema mit Wunsch, Bedienung und Kommentar. Darunter steht oft
-„Ich möchte …“ mit konkreten Ergänzungen.
-
-```
-Freizeit [T]
-   📺 Fernsehen [T]
-      Ich möchte fernsehen, bitte.
-      Den Fernseher …
-         an, bitte.
-         aus, bitte.
-         lauter, bitte.
-         leiser, bitte.
-      Ich möchte …
-         die Nachrichten sehen, bitte.
-         einen Film sehen, bitte.
-         einen Krimi sehen, bitte.
-         eine Quizsendung sehen, bitte.
-         Sport sehen, bitte.
-         eine Tiersendung sehen, bitte.
-         eine Musiksendung sehen, bitte.
-         etwas Lustiges sehen, bitte.
-         -- Seite 2 --
-         den Wetterbericht sehen, bitte.
-         eine Serie sehen, bitte.
-         eine Dokumentation sehen, bitte.
-         eine Kochsendung sehen, bitte.
-         eine Reisesendung sehen, bitte.
-         einen Gottesdienst sehen, bitte.
-         das zu Ende sehen, bitte.
-         etwas anderes sehen, bitte.
-      Was kommt heute?
-      Bitte ein anderes Programm.
-      Bitte die Untertitel an.
-      Das gefällt mir.
-      Das gefällt mir nicht.
-   🎵 Musik & Radio [T]
-      Ich möchte Musik hören, bitte.
-      Ich möchte Radio hören, bitte.
-      Ich möchte …
-         Schlager hören, bitte.
-         Volksmusik hören, bitte.
-         klassische Musik hören, bitte.
-         alte Lieder hören, bitte.
-         Oldies hören, bitte.
-         Kirchenlieder hören, bitte.
-         ein Hörbuch hören, bitte.
-         Nachrichten hören, bitte.
-      Die Musik …
-         lauter, bitte.
-         leiser, bitte.
-         aus, bitte.
-      Das Lied gefällt mir.
-      Bitte etwas anderes.
-      Lass uns zusammen singen.
-      Ich möchte Ruhe.
-   📰 Lesen [T]
-      Bitte lies mir vor.
-      Bitte lies mir …
-         die Zeitung vor.
-         die Post vor.
-         aus dem Buch vor.
-         die Nachricht vor.
-         das Rätsel vor.
-      Ich möchte …
-         die Zeitung lesen, bitte.
-         ein Buch lesen, bitte.
-         eine Zeitschrift lesen, bitte.
-         ein Rätsel lösen, bitte.
-      Bitte blättere um.
-      Bitte gib mir meine Brille.
-      Die Schrift ist zu klein.
-      Ist Post gekommen?
-   🌳 Nach draußen [T]
-      Ich möchte nach draußen, bitte.
-      Ich möchte …
-         spazieren gehen, bitte.
-         in den Garten, bitte.
-         auf den Balkon, bitte.
-         in die Sonne, bitte.
-         in den Schatten, bitte.
-         ins Café, bitte.
-         einkaufen, bitte.
-         eine Ausfahrt machen, bitte.
-         -- Seite 2 --
-         in den Park, bitte.
-         ans Wasser, bitte.
-         in die Kirche, bitte.
-         auf den Friedhof, bitte.
-         zum Friseur, bitte.
-         Freunde besuchen, bitte.
-         Eis essen gehen, bitte.
-         wieder hinein, bitte.
-      Wie ist das Wetter?
-      Ich brauche …
-         eine Jacke, bitte.
-         einen Hut, bitte.
-         eine Sonnenbrille, bitte.
-         eine Decke für die Beine, bitte.
-         Sonnencreme, bitte.
-         einen Schirm, bitte.
-      Die Sonne blendet.
-      Es ist zu kalt draußen.
-      Es ist zu warm draußen.
-      Ich möchte mit …
-         dir spazieren gehen, bitte.
-         {dative} spazieren gehen, bitte.
-         jemandem spazieren gehen, bitte.
-   🎲 Spiele [T]
-      Spielst du mit mir?
-      Ich möchte …
-         Karten spielen, bitte.
-         ein Brettspiel spielen, bitte.
-         Memory spielen, bitte.
-         ein Rätsel machen, bitte.
-         ein Quiz machen, bitte.
-         würfeln, bitte.
-         puzzeln, bitte.
-         malen, bitte.
-         -- Seite 2 --
-         mit {dative} spielen, bitte.
-      Du bist dran.
-      Ich bin dran.
-      Ich habe gewonnen!
-      Noch eine Runde?
-      Ich möchte aufhören.
-      Gut gespielt!
-   📷 Fotos & Erinnerungen [T]
-      Ich möchte Fotos anschauen, bitte.
-      Zeig mir bitte …
-         Fotos von {dative}.
-         Fotos von der Familie.
-         Fotos von früher.
-         Fotos vom Urlaub.
-         die neuen Fotos.
-         ein Video.
-      Wer ist das?
-      Wann war das?
-      Weißt du noch?
-      Erzähl mir von früher.
-      Das war eine schöne Zeit.
-      Das erinnert mich an etwas.
-      -- Seite 2 --
-      Früher war das anders.
-   📞 Telefon [T]
-      Ich möchte telefonieren, bitte.
-      Bitte ruf …
-         {accusative} an.                [nur Menschen]
-         jemanden für mich an.
-      Ich möchte einen Videoanruf machen, bitte.
-      Wer hat angerufen?
-      Bitte lies mir die Nachricht vor.
-      Bitte schreib eine Antwort.
-      Bitte ruf zurück.
-      Bitte stell das Telefon laut.
-      -- Seite 2 --
-      Ich möchte jetzt nicht telefonieren.
+   🙂 Mir geht es
+   😌 Ich bin
+   😴 Ich bin müde.
+   🥳 Ich freue mich
+   😟 Ich habe
+   🫶 Ich fühle mich
+   😐 Es geht so.
    🥱 Mir ist langweilig.
    -- Seite 2 --
-   Gesellschaft [T]
-      Setz dich zu mir.
-      Lass uns etwas zusammen machen.
-      Erzähl mir etwas.
-      Hast du eine Idee, was wir machen können?
-      Ich möchte allein sein.
-      Ich möchte meine Ruhe.
-   Hobbys [T]
-      Ich möchte …
-         stricken, bitte.
-         Blumen gießen, bitte.
-         beim Kochen helfen, bitte.
-         backen, bitte.
-         etwas basteln, bitte.
-         Vögel beobachten, bitte.
+   🤫 Ich brauche Ruhe.
+   👥 Ich möchte Gesellschaft.
+   💭 Ich vermisse
+   😄 Das macht mir Spaß.
+   🌡️ Wie es mir geht [T]  (14 Kacheln)
+   😟 Angst & Sorgen [T]  (37 Kacheln: Schwere Gedanken)
+   😤 Ärger & Frust [T]  (16 Kacheln)
+   🤗 Nähe & Gesellschaft [T]  (21 Kacheln)
+   -- Seite 3 --
+   😴 Ruhe & Schlaf [T]  (93 Kacheln: Abends, Nachts, Morgens, Mittagsruhe)
+   🗣️ Über Gefühle reden [T]  (13 Kacheln)
 ```
 
-### 5.9 Personen im Standardpaket
+### 5.7 Plaudern ☕
+
+Die Gesprächsformen des sozialen Alltags:
+
+- begrüßen und verabschieden, nachfragen, Meinung sagen und Rat geben, sich mitfreuen, trösten, danken,
+- vom eigenen Tag erzählen, über Alltag und Wetter reden, scherzen, zuhören,
+- Fremde in Sie-Form ansprechen, ernste Gespräche führen.
+
+```
+   ❓ Wie geht es dir?
+   💬 Erzähl mal!
+   ➡️ Und dann?
+   💬 Wie war
+   📰 Was gibt es Neues?
+   👋 Hallo & Tschüss [T]  (36 Kacheln)
+   ❓ Fragen [T]  (23 Kacheln)
+   💡 Meine Meinung [T]  (118 Kacheln: Mehr zur Meinung, Rat geben, Selbst bestimmen)
+   -- Seite 2 --
+   🥳 Mitfreuen & loben [T]  (29 Kacheln)
+   🫂 Trösten & Sorgen [T]  (28 Kacheln)
+   🙏 Danke & Verzeihung [T]  (28 Kacheln)
+   🏙️ Über den Alltag [T]  (36 Kacheln)
+   🏠 Von meinem Tag [T]  (26 Kacheln)
+   🌦️ Wetter [T]  (23 Kacheln)
+   😂 Humor [T]  (23 Kacheln)
+   👂 Zuhören [T]  (11 Kacheln)
+   -- Seite 3 --
+   🤝 Mit Fremden [T]  (50 Kacheln: Kennenlernen)
+   🕯️ Ernste Gespräche [T]  (16 Kacheln)
+```
+
+### 5.8 Familie & Freunde 👨‍👩‍👧
+
+Vorn stehen die Personen. Jede Fotokachel öffnet ihre Personenseite, auf der alle Sätze für diese Person gesammelt sind.
+
+- Für Menschen: anrufen, grüßen, einladen, „Wann hat … Geburtstag?“ und mehr.
+- Für Tiere: füttern, streicheln, rauslassen, Tierarzt und mehr.
+
+Dahinter folgen dieselben Sätze als Listen, in denen man die Person zuletzt wählt, und die Themen rund um Besuch,
+Telefon, Kinder, Feste und Familienleben.
+
+```
+   👤 {name} [T]  (37 Kacheln)
+   💬 Wie geht es
+   🚪 Wann kommt
+   🏠 Besuch [T]  (72 Kacheln: Gemeinsam essen)
+   📞 Bitte ruf
+   💌 Grüß bitte
+   📖 Erzähl mir
+   📞 Telefon & Nachrichten [T]  (96 Kacheln: Videoanruf, Nachrichten & Karten, Mehr zum Telefon)
+   🧒 Kinder & Enkel [T]  (59 Kacheln: Mehr für Kinder)
+   -- Seite 2 --
+   🎉 Anlässe & Feste [T]  (115 Kacheln: Geburtstag, Feiertage, Geschenke, Trauer)
+   ❓ Was macht
+   💭 Ich vermisse
+   ☎️ Hat jemand angerufen?
+   ❤️ Ich hab dich lieb.
+   🏡 Familienleben [T]  (50 Kacheln: Mehr aus der Familie)
+   🏘️ Freunde & Nachbarn [T]  (23 Kacheln)
+   🐾 Haustiere [T]  (31 Kacheln: Mit dem Tier sprechen)
+   -- Seite 3 --
+   💭 Ich denke oft an
+```
+
+### 5.9 Spielen 🎲
+
+Die häufigsten Spielzüge stehen auf Seite 1: „Ich bin dran.“, „Du bist dran.“, Glück, Pech, gewonnen, noch eine Runde.
+
+- *Hilfe beim Spielen* bittet ums Halten und Zeigen der Karten, um das Spielen einer bestimmten Karte („die zweite
+  Karte von links“) und um Handreichungen wie den Würfelbecher.
+- Die Themen dahinter decken Karten, Würfel, Brettspiele, Quiz, Kommentare, Spielwahl, Regeln und Punkte ab, ohne
+  Markennamen.
+
+```
+   ☝️ Ich bin dran.
+   👉 Du bist dran.
+   🤲 Hilfe beim Spielen [T]  (57 Kacheln)
+   🍀 Glück gehabt!
+   😬 Pech gehabt!
+   😅 Das war knapp!
+   🏆 Ich habe gewonnen!
+   🔁 Noch eine Runde!
+   -- Seite 2 --
+   🃏 Karten [T]  (48 Kacheln: Mehr zum Kartenspiel)
+   🎲 Würfeln [T]  (51 Kacheln: Punkteblock)
+   ♟️ Brett & Domino [T]  (23 Kacheln)
+   ❓ Quiz & Rätsel [T]  (46 Kacheln: Mehr Ratespiele)
+   💬 Kommentieren [T]  (37 Kacheln: Mehr Sprüche)
+   🎲 Spiel aussuchen [T]  (44 Kacheln)
+   📜 Regeln & Anfang [T]  (44 Kacheln: Mehr zu den Regeln)
+   🏁 Punkte & Ende [T]  (31 Kacheln: Mehr zum Spielende)
+   -- Seite 3 --
+   ❓ Wer ist dran?
+   🏁 Wer fängt an?
+   👏 Gut gespielt!
+   🎉 Du hast gewonnen → „Glückwunsch, du hast gewonnen!“
+   📊 Wie steht es?
+   ⚔️ Revanche!
+   😄 Das hat Spaß gemacht.
+```
+
+### 5.10 Freizeit 📺
+
+Fernsehen, Musik, Lesen, draußen und Fotos stehen vorn.
+
+- *Erinnerungen* hilft beim Erzählen von früher: Kindheit, Arbeit, Familie, Reisen.
+- *Interessen* bietet Gesprächsstoff über Nachrichten, Sport, Garten, Kochen, Glaube und Technik.
+
+```
+   📺 Fernsehen [T]  (49 Kacheln)
+   🎵 Musik & Radio [T]  (35 Kacheln)
+   📰 Lesen & Vorlesen [T]  (35 Kacheln)
+   🌳 Nach draußen [T]  (88 Kacheln: Im Rollstuhl, Im Auto)
+   📷 Fotos [T]  (39 Kacheln)
+   🕰️ Erinnerungen [T]  (145 Kacheln: Kindheit & Jugend, Arbeit & Familie, Reisen & Wünsche, Erzählen)
+   🌍 Interessen [T]  (132 Kacheln: Nachrichten & Politik, Sport, Garten & Natur, Kochen & Backen, Glaube, Technik)
+   🥱 Mir ist langweilig.
+   -- Seite 2 --
+   ☕ Ausflug & Café [T]  (49 Kacheln: Mit Bedienung (Sie))
+   🧶 Beschäftigung [T]  (17 Kacheln)
+   🤝 Lass uns zusammen
+   💡 Ideen? → „Hast du eine Idee, was wir machen können?“
+   💬 Erzähl mir etwas.
+   🙋 Ich möchte dabei sein.
+   🚗 Bitte nehmt mich mit.
+```
+
+### 5.11 Alltag & Termine 🗓️
+
+Orientierung in der Zeit und Organisatorisches.
+
+- Auf Seite 1 steht unter anderem der Übergabesatz „Bevor du gehst: bitte Tablet, Getränk und Klingel in meine
+  Reichweite.“.
+- *An der Tür* ist in Sie-Form.
+- *Gefahr im Haus* meldet Gasgeruch, Brandgeruch, auslaufendes Wasser und Stromausfall.
+
+```
+   🕒 Wie spät ist es?
+   📅 Welcher Tag ist heute?
+   📋 Was steht heute an?
+   🚪 Wann kommt
+   🙂 Es ist nicht dringend.
+   ⏳ Es kann warten.
+   📱 Reichweite vor dem Gehen → „Bevor du gehst: bitte Tablet, Getränk und Klingel in meine Reichweite.“
+   🔙 Wann kommst du wieder?
+   -- Seite 2 --
+   🕒 Zeit & Datum [T]  (27 Kacheln: Wann?)
+   📅 Termine [T]  (46 Kacheln: Friseur & Fußpflege)
+   🧑‍⚕️ Pflegedienst [T]  (51 Kacheln: Übergabe, Mehr zum Pflegedienst)
+   🧹 Haushalt [T]  (79 Kacheln: Wäsche, Großputz, Blumen & Balkon, Müll)
+   🛒 Einkaufen [T]  (33 Kacheln)
+   ✉️ Post & Geld [T]  (51 Kacheln: Papierkram, Geld)
+   🚪 Haustür & Handwerker [T]  (68 Kacheln: An der Tür (Sie), Kaputt, Handwerker, Gefahr im Haus)
+   🔍 Wo ist
+   -- Seite 3 --
+   ⏰ Bitte erinnere mich daran.
+   ✍️ Bitte schreib das auf.
+   🔔 Es klingelt an der Tür.
+   📬 Ist Post gekommen?
+```
+
+### 5.12 Personen im Standardpaket
+
+(ADR 0016 verweist auf diesen Abschnitt noch unter seiner früheren Nummer 5.9.)
 
 Das Standardpaket enthält zwölf Platzhalter-Personen mit **Kürzeln statt Namen** und ohne Fotos (ADR 0016).
 Bezugspersonen ersetzen sie im Optionsmenü durch Namen und Fotos, ergänzen weitere oder löschen sie. Kürzel bleiben
-wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `dative` oder `accusative`.
+wie Namen in allen Fällen gleich, deshalb braucht kein Eintrag `dative` oder `accusative`. „Standardinhalt
+wiederherstellen“ lässt die Personen unverändert (ADR 0031).
 
 | Nr. | Kürzel | `id` | Art | Motiv (bis ein Foto da ist) |
 |---|---|---|---|---|
@@ -1295,36 +699,42 @@ people:
 
 - Die Reihenfolge ist die der Tabelle. Sie gilt in allen Listen und lässt sich im Optionsmenü ändern.
 - „Sa“ kommt zweimal vor, einmal als Mensch und einmal als Tier. Die Einträge unterscheiden sich durch `id` und Motiv.
-  In Listen mit [nur Menschen] oder [nur Tiere] erscheint jeweils nur einer davon, in den übrigen beide.
-- Mit zwölf Personen beginnt *Familie & Menschen* mit zwölf Fotokacheln (eineinhalb Seiten bei 4×2). Die festen
+  In Listen mit `only: humans` oder `only: animals` erscheint jeweils nur einer davon, in den übrigen beide.
+- Mit zwölf Personen beginnt *Familie & Freunde* mit zwölf Fotokacheln (eineinhalb Seiten bei 4×2). Die festen
   Kacheln wie „Wie geht es …“ folgen dahinter.
 
 ## 6. Klickbilanz
 
+Gezählt bei 4×2 (8 Kacheln pro Seite), jeder Blätter-Klick zählt mit. Bei Wegen über Personen ist mit den zwölf
+Standardpersonen gezählt.
+
 | Aussage | Weg | Klicks |
 |---|---|---|
 | Ja / Nein / Klingel / Notfall | Panel | 1 |
-| Moment, bitte. | Kurz gesagt › Moment, bitte. | 2 |
-| Ich habe Durst. | Essen & Trinken › Ich habe Durst. | 2 |
+| Danke. | Kurz gesagt › Danke | 2 |
+| Bitte warte, ich tippe noch. | Gesprächshilfe › … | 2 |
 | Ich muss auf die Toilette. | Hilfe & Pflege › … | 2 |
 | Mir ist kalt. | Hilfe & Pflege › … | 2 |
-| Wie geht es dir? | Gespräch & Fragen › … | 2 |
-| Kaffee mit Milch, bitte. | Essen & Trinken › Kaffee › mit Milch, bitte. | 3 |
+| Ich habe Durst. | Essen & Trinken › … | 2 |
+| Wie geht es dir? | Plaudern › … | 2 |
+| Ich bin dran. | ▼ › Spielen › … | 3 |
+| Wie spät ist es? | ▼ › Alltag & Termine › … | 3 |
+| Ich habe Schmerzen im Rücken. | Schmerzen & Gesundheit › Ich habe Schmerzen › im Rücken | 3 |
+| Die Schmerzen sind stark. | Schmerzen & Gesundheit › Die Schmerzen sind › stark | 3 |
+| Kaffee mit Milch, bitte. | Essen & Trinken › Kaffee › mit Milch | 3 |
 | Einen Pfefferminztee, bitte. | Essen & Trinken › Tee › Pfefferminz | 3 |
-| Ich habe Schmerzen im Rücken. | Schmerzen & Beschwerden › Ich habe Schmerzen › im Rücken. | 3 |
-| Mir geht es schlecht. | Befinden & Gefühle › Mir geht es › schlecht. | 3 |
-| Ich habe Spaß. | Befinden & Gefühle › Ich habe › Spaß. | 3 |
-| Wie geht es <Person>? | Familie & Menschen › Fotokachel › Wie geht es …? | 3 (Person 1–8), 4 (ab Person 9) |
-| Bitte ruf <Person> an. | Familie & Menschen › Fotokachel › Bitte ruf … an. | 3 (Person 1–8), 4 (ab Person 9) |
-| Wie geht es den Kindern? | Familie & Menschen › ▼ › Wie geht es › ▼ › den Kindern? | 5 (mit zwölf Personen) |
-| Bitte gib mir meine Brille. | Hilfe & Pflege › Bitte gib mir › meine Brille. | 3 |
-| Das Licht aus, bitte. | Hilfe & Pflege › Zimmer & Licht › Das Licht aus, bitte. | 3 |
-| Ich möchte fernsehen, bitte. | Freizeit › Fernsehen › Ich möchte fernsehen, bitte. | 3 |
-| Ich habe Schmerzen im Bein links. | Schmerzen › Ich habe Schmerzen › im Bein › links. | 4 |
-| Ich möchte die Nachrichten sehen, bitte. | Freizeit › Fernsehen › Ich möchte › die Nachrichten sehen, bitte. | 4 |
-| Die Schmerzen sind bei sechs von zehn. | Schmerzen › Die Schmerzen sind › bei › sechs von zehn. | 4 |
-| Können Sie mir bitte helfen? | Gespräch & Fragen › ▼ › Mit Fremden › … | 4 |
-| Ein Brot mit Käse, bitte. | Essen & Trinken › ▼ › Frühstück & Brot › Ein Brot › mit Käse, bitte. | 5 |
+| Mir geht es schlecht. | Befinden & Gefühle › Mir geht es › schlecht | 3 |
+| Bitte gib mir meine Brille. | Hilfe & Pflege › Bitte gib mir › meine Brille | 3 |
+| Wie geht es <Person>? | Familie & Freunde › Fotokachel › Wie geht es …? | 3 (Person 1–8), 4 (ab Person 9) |
+| Bitte ruf <Person> an. | Familie & Freunde › Fotokachel › Bitte ruf … an | 3 (Person 1–8), 4 (ab Person 9) |
+| Die Schmerzen sind bei sechs von zehn. | Schmerzen & Gesundheit › Die Schmerzen sind › Von 0 bis 10 › sechs von zehn | 4 |
+| Ich habe Druck auf der Brust. | Schmerzen & Gesundheit › Warnzeichen › ▼ › Druck auf der Brust | 4 |
+| Ich möchte bitte fernsehen. | ▼ › Freizeit › Fernsehen › … | 4 |
+| Wie geht es den Kindern? | Familie & Freunde › ▼ › Wie geht es › ▼ › den Kindern? | 5 |
+| Bitte mach das Licht aus. | Hilfe & Pflege › ▼ › Zimmer & Licht › Licht › aus | 5 |
+| Können Sie mir bitte helfen? | Plaudern › ▼ › ▼ › Mit Fremden › … | 5 |
+| Ein Brot mit Käse, bitte. | Essen & Trinken › ▼ › Frühstück & Brot › Ein Brot › mit Käse | 5 |
+| Ich habe Schmerzen in der Hüfte links. | Schmerzen & Gesundheit › Ich habe Schmerzen › ▼ › Beine & Füße › in der Hüfte › links | 6 |
 
 Über den **Verlauf** im Panel lässt sich jeder schon gesprochene Satz mit zwei Klicks wiederholen.
 
@@ -1334,16 +744,23 @@ Der Standard bleibt generisch. Diese Muster zeigen, wie Bezugspersonen ihn pers�
 Platzhalter in spitzen Klammern.
 
 **Personen (Optionsmenü › Personen, ADR 0016).** Jede Person und jedes Haustier wird einmal angelegt: Name, Foto, bei
-Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwölf Kürzel bereit (5.9), bei denen nur Name und Foto
+Bedarf die Fälle, Mensch oder Tier. Für den Anfang stehen zwölf Kürzel bereit (5.12), bei denen nur Name und Foto
 nachzutragen sind. Danach erscheint der Eintrag automatisch an allen Stellen mit Platzhalter:
 
-- als Kachel mit Foto vorn in *Familie & Menschen*, die die Personenseite öffnet,
-- in „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß … bitte von mir“, „Erzähl mir von …“,
-  „Ich möchte mit … telefonieren“ (*Familie & Menschen*),
-- in „Ich vermisse …“ und „Ich freue mich auf …“ (*Befinden & Gefühle*),
-- in „Wann kommt …“ und „Wo ist …“ (*Gespräch & Fragen*),
-- in „Bitte hol …“ (*Hilfe & Pflege*),
-- in „Zeig mir bitte Fotos von …“, „Ich möchte mit … spazieren gehen“, „mit … spielen“ und „Bitte ruf … an“ (*Freizeit*).
+- als Fotokachel vorn in *Familie & Freunde*. Sie öffnet die Personenseite mit je 23 Sätzen für Menschen
+  bzw. für Tiere,
+- in *Familie & Freunde*: „Wie geht es …“, „Wann kommt …“, „Bitte ruf … an“, „Grüß bitte … von mir“,
+  „Erzähl mir von …“, „Was macht …“, „Ich vermisse …“, „Ich denke oft an …“, „Ich möchte bitte mit … telefonieren“,
+  „Bitte schreib …:“, „Hast du … getroffen?“, „Bitte bring beim nächsten Mal … mit“,
+- in *Befinden & Gefühle*: „Ich vermisse …“, „Ich freue mich auf …“,
+- in *Plaudern*: „Das freut mich für …“, „Ich bin stolz auf …“, „Ich mache mir Sorgen um …“, „Heute war … da“,
+  „Heute hat … angerufen“, „An deiner Stelle würde ich mit … reden“,
+- in *Hilfe & Pflege*: „Bitte hol …“,
+- in *Schmerzen & Gesundheit*: „Bitte ruf … an“,
+- in *Freizeit*: „Ich möchte bitte mit … spazieren gehen“, „Bitte zeig mir Fotos von …“, „Das ist …“,
+  „Ich möchte dir von … erzählen“, „Erinnerst du dich an …“, „Ich möchte noch einmal … sehen“, „Ich bete für …“,
+- in *Alltag & Termine*: „Wann kommt …“, „Wo ist …“, „Bitte erinnere mich an den Geburtstag von …“,
+  „Bitte sag … Bescheid“, „Bitte bleib, bis … kommt“, „Futter für …“ auf dem Einkaufszettel (nur Tiere).
 
 | Name | Dativ `{dative}` | Akkusativ `{accusative}` | Art | Hinweis |
 |---|---|---|---|---|
@@ -1357,47 +774,72 @@ um einen Platz verlängert.
 
 - *Lieblingsgetränk:* unter „Kaffee …“ oder „Tee …“ eine Ergänzung vorn einfügen (z. B. eine bestimmte Sorte).
   „wie immer, bitte.“ bleibt als Abkürzung.
-- *Sendungen, Lieder, Hörbücher:* unter „Ich möchte …“ in *Fernsehen* bzw. *Musik & Radio* vorn einfügen,
-  z. B. „<Sendung> sehen, bitte.“
-- *Orte:* unter *Nach draußen* › „Ich möchte …“, z. B. „zu <Ort>, bitte.“
-- *Gegenstände:* unter „Bitte gib mir …“ und „Wo ist …“.
-- *Weitere Sätze über Personen:* einmal auf der Personenseite (`{name}` unter *Familie & Menschen*) ergänzen. Sie gelten
+- *Sendungen, Lieder, Hörbücher:* unter „Ich möchte …“ in *Freizeit › Fernsehen* bzw. *Musik & Radio* vorn einfügen,
+  z. B. „<Sendung> sehen.“
+- *Orte:* unter *Freizeit › Nach draußen* oder *Ausflug & Café*.
+- *Gegenstände:* unter *Hilfe & Pflege* › „Bitte gib mir …“ und *Suchen & Aufräumen* › „Wo ist …“.
+- *Spiele:* unter *Spielen › Spiel aussuchen* die Spiele vorn einfügen, die tatsächlich gespielt werden.
+- *Weitere Sätze über Personen:* einmal auf der Personenseite (`{name}` unter *Familie & Freunde*) ergänzen. Sie gelten
   dann für alle Personen.
 - *Häufiges nach vorn:* Was im Alltag oft gebraucht wird, rückt auf die ersten sechs Plätze seiner Ebene.
+  Was nie gebraucht wird, darf gelöscht werden. Löschen ist leichter als Anlegen.
 
-## 8. Bewusst nicht im Standardinhalt
+## 8. Heikle Inhalte, bewusst enthalten
+
+Einige Kacheln betreffen ernste Lagen. Sie stehen im Standard, weil die Person sie sonst nicht äußern könnte. Sie sind
+so einsortiert, dass man sie nicht versehentlich auslöst. Jede davon lässt sich im Admin-Modus entfernen.
+
+- **Warnzeichen** (*Schmerzen & Gesundheit › Warnzeichen*): plötzliche Schwäche, Sprach- und Sehstörungen,
+  Brustschmerz, Atemnot, Blut. Die Kacheln beschreiben, was die Person bemerkt, und stellen keine Diagnose.
+  Den Notruf löst weiterhin der Notfall-Knopf im Panel aus.
+- **Sofortsignale bei der Pflege** (*Hilfe & Pflege*, erste Ebene und *Bei der Pflege*): „Stopp, das tut weh.“,
+  „Bitte langsam.“, „Bitte warte kurz.“
+- **Beschwerde und Schutz** (*Schmerzen & Gesundheit › Mitbestimmen › Beschwerde & Schutz*): „Ich wurde nicht gefragt.“,
+  „Jemand hat mir wehgetan.“, „Ich habe Angst vor einer bestimmten Person.“, „Ich möchte von dieser Person nicht mehr
+  gepflegt werden.“
+- **Schwere Gedanken** (*Befinden & Gefühle › Angst & Sorgen › Schwere Gedanken*): „Ich denke oft an den Tod.“ und
+  „Manchmal möchte ich nicht mehr leben.“ Daneben stehen „Ich brauche jemanden zum Reden.“ und „Ich möchte psychologische
+  Unterstützung.“
+  - Wer nicht sprechen kann, soll auch solche Gedanken mitteilen können.
+  - Die Kacheln liegen vier Ebenen tief (sechs Klicks). Ein Fehlgriff ist dadurch unwahrscheinlich.
+  - Bezugspersonen sollten wissen, dass es sie gibt, und können sie entfernen, wenn sie nicht passen.
+
+## 9. Bewusst nicht im Standardinhalt
 
 - Namen, Fotos und Beziehungen konkreter Personen (öffentliches Repository). Das Standardpaket enthält nur Kürzel
-  als Platzhalter (5.9).
+  als Platzhalter (5.12).
 - Konkrete Diagnosen, Medikamentennamen, Hilfsmittel einer bestimmten Person.
-- Aussagen mit großer Tragweite (Krankenhaus, Behandlungswünsche, Verfügungen). Sie gehören, wenn gewünscht,
-  in die persönliche Konfiguration und werden mit der Person selbst formuliert.
+- **Aussagen mit großer Tragweite:**
+  - Wiederbelebung, Patientenverfügung, „nicht ins Krankenhaus“, Ablehnung einer bestimmten Behandlung.
+  - Sie gehören, wenn gewünscht, in die persönliche Konfiguration und werden mit der Person selbst formuliert.
+  - *Mitbestimmen* enthält nur Allgemeines wie „Ich möchte wissen, was gemacht wird.“ und „Ich brauche Bedenkzeit.“.
 - Markennamen (Sender, Produkte, Spiele).
-- Eine vollständige Sie-Form. Es gibt nur die Grundausstattung unter *Mit Fremden*.
-- Eine Buchstabentafel (CLAUDE.md, Offene Punkte 0).
+- Eine vollständige Sie-Form. Sie steht nur dort, wo man Fremde oder Fachleute anspricht (Abschnitt 2).
+- Eine Buchstabentafel. Freitext läuft über „anderes…“ und die Tastatur (ADR 0028).
 
-## 9. Offene Fragen
+## 10. Entscheidungen zum Entwurf
 
 Themenkacheln, `sentence` auf tieferen Ebenen ([ADR 0015](adr/0015-kacheln-ohne-sprachausgabe.md)) und Personen
 ([ADR 0016](adr/0016-personen-und-platzhalter.md)) sind entschieden, ebenso getrennte Felder für Anzeige und
-Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Offen sind noch:
+Sprache ([ADR 0017](adr/0017-yaml-schema-label-text-englisch.md)). Die übrigen Fragen des ersten Entwurfs sind so
+entschieden:
 
-1. ~~**Markierung „führt weiter“**~~ Entschieden: Die App zeigt an jeder Kachel mit Unterkacheln automatisch „…“
+1. **Markierung „führt weiter“:** Die App zeigt an jeder Kachel mit Unterkacheln automatisch „…“
    ([ADR 0018](adr/0018-weiterfuehrende-kacheln-auslassungspunkte.md)).
-2. ~~**Höflichkeit**~~ Entschieden: Jeder Wunsch enthält genau einmal „bitte“, nur im gesprochenen `text`
-   (Sprachregeln in Abschnitt 2).
-3. ~~**Ganzer Satz am Ende**~~ Entschieden: Am Pfadende wird der ganze Satz statt des letzten Bausteins gesprochen
+2. **Höflichkeit:** Jeder Wunsch enthält genau einmal „bitte“, nur im gesprochenen `text` (Sprachregeln in Abschnitt 2).
+3. **Ganzer Satz am Ende:** Am Pfadende wird der ganze Satz statt des letzten Bausteins gesprochen
    ([ADR 0019](adr/0019-ganzer-satz-am-pfadende.md)).
-4. ~~**Rückkehr zur Startseite**~~ Entschieden: Es bleibt bei ADR 0012, nach jedem Satz geht es zurück zur
-   Startseite. Denselben Satz wiederholt „Nochmal sagen“ mit einem Klick, frühere Sätze holt der Verlauf mit zwei.
-   Mögliche spätere Erweiterung, falls der Alltag es zeigt: ein Feld (etwa `stay: true`) an einzelnen Themen wie
-   *Spiele* oder *Beim Essen*, nach dem die App dort in der Ebene bleibt.
-5. ~~**Umfang**~~ Entschieden: Der Standard bleibt umfangreich (rund 950 Kacheln). Löschen ist im Admin-Modus
-   leichter als Anlegen. Häufiges steht vorn, höchstens drei Seiten pro Ebene.
-6. ~~**Reihenfolge der Startseite**~~ Entschieden: Die Reihenfolge aus Abschnitt 4 bleibt vorerst. Im Klick-Prototyp
-   mit der Person prüfen, ob sie die Themen auf Anhieb findet und ob die ersten sechs Plätze stimmen.
-7. ~~**Editor-Komfort**~~ Entschieden: Gleiche Ergänzungslisten stehen im Paket als vollständige Kopien, ohne Verweise
-   (ADR 0017). Notationen wie „(gleiche Ergänzungen wie …)“ oder „(dto.)“ in diesem Dokument bedeuten also Kopien.
-   Eine Funktion „Kachel duplizieren“ im Editor gibt es vorerst nicht, sie bleibt eine mögliche spätere Erweiterung.
-8. ~~**Farben**~~ Entschieden: helle, neutrale Kacheln, die Themenfarbe erscheint als Rand oder Streifen
-   ([ADR 0020](adr/0020-helle-kacheln-farbiger-rand.md)). Die Farbwerte sind weiter Platzhalter bis zum Prototyp.
+4. **Rückkehr zur Startseite:** Es bleibt bei ADR 0012, nach jedem Satz geht es zurück zur Startseite.
+   - Denselben Satz wiederholt „Nochmal sagen“ mit einem Klick, frühere Sätze holt der Verlauf mit zwei.
+   - Mögliche spätere Erweiterung, falls der Alltag es zeigt: ein Feld (etwa `stay: true`) an einzelnen Themen wie
+     *Spielen* oder *Beim Essen*, nach dem die App dort in der Ebene bleibt.
+5. **Umfang:** Der Standard ist umfangreich. Der erste Entwurf hatte rund 950 Kacheln, nach der Überarbeitung sind es
+   rund 5000.
+   - Löschen ist im Admin-Modus leichter als Anlegen.
+   - Häufiges steht vorn, höchstens drei Seiten pro Ebene.
+6. **Startseite:** elf Themen in der Reihenfolge aus Abschnitt 4. Mit der Person wird geprüft, ob sie die Themen auf
+   Anhieb findet und ob die ersten Plätze stimmen.
+7. **Editor-Komfort:** Gleiche Ergänzungslisten stehen im Paket als vollständige Kopien, ohne Verweise (ADR 0017).
+   Eine Funktion „Kachel duplizieren“ im Editor gibt es vorerst nicht. Sie bleibt eine mögliche spätere Erweiterung.
+8. **Farben:** helle, neutrale Kacheln, die Themenfarbe erscheint als Rand oder Streifen
+   ([ADR 0020](adr/0020-helle-kacheln-farbiger-rand.md)). Die Farbwerte sind weiter Vorschläge bis zum Prototyp.

@@ -75,7 +75,7 @@ The project documentation is written in German:
 - [`CLAUDE.md`](CLAUDE.md): project overview, constraints and open questions
 - [`docs/projektbeschreibung.md`](docs/projektbeschreibung.md): the original project description
 - [`docs/inhalt-pflegen.md`](docs/inhalt-pflegen.md): editing content on a PC (export, YAML format, import)
-- [`docs/standardinhalt.md`](docs/standardinhalt.md): structure and vocabulary of the default content (draft)
+- [`docs/standardinhalt.md`](docs/standardinhalt.md): structure and vocabulary of the default content
 - [`docs/adr/`](docs/adr/README.md): architecture decision records
 
 ## License
