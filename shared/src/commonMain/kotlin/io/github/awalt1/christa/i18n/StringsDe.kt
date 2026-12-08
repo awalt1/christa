@@ -99,12 +99,6 @@ object StringsDe : Strings {
     override val voicesSearching = "Stimmen werden gesucht …"
     override val voicesNone = "Keine weiteren Stimmen für diese Sprache gefunden."
     override val moreSpeechSettings = "Weitere Einstellungen …"
-    override val betterVoiceInfo =
-        "Natürlichere Offline-Stimmen bietet zum Beispiel die kostenlose Open-Source-App SherpaTTS. " +
-            "Nach der Installation dort eine Stimme laden, danach erscheint sie hier in der Auswahl. " +
-            "SherpaTTS ist ein Angebot Dritter und gehört nicht zu dieser App. Installation und Nutzung erfolgen " +
-            "auf eigene Verantwortung, für fremde Apps und Inhalte übernehmen wir keine Haftung."
-    override val betterVoiceLink = "SherpaTTS bei F-Droid öffnen (Internet nötig)"
     override val testBell = "Klingel testen"
 
     override val contentIntro =

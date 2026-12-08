@@ -8,11 +8,6 @@ import io.github.awalt1.christa.content.Person
  * fehlt eine Übersetzung, baut die App nicht. Die Kachelinhalte stehen nicht hier, sondern in der `content.yaml`.
  */
 interface Strings {
-    companion object {
-        /** Seite der Sprachausgabe-Engine SherpaTTS bei F-Droid (Hinweis in den Optionen, ohne Gewähr). */
-        const val SHERPA_TTS_URL = "https://f-droid.org/packages/org.woheller69.ttsengine/"
-    }
-
     // ---- Feste Sätze (werden gesprochen) ----
     val spokenYes: String
     val spokenNo: String
@@ -107,8 +102,6 @@ interface Strings {
     val voicesSearching: String
     val voicesNone: String
     val moreSpeechSettings: String
-    val betterVoiceInfo: String
-    val betterVoiceLink: String
     val testBell: String
 
     // ---- Import & Export ----

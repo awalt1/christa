@@ -102,12 +102,6 @@ object StringsEn : Strings {
     override val voicesSearching = "Searching for voices …"
     override val voicesNone = "No further voices found for this language."
     override val moreSpeechSettings = "More settings …"
-    override val betterVoiceInfo =
-        "More natural offline voices are available, for example, from the free open-source app SherpaTTS. " +
-            "After installing it, download a voice there; it will then appear in the list above. " +
-            "SherpaTTS is a third-party offering and not part of this app. You install and use it at your own " +
-            "risk; we accept no liability for third-party apps or content."
-    override val betterVoiceLink = "Open SherpaTTS on F-Droid (internet required)"
     override val testBell = "Test bell"
 
     override val contentIntro =

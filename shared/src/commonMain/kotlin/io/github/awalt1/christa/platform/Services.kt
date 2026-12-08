@@ -153,7 +153,7 @@ interface ContentExchange {
 }
 
 /**
- * Eine wählbare Stimme: Engine (Paketname, z. B. Google oder SherpaTTS) und Stimme dieser Engine.
+ * Eine wählbare Stimme: Engine (Paketname, z. B. von Google) und Stimme dieser Engine.
  * [voice] `null` heißt Standardstimme der Engine, für Engines, die keine einzelnen Stimmen melden.
  * [number] zählt die Stimmen je Engine ab 1 für die Anzeige.
  */

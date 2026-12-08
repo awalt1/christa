@@ -36,7 +36,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -110,7 +109,7 @@ fun OptionsScreen(c: AppController) {
 // ---- Einstellungen ----
 
 /**
- * Stimmenauswahl über alle installierten Engines (z. B. Google und SherpaTTS), gruppiert nach Engine.
+ * Stimmenauswahl über alle installierten Engines, gruppiert nach Engine.
  * Ein Tipp wählt die Stimme, speichert sie und spricht den Probesatz.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -158,11 +157,6 @@ private fun VoiceChooser(c: AppController) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedButton(onClick = { speech.speak(str.speechTestSentence, c.settings.speechRate) }) { Text(str.testSpeech) }
         OutlinedButton(onClick = { speech.openSettings() }) { Text(str.moreSpeechSettings) }
-    }
-    val uriHandler = LocalUriHandler.current
-    Text(str.betterVoiceInfo, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    TextButton(onClick = { runCatching { uriHandler.openUri(Strings.SHERPA_TTS_URL) } }) {
-        Text(str.betterVoiceLink)
     }
 }
 
