@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.awalt1.christa"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 4
-        versionName = "0.2.0"
+        versionCode = 5
+        versionName = "0.3.0"
     }
 
     // Zwei Varianten (ADR 0034): "github" mit Selbstaktualisierung über GitHub Releases (ADR 0010),
