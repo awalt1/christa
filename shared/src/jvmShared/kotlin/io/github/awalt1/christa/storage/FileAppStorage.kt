@@ -2,7 +2,12 @@ package io.github.awalt1.christa.storage
 
 import io.github.awalt1.christa.content.Content
 import io.github.awalt1.christa.content.ContentParser
+import io.github.awalt1.christa.content.ContentMerge
 import io.github.awalt1.christa.content.ContentWriter
+import io.github.awalt1.christa.content.MergeCheck
+import io.github.awalt1.christa.content.PendingCodec
+import io.github.awalt1.christa.content.PendingTile
+import io.github.awalt1.christa.content.Tile
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.ParseResult
 import io.github.awalt1.christa.i18n.Language
@@ -12,6 +17,9 @@ import io.github.awalt1.christa.keyboard.WordFreq
 import io.github.awalt1.christa.keyboard.WordListCodec
 import io.github.awalt1.christa.platform.AppStorage
 import io.github.awalt1.christa.platform.LoadedState
+import io.github.awalt1.christa.platform.ReloadCheckFailed
+import io.github.awalt1.christa.platform.ReloadOutcome
+import io.github.awalt1.christa.platform.ReloadPreview
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.HistoryCodec
 import io.github.awalt1.christa.settings.Settings
@@ -38,6 +46,12 @@ object DataLayout {
     /** Beiseitegelegter Stand einer nicht aktiven Sprache: `content.<code>` (ADR 0030). */
     const val CONTENT_LANG_PREFIX = "content."
     const val CONTENT_YAML = "content.yaml"
+    /** Ausgangsstand im Inhaltsordner: der Standard, aus dem der Stand entstanden ist (ADR 0032). */
+    const val BASE_YAML = "base.yaml"
+    /** Geparkte eigene Änderungen im Inhaltsordner (ADR 0032). */
+    const val PENDING_YAML = "pending.yaml"
+    /** Sicherung des Stands vor dem letzten Neuladen, im Inhaltsordner (ADR 0032). */
+    const val PREVIOUS = "previous"
     const val IMAGES = "images"
     const val SETTINGS = "settings.yaml"
     const val HISTORY = "history.yaml"
@@ -70,9 +84,24 @@ class FileAppStorage(
     /** Pfad eines Bilds aus dem Inhalt, nur innerhalb von `content/` (Schutz vor manipulierten Pfaden). */
     fun resolveImage(relative: String): Path? {
         val norm = ContentParser.normalizeImagePath(relative) ?: return null
+        if (norm.substringBefore('/') == DataLayout.PREVIOUS) return null
         val p = contentDir.resolve(norm).normalize()
         return if (p.startsWith(contentDir)) p else null
     }
+
+    private val previousDir: Path get() = contentDir.resolve(DataLayout.PREVIOUS)
+
+    /** Rohtext des Ausgangsstands (`base.yaml`) der aktiven Sprache, `null`, wenn er fehlt. */
+    fun readBaseYaml(): String? = runCatching {
+        contentDir.resolve(DataLayout.BASE_YAML).takeIf { it.isRegularFile() }?.readText()
+    }.getOrNull()
+
+    /** Geparkte Änderungen der aktiven Sprache; leer, wenn es keine gibt oder die Datei unlesbar ist. */
+    fun readPending(): List<PendingTile> =
+        readOrSetAside(contentDir.resolve(DataLayout.PENDING_YAML)) { PendingCodec.parse(it) ?: error("unlesbar") }.orEmpty()
+
+    private fun parseBase(language: Language): List<Tile>? =
+        readBaseYaml()?.let { (ContentParser.parse(it, language.strings) as? ParseResult.Ok)?.content?.tiles }
 
     override fun load(): LoadedState {
         Files.createDirectories(dataDir)
@@ -111,6 +140,7 @@ class FileAppStorage(
             brokenContentKept = contentBroken.exists(),
             warnings = warnings,
             firstStart = firstStart,
+            pending = readPending(),
         )
     }
 
@@ -132,34 +162,62 @@ class FileAppStorage(
         }
     }
 
-    private fun parseDefault(language: Language): Content =
-        (ContentParser.parse(defaultContentYaml(language), language.strings) as? ParseResult.Ok)?.content ?: Content.EMPTY
-
     /** Erststart oder Wiederherstellung: Standardinhalt über denselben Weg wie ein Import einspielen (ADR 0011). */
     private fun installDefaultSafely(language: Language): Content {
-        val content = runCatching { parseDefault(language) }.getOrDefault(Content.EMPTY)
-        runCatching { installContent(content, imageSource = null) }
+        val yaml = runCatching { defaultContentYaml(language) }.getOrNull()
+        val content = yaml?.let { (ContentParser.parse(it, language.strings) as? ParseResult.Ok)?.content } ?: Content.EMPTY
+        runCatching { installContent(content, imageSource = null, baseYaml = yaml?.takeIf { content != Content.EMPTY }) }
         return content
     }
 
     /**
      * Baut einen neuen Stand in `content.new/` auf und tauscht ihn atomar aus (ADR 0011).
-     * [imageSource] liefert die Bilddateien zu den relativen Pfaden des Inhalts.
+     * [imageSource] liefert die Bilddateien zu den relativen Pfaden des Inhalts und der geparkten Änderungen.
+     * [baseYaml] wird als Ausgangsstand gespeichert, [pending] als geparkte Änderungen (ADR 0032).
+     * [previousFrom]: Ordner, dessen Stand als Sicherung `previous/` mitkommt (ohne dessen eigene Sicherung).
      */
-    fun installContent(content: Content, imageSource: ((String) -> Path?)?) {
+    fun installContent(
+        content: Content,
+        imageSource: ((String) -> Path?)?,
+        baseYaml: String? = null,
+        pending: List<PendingTile> = emptyList(),
+        previousFrom: Path? = null,
+        beforeSwap: () -> Unit = {},
+    ) {
         AtomicFiles.deleteRecursively(contentNew)
         Files.createDirectories(contentNew)
         if (imageSource != null) {
-            for (rel in content.imagePaths()) {
+            for (rel in content.imagePaths() + pendingImagePaths(pending)) {
                 val src = imageSource(rel) ?: continue
                 val dst = contentNew.resolve(rel)
+                if (dst.exists()) continue
                 Files.createDirectories(dst.parent)
                 Files.copy(src, dst)
             }
         }
         AtomicFiles.writeText(contentNew.resolve(DataLayout.CONTENT_YAML), ContentWriter.write(content))
+        if (baseYaml != null) AtomicFiles.writeText(contentNew.resolve(DataLayout.BASE_YAML), baseYaml)
+        if (pending.isNotEmpty()) AtomicFiles.writeText(contentNew.resolve(DataLayout.PENDING_YAML), PendingCodec.write(pending))
+        if (previousFrom != null && previousFrom.resolve(DataLayout.CONTENT_YAML).isRegularFile()) {
+            copyState(previousFrom, contentNew.resolve(DataLayout.PREVIOUS))
+        }
+        beforeSwap()
         AtomicFiles.swapDirectories(contentDir, contentNew, contentOld)
     }
+
+    /** Kopiert einen Inhaltsstand ohne dessen Sicherung und ohne halb geschriebene Dateien. */
+    private fun copyState(from: Path, to: Path) {
+        Files.createDirectories(to)
+        Files.list(from).use { s -> s.iterator().asSequence().toList() }
+            .filter { it.fileName.toString() != DataLayout.PREVIOUS && !it.fileName.toString().startsWith(".") }
+            .forEach { src ->
+                val dst = to.resolve(src.fileName.toString())
+                if (src.isDirectory()) AtomicFiles.copyDirectory(src, dst) else Files.copy(src, dst)
+            }
+    }
+
+    private fun pendingImagePaths(pending: List<PendingTile>): Set<String> =
+        Content(tiles = pending.map { it.tile }).imagePaths()
 
     override fun saveSettings(settings: Settings) {
         scope.launch { runCatching { AtomicFiles.writeText(settingsFile, SettingsCodec.write(settings)) } }
@@ -183,17 +241,93 @@ class FileAppStorage(
     }
 
     override suspend fun restoreDefaultContent(language: Language, keepPeople: Boolean): Content = withContext(Dispatchers.IO) {
-        val default = parseDefault(language)
+        val yaml = defaultContentYaml(language)
+        val default = (ContentParser.parse(yaml, language.strings) as? ParseResult.Ok)?.content ?: Content.EMPTY
         // Personen des aktuellen Stands übernehmen (ADR 0031). Ist er unlesbar, gelten die Personen des Standards.
         val current = if (keepPeople) (readContent(language) as? ParseResult.Ok)?.content else null
         if (current == null) {
-            installContent(default, imageSource = null)
+            installContent(default, imageSource = null, baseYaml = yaml)
             return@withContext default
         }
         val content = default.copy(people = current.people)
         // Fotos der Personen aus dem bisherigen Stand kopieren, bevor er ausgetauscht wird.
-        installContent(content, imageSource = { rel -> resolveImage(rel)?.takeIf { it.isRegularFile() } })
+        installContent(content, imageSource = ::existingImage, baseYaml = yaml)
         content
+    }
+
+    private fun existingImage(rel: String): Path? = resolveImage(rel)?.takeIf { it.isRegularFile() }
+
+    /** Ein berechnetes Neuladen, noch nicht gespeichert (ADR 0032). */
+    private class Reload(val yaml: String, val content: Content, val pending: List<PendingTile>, val applied: Int, val parked: Int, val hasBase: Boolean)
+
+    /** Berechnet das Neuladen und prüft das Ergebnis. Wirft [ReloadCheckFailed], wenn die Prüfung fehlschlägt. */
+    private fun computeReload(language: Language, keepEdits: Boolean): Reload {
+        val yaml = defaultContentYaml(language)
+        val neu = (ContentParser.parse(yaml, language.strings) as? ParseResult.Ok)?.content
+            ?: throw ReloadCheckFailed(listOf("Standardinhalt unlesbar"))
+        val mine = (readContent(language) as? ParseResult.Ok)?.content
+        val base = parseBase(language)
+        val oldPending = if (keepEdits) readPending() else emptyList()
+        // Unlesbarer eigener Stand: Personen und Kacheln des Standards (ADR 0014, 0031).
+        val people = mine?.people ?: neu.people
+        if (!keepEdits || mine == null || base == null) {
+            // Ohne Ausgangsstand sind keine eigenen Änderungen bekannt: Der Kachelbaum wird ersetzt (ADR 0032).
+            // Früher Geparktes bleibt, ids, die der Standard jetzt verwendet, werden umbenannt.
+            val inUse = HashSet<String>().also { s -> neu.allTiles().forEach { s += it.id } }
+            val kept = oldPending.map { it.copy(tile = ContentMerge.renameCollisions(it.tile, inUse)) }
+            return Reload(yaml, Content(people, neu.tiles), kept, 0, 0, hasBase = base != null && mine != null)
+        }
+        val result = ContentMerge.merge(base, mine.tiles, neu.tiles, oldPending)
+        val problems = MergeCheck.verify(base, mine.tiles, result, oldPending)
+        if (problems.isNotEmpty()) throw ReloadCheckFailed(problems)
+        return Reload(yaml, Content(people, result.tiles), result.pending, result.applied, result.parked, hasBase = true)
+    }
+
+    override suspend fun previewReload(language: Language): ReloadPreview = withContext(Dispatchers.IO) {
+        val r = computeReload(language, keepEdits = true)
+        ReloadPreview(hasBase = r.hasBase, applied = r.applied, parked = r.parked)
+    }
+
+    override suspend fun reloadDefaultContent(language: Language, keepEdits: Boolean): ReloadOutcome =
+        withContext(Dispatchers.IO) { reloadBlocking(language, keepEdits) }
+
+    /** [beforeSwap] dient den Abbruchtests. */
+    internal fun reloadBlocking(language: Language, keepEdits: Boolean, beforeSwap: () -> Unit = {}): ReloadOutcome {
+        val r = computeReload(language, keepEdits)
+        // Bilder kommen aus dem bisherigen Stand; der bisherige Stand selbst wird die Sicherung.
+        installContent(r.content, ::existingImage, baseYaml = r.yaml, pending = r.pending, previousFrom = contentDir, beforeSwap = beforeSwap)
+        return ReloadOutcome(r.content, r.pending, r.applied, r.parked)
+    }
+
+    override suspend fun loadPending(): List<PendingTile> = withContext(Dispatchers.IO) { readPending() }
+
+    override suspend fun loadBaseTiles(language: Language): List<Tile>? = withContext(Dispatchers.IO) { parseBase(language) }
+
+    override suspend fun savePending(pending: List<PendingTile>) = withContext(Dispatchers.IO) {
+        val file = contentDir.resolve(DataLayout.PENDING_YAML)
+        if (pending.isEmpty()) Files.deleteIfExists(file) else AtomicFiles.writeText(file, PendingCodec.write(pending))
+        Unit
+    }
+
+    override fun backupTime(): String? = runCatching {
+        val f = previousDir.resolve(DataLayout.CONTENT_YAML)
+        if (!f.isRegularFile()) return null
+        java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(java.time.ZoneId.systemDefault())
+            .format(Files.getLastModifiedTime(f).toInstant())
+    }.getOrNull()
+
+    override suspend fun restoreBackup(language: Language): Pair<Content, List<PendingTile>>? = withContext(Dispatchers.IO) {
+        val prev = previousDir
+        val yaml = prev.resolve(DataLayout.CONTENT_YAML).takeIf { it.isRegularFile() }?.readText() ?: return@withContext null
+        val content = (ContentParser.parse(yaml, language.strings) as? ParseResult.Ok)?.content ?: return@withContext null
+        val pending = prev.resolve(DataLayout.PENDING_YAML).takeIf { it.isRegularFile() }
+            ?.let { PendingCodec.parse(it.readText()) }.orEmpty()
+        // Neuer Stand = Sicherung, neue Sicherung = bisheriger Stand: Ein zweiter Aufruf tauscht zurück.
+        AtomicFiles.deleteRecursively(contentNew)
+        copyState(prev, contentNew)
+        copyState(contentDir, contentNew.resolve(DataLayout.PREVIOUS))
+        AtomicFiles.swapDirectories(contentDir, contentNew, contentOld)
+        content to pending
     }
 
     private fun stash(language: Language): Path = dataDir.resolve(DataLayout.CONTENT_LANG_PREFIX + language.code)
@@ -233,7 +367,8 @@ class FileAppStorage(
     override suspend fun cleanupImages(content: Content) = withContext(Dispatchers.IO) {
         val dir = contentDir.resolve(DataLayout.IMAGES)
         if (!dir.isDirectory()) return@withContext
-        val used = content.imagePaths()
+        // Bilder geparkter Änderungen bleiben (ADR 0032). Die Sicherung liegt in `previous/` und ist nicht betroffen.
+        val used = content.imagePaths() + pendingImagePaths(readPending())
         Files.walk(dir).use { s -> s.iterator().asSequence().toList() }
             .filter { it.isRegularFile() }
             .forEach { f ->

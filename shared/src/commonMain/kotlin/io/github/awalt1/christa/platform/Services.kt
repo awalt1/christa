@@ -3,6 +3,8 @@ package io.github.awalt1.christa.platform
 import androidx.compose.ui.graphics.ImageBitmap
 import io.github.awalt1.christa.content.Content
 import io.github.awalt1.christa.content.Issue
+import io.github.awalt1.christa.content.PendingTile
+import io.github.awalt1.christa.content.Tile
 import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.settings.History
@@ -34,7 +36,21 @@ data class LoadedState(
     val warnings: List<Issue>,
     /** Erster Start: Es gab noch keinen Inhalt, der Standardinhalt wurde gerade eingespielt (ADR 0011, 0025). */
     val firstStart: Boolean = false,
+    /** Geparkte eigene Änderungen der aktuellen Sprache (ADR 0032). */
+    val pending: List<PendingTile> = emptyList(),
 )
+
+/**
+ * Vorschau auf „Standardinhalt neu laden“ (ADR 0032). [hasBase] `false`: Der Ausgangsstand fehlt, eigene Änderungen
+ * sind nicht bekannt und der Kachelbaum wird vollständig ersetzt.
+ */
+data class ReloadPreview(val hasBase: Boolean, val applied: Int, val parked: Int)
+
+/** Ergebnis von „Standardinhalt neu laden“ (ADR 0032). */
+data class ReloadOutcome(val content: Content, val pending: List<PendingTile>, val applied: Int, val parked: Int)
+
+/** Das Ergebnis des Abgleichs hat die Prüfung nicht bestanden; es wurde nichts geändert (ADR 0032). */
+class ReloadCheckFailed(val problems: List<String>) : Exception(problems.joinToString("; "))
 
 /** Dateien im App-Speicher (ADR 0011). Lesen beim Start, Schreiben im Hintergrund. */
 interface AppStorage {
@@ -58,6 +74,35 @@ interface AppStorage {
      * (ADR 0031).
      */
     suspend fun restoreDefaultContent(language: Language, keepPeople: Boolean = false): Content
+
+    /** Was „Standardinhalt neu laden“ mit den eigenen Änderungen machen würde, ohne etwas zu ändern (ADR 0032). */
+    suspend fun previewReload(language: Language): ReloadPreview
+
+    /**
+     * Lädt den mitgelieferten Standard der aktuellen Sprache neu (ADR 0032). Mit [keepEdits] werden die eigenen
+     * Änderungen übertragen, sonst wird der Kachelbaum ersetzt und Geparktes verworfen. Personen bleiben (ADR 0031).
+     * Der bisherige Stand wird als Sicherung abgelegt. Wirft [ReloadCheckFailed], wenn das Ergebnis die Prüfung nicht
+     * besteht; dann bleibt alles, wie es war.
+     */
+    suspend fun reloadDefaultContent(language: Language, keepEdits: Boolean): ReloadOutcome
+
+    /** Kacheln des Ausgangsstands (`base.yaml`) für die Kennzeichen im Editor; `null`, wenn er fehlt. */
+    suspend fun loadBaseTiles(language: Language): List<Tile>?
+
+    /** Geparkte Änderungen des aktiven Stands (ADR 0032). */
+    suspend fun loadPending(): List<PendingTile>
+
+    /** Speichert die geparkten Änderungen atomar (ADR 0032). */
+    suspend fun savePending(pending: List<PendingTile>)
+
+    /** Zeitpunkt der Sicherung vor dem letzten Neuladen als lesbarer Text, `null`, wenn es keine gibt (ADR 0032). */
+    fun backupTime(): String?
+
+    /**
+     * Tauscht die Sicherung gegen den aktuellen Stand (ADR 0032). Ein zweiter Aufruf macht das wieder rückgängig.
+     * `null`, wenn es keine lesbare Sicherung gibt.
+     */
+    suspend fun restoreBackup(language: Language): Pair<Content, List<PendingTile>>?
 
     /**
      * Wechselt den Inhaltsstand von [from] zu [to] (ADR 0030): Der aktuelle Stand wird für [from] beiseitegelegt,

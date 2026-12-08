@@ -66,8 +66,7 @@ object StringsDe : Strings {
     override val language = "Sprache"
     override val languageHint =
         "Sprache der Bedienung und der Sprachausgabe. Jede Sprache hat ihren eigenen Inhalt mit eigenen Änderungen, " +
-            "beim Wechsel wird der jeweilige Stand geladen. Zurück zum Standard geht nur mit „Standardinhalt " +
-            "wiederherstellen“, und das betrifft nur die aktuelle Sprache."
+            "beim Wechsel wird der jeweilige Stand geladen. „Standardinhalt neu laden“ betrifft nur die aktuelle Sprache."
     override val partialStepsTitle = "Teilschritte sprechen"
     override val partialStepsHint =
         "Beim Antippen einer weiterführenden Kachel ihren Baustein sprechen. Am Ende wird immer der ganze Satz gesprochen."
@@ -118,14 +117,35 @@ object StringsDe : Strings {
     override val importWarning =
         "Ein Import ersetzt den kompletten Inhalt. Änderungen, die nur auf diesem Gerät gemacht und nicht exportiert " +
             "wurden, gehen dabei verloren. Vorher exportieren!"
-    override val restoreButton = "Standardinhalt wiederherstellen …"
-    override val restoreTitle = "Standardinhalt wiederherstellen?"
-    override fun restoreText(language: Language) =
-        "Die Kacheln in der Sprache „${language.nativeName}“ werden durch den mitgelieferten Standardinhalt " +
-            "ersetzt, eigene Änderungen an Kacheln gehen dabei verloren. Die Personen bleiben mit Namen und Fotos " +
-            "erhalten. Der Inhalt der anderen Sprache bleibt unverändert. Vorher exportieren, wenn die Kacheln " +
-            "erhalten bleiben sollen."
-    override val restored = "Standardinhalt wiederhergestellt."
+    override val restoreButton = "Standardinhalt neu laden …"
+    override val restoreTitle = "Standardinhalt neu laden?"
+    override fun restoreText(language: Language, hasBase: Boolean, applied: Int, parked: Int) =
+        "Die Kacheln in der Sprache „${language.nativeName}“ werden auf den mitgelieferten Standardinhalt gebracht. " +
+            (
+                if (hasBase) {
+                    "Eigene Änderungen werden danach wieder angewendet: $applied werden übernommen" +
+                        (if (parked > 0) ", $parked lassen sich nicht zuordnen und werden zum Einsortieren aufgehoben." else ".")
+                } else {
+                    "Für diesen Stand sind keine eigenen Änderungen bekannt, die Kacheln werden deshalb vollständig " +
+                        "ersetzt. Ab dann werden eigene Änderungen gemerkt und beim nächsten Neuladen übernommen."
+                }
+                ) +
+            " Die Personen bleiben mit Namen und Fotos erhalten, die andere Sprache bleibt unverändert. Der bisherige " +
+            "Stand wird gesichert und lässt sich zurückholen."
+    override val restoreKeepEdits = "Neu laden"
+    override val restoreDiscardEdits = "Alles zurücksetzen"
+    override fun restored(applied: Int, parked: Int) =
+        "Standardinhalt neu geladen. $applied eigene Änderungen übernommen" +
+            if (parked > 0) ", $parked zum Einsortieren aufgehoben (unter „Kacheln“)." else "."
+    override val restoreCheckFailed =
+        "Die eigenen Änderungen ließen sich nicht sicher übertragen. Es wurde nichts geändert."
+    override fun backupButton(time: String) = "Stand vor dem letzten Neuladen zurückholen ($time) …"
+    override val backupTitle = "Stand vor dem letzten Neuladen zurückholen?"
+    override val backupText =
+        "Kacheln, Personen und Bilder dieser Sprache werden durch die Sicherung ersetzt. Der jetzige Stand wird " +
+            "dafür zur Sicherung, der Schritt lässt sich also wieder rückgängig machen."
+    override val backupRestored = "Der Stand vor dem letzten Neuladen ist wieder da."
+    override val backupMissing = "Es gibt keine lesbare Sicherung."
     override fun imported(tiles: Int, people: Int) = "Importiert: $tiles Kacheln, $people Personen."
     override val importConfirmTitle = "Paket importieren?"
     override val importImpossible = "Import nicht möglich"
@@ -243,6 +263,20 @@ object StringsDe : Strings {
         "Diese Kachel hat noch keine Unterkacheln. Sobald hier Kacheln stehen, öffnet sie eine Ebene, statt einen Satz zu sprechen."
     override fun openChildren(n: Int) = "Öffnen ($n)"
     override val addChildren = "Unterkacheln"
+
+    override val markAdded = "eigene"
+    override val markChanged = "geändert"
+    override fun pendingHint(n: Int) = if (n == 1) "1 Änderung nicht übernommen" else "$n Änderungen nicht übernommen"
+    override val pendingInfo =
+        "Diese eigenen Kacheln passten beim letzten Neuladen des Standardinhalts nicht mehr in den Baum, etwa weil " +
+            "ihr Thema entfallen ist. Sie lassen sich an passender Stelle einsortieren oder verwerfen."
+    override fun pendingOrigin(path: String) = if (path.isEmpty()) "bisher auf der Startseite" else "bisher unter $path"
+    override val pendingPlace = "Einsortieren …"
+    override val pendingDiscard = "Verwerfen"
+    override fun pendingPlacing(name: String) = "„$name“ einsortieren: Ebene öffnen, dann „Hier einsortieren“."
+    override val pendingPlaceHere = "Hier einsortieren"
+    override fun pendingDiscardTitle(name: String) = "„$name“ verwerfen?"
+    override val pendingDiscardText = "Die Kachel und ihre Unterkacheln werden endgültig gelöscht."
     override fun deleteTileText(descendants: Int) =
         if (descendants > 0) "Mit der Kachel werden auch ihre $descendants Unterkacheln gelöscht." else "Die Kachel wird gelöscht."
     override val describeTopic = "Thema (wird nicht gesprochen)"

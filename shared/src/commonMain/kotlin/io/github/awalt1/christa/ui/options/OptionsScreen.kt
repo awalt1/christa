@@ -46,6 +46,8 @@ import io.github.awalt1.christa.AppController
 import io.github.awalt1.christa.i18n.Language
 import io.github.awalt1.christa.i18n.Strings
 import io.github.awalt1.christa.platform.ImportPreview
+import io.github.awalt1.christa.platform.ReloadCheckFailed
+import io.github.awalt1.christa.platform.ReloadPreview
 import io.github.awalt1.christa.settings.Settings
 import io.github.awalt1.christa.ui.EmojiView
 import io.github.awalt1.christa.ui.Look
@@ -284,7 +286,9 @@ private fun ContentSection(c: AppController) {
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var preview by remember { mutableStateOf<ImportPreview?>(null) }
-    var confirmRestore by remember { mutableStateOf(false) }
+    var reloadPreview by remember { mutableStateOf<ReloadPreview?>(null) }
+    var confirmBackup by remember { mutableStateOf(false) }
+    var backupTime by remember { mutableStateOf(c.backupTime()) }
     val str = c.strings
 
     fun run(block: suspend () -> Unit) {
@@ -293,9 +297,12 @@ private fun ContentSection(c: AppController) {
         scope.launch {
             try {
                 block()
+            } catch (e: ReloadCheckFailed) {
+                message = str.restoreCheckFailed
             } catch (e: Exception) {
                 message = str.error(e.message ?: e::class.simpleName.orEmpty())
             } finally {
+                backupTime = c.backupTime()
                 busy = false
             }
         }
@@ -317,7 +324,10 @@ private fun ContentSection(c: AppController) {
         }
         Text(str.importWarning, color = Look.textMuted)
         HorizontalDivider()
-        OutlinedButton(enabled = !busy, onClick = { confirmRestore = true }) { Text(str.restoreButton) }
+        OutlinedButton(enabled = !busy, onClick = { run { reloadPreview = c.previewReload() } }) { Text(str.restoreButton) }
+        backupTime?.let { time ->
+            OutlinedButton(enabled = !busy, onClick = { confirmBackup = true }) { Text(str.backupButton(time)) }
+        }
         if (busy) Text(str.pleaseWait)
         message?.let { Text(it, fontWeight = FontWeight.SemiBold) }
     }
@@ -334,26 +344,46 @@ private fun ContentSection(c: AppController) {
                 run {
                     val content = c.services.exchange.commitImport(p, str)
                     c.replaceContent(content)
+                    c.reloadPending()
                     message = str.imported(content.allTiles().count(), content.people.size)
                 }
             },
         )
     }
-    if (confirmRestore) {
+    reloadPreview?.let { p ->
+        fun reload(keepEdits: Boolean) {
+            reloadPreview = null
+            run {
+                val r = c.reloadDefault(keepEdits)
+                message = str.restored(r.applied, r.parked)
+            }
+        }
         AlertDialog(
-            onDismissRequest = { confirmRestore = false },
+            onDismissRequest = { reloadPreview = null },
             title = { Text(str.restoreTitle) },
-            text = { Text(str.restoreText(c.settings.effectiveLanguage)) },
+            text = { Text(str.restoreText(c.settings.effectiveLanguage, p.hasBase, p.applied, p.parked)) },
+            confirmButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Ohne Ausgangsstand macht „Neu laden“ dasselbe wie „Alles zurücksetzen“, behält aber Geparktes.
+                    if (p.hasBase) OutlinedButton(onClick = { reload(keepEdits = false) }) { Text(str.restoreDiscardEdits) }
+                    Button(onClick = { reload(keepEdits = true) }) { Text(str.restoreKeepEdits) }
+                }
+            },
+            dismissButton = { TextButton(onClick = { reloadPreview = null }) { Text(str.cancel) } },
+        )
+    }
+    if (confirmBackup) {
+        AlertDialog(
+            onDismissRequest = { confirmBackup = false },
+            title = { Text(str.backupTitle) },
+            text = { Text(str.backupText) },
             confirmButton = {
                 Button(onClick = {
-                    confirmRestore = false
-                    run {
-                        c.replaceContent(c.services.storage.restoreDefaultContent(c.settings.effectiveLanguage, keepPeople = true))
-                        message = str.restored
-                    }
+                    confirmBackup = false
+                    run { message = if (c.restoreBackup()) str.backupRestored else str.backupMissing }
                 }) { Text(str.replace) }
             },
-            dismissButton = { TextButton(onClick = { confirmRestore = false }) { Text(str.cancel) } },
+            dismissButton = { TextButton(onClick = { confirmBackup = false }) { Text(str.cancel) } },
         )
     }
 }

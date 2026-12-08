@@ -23,6 +23,9 @@ Legende: [x] erledigt, [~] teilweise, [ ] offen
 - [x] Erststart mit Standardinhalt, defekte Dateien beiseitelegen (`.broken`), ADR 0014
 - [x] Einstellungen (`settings.yaml`) und Verlauf (`history.yaml`, 50 Einträge, im Hintergrund schreiben)
 - [x] ZIP-Import mit Prüfung (Zip-Slip, Größe, Bilder verkleinern) und Zusammenfassung, ZIP-Export (ADR 0006)
+- [x] Standard neu laden mit eigenen Änderungen (ADR 0032): Ausgangsstand `base.yaml`, geparkte Einträge
+  `pending.yaml`, Sicherung `previous/` je Sprache, Prüfung vor dem Speichern; Abgleich in `ContentMerge`, Prüfung in
+  `MergeCheck`, Zufallstests in `ContentMergeTest`
 
 ## 3. Oberfläche
 

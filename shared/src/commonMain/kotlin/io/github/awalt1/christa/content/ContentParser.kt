@@ -33,7 +33,8 @@ object ContentParser {
     private val TOP_KEYS = setOf("schema", "exported", "app_version", "people", "tiles")
     private val ELLIPSIS_END = Regex("\\s*(…|\\.\\.\\.)$")
 
-    fun parse(yaml: String, s: Strings = StringsDe): ParseResult {
+    /** [extraTopKeys]: weitere erlaubte Schlüssel der obersten Ebene (z. B. `origins` in `pending.yaml`, ADR 0032). */
+    fun parse(yaml: String, s: Strings = StringsDe, extraTopKeys: Set<String> = emptySet()): ParseResult {
         val root = try {
             Yaml.default.parseToYamlNode(yaml)
         } catch (e: Exception) {
@@ -57,7 +58,7 @@ object ContentParser {
         }
 
         val ctx = Context(s)
-        root.entries.keys.filter { it.content !in TOP_KEYS }.forEach {
+        root.entries.keys.filter { it.content !in TOP_KEYS && it.content !in extraTopKeys }.forEach {
             ctx.warn(it.line, s.pUnknownKey(it.content))
         }
         val people = parsePeople(root.entry("people"), ctx)

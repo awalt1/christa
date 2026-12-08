@@ -69,8 +69,7 @@ object StringsEn : Strings {
     override val language = "Language"
     override val languageHint =
         "Language of the menus and the speech output. Each language has its own content with its own changes, " +
-            "switching loads the respective one. Going back to the defaults only works with \"Restore default " +
-            "content\", and only for the current language."
+            "switching loads the respective one. \"Reload default content\" only affects the current language."
     override val partialStepsTitle = "Speak partial steps"
     override val partialStepsHint =
         "When a tile that opens a new level is tapped, speak its phrase. At the end, the whole sentence is always spoken."
@@ -121,13 +120,34 @@ object StringsEn : Strings {
     override val importWarning =
         "An import replaces the entire content. Changes made only on this device and not exported will be lost. " +
             "Export first!"
-    override val restoreButton = "Restore default content …"
-    override val restoreTitle = "Restore default content?"
-    override fun restoreText(language: Language) =
-        "The ${language.nativeName} tiles will be replaced by the built-in default content, your own changes to " +
-            "tiles will be lost. People are kept with their names and photos. The content of the other language is " +
-            "not touched. Export first if you want to keep the tiles."
-    override val restored = "Default content restored."
+    override val restoreButton = "Reload default content …"
+    override val restoreTitle = "Reload default content?"
+    override fun restoreText(language: Language, hasBase: Boolean, applied: Int, parked: Int) =
+        "The ${language.nativeName} tiles will be brought up to the built-in default content. " +
+            (
+                if (hasBase) {
+                    "Your own changes are applied again afterwards: $applied will be kept" +
+                        (if (parked > 0) ", $parked cannot be matched and are set aside for sorting in." else ".")
+                } else {
+                    "No own changes are known for this content, so the tiles will be replaced completely. From then " +
+                        "on, own changes are remembered and kept on the next reload."
+                }
+                ) +
+            " People are kept with their names and photos, the other language is not touched. The current content " +
+            "is backed up and can be brought back."
+    override val restoreKeepEdits = "Reload"
+    override val restoreDiscardEdits = "Reset everything"
+    override fun restored(applied: Int, parked: Int) =
+        "Default content reloaded. $applied own changes kept" +
+            if (parked > 0) ", $parked set aside for sorting in (under \"Tiles\")." else "."
+    override val restoreCheckFailed = "Your own changes could not be carried over safely. Nothing was changed."
+    override fun backupButton(time: String) = "Bring back the content before the last reload ($time) …"
+    override val backupTitle = "Bring back the content before the last reload?"
+    override val backupText =
+        "Tiles, people and images of this language are replaced by the backup. The current content becomes the " +
+            "backup instead, so this step can be undone."
+    override val backupRestored = "The content before the last reload is back."
+    override val backupMissing = "There is no readable backup."
     override fun imported(tiles: Int, people: Int) = "Imported: $tiles tiles, $people people."
     override val importConfirmTitle = "Import package?"
     override val importImpossible = "Import not possible"
@@ -246,6 +266,20 @@ object StringsEn : Strings {
         "This tile has no sub-tiles yet. As soon as there are tiles here, it opens a level instead of speaking a sentence."
     override fun openChildren(n: Int) = "Open ($n)"
     override val addChildren = "Sub-tiles"
+
+    override val markAdded = "own"
+    override val markChanged = "changed"
+    override fun pendingHint(n: Int) = if (n == 1) "1 change not applied" else "$n changes not applied"
+    override val pendingInfo =
+        "These own tiles no longer fitted into the tree when the default content was last reloaded, for example " +
+            "because their topic was removed. Sort them in at a suitable place or discard them."
+    override fun pendingOrigin(path: String) = if (path.isEmpty()) "previously on the home page" else "previously under $path"
+    override val pendingPlace = "Sort in …"
+    override val pendingDiscard = "Discard"
+    override fun pendingPlacing(name: String) = "Sort in “$name”: open a level, then “Sort in here”."
+    override val pendingPlaceHere = "Sort in here"
+    override fun pendingDiscardTitle(name: String) = "Discard “$name”?"
+    override val pendingDiscardText = "The tile and its sub-tiles will be deleted for good."
     override fun deleteTileText(descendants: Int) =
         if (descendants > 0) "Its $descendants sub-tiles will be deleted as well." else "The tile will be deleted."
     override val describeTopic = "Topic (not spoken)"

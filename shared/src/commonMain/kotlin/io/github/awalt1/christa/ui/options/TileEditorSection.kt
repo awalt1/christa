@@ -48,6 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.awalt1.christa.AppController
 import io.github.awalt1.christa.content.ContentEdit
+import io.github.awalt1.christa.content.ContentMerge
+import io.github.awalt1.christa.content.PendingTile
+import io.github.awalt1.christa.content.TileMark
 import io.github.awalt1.christa.content.Emoji
 import io.github.awalt1.christa.content.Motif
 import io.github.awalt1.christa.content.Only
@@ -74,7 +77,30 @@ fun TileEditorSection(c: AppController) {
     var isNew by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<Tile?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    var showPending by remember { mutableStateOf(false) }
+    var placing by remember { mutableStateOf<PendingTile?>(null) }
+    var discarding by remember { mutableStateOf<PendingTile?>(null) }
     val str = c.strings
+
+    // Kennzeichen „eigene“ / „geändert“ gegenüber dem Ausgangsstand (ADR 0032). Der wird nur neu gelesen, wenn der
+    // Inhalt als Ganzes ersetzt wurde.
+    val baseTiles by produceState<List<Tile>?>(null, c.baseGeneration, c.settings.effectiveLanguage) {
+        value = runCatching { c.services.storage.loadBaseTiles(c.settings.effectiveLanguage) }.getOrNull()
+    }
+    val marks = remember(baseTiles, c.content) {
+        baseTiles?.let { ContentMerge.marks(it, c.content.tiles) }.orEmpty()
+    }
+
+    fun pendingAction(block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+                error = null
+            } catch (e: Exception) {
+                error = str.saveFailed(e.message)
+            }
+        }
+    }
 
     val currentLevel = ContentEdit.level(c.content, path)
     // Pfad gibt es nicht mehr (z. B. nach einem Import): zurück zur Startseite.
@@ -101,6 +127,47 @@ fun TileEditorSection(c: AppController) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        placing?.let { p ->
+            // Einsortieren: Ebene öffnen, dann hier ablegen.
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Look.surface).padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(str.pendingPlacing(p.tile.label.ifEmpty { str.noLabel }), Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                Button(onClick = {
+                    placing = null
+                    pendingAction { c.placePending(p, path) }
+                }) { Text(str.pendingPlaceHere) }
+                TextButton(onClick = { placing = null }) { Text(str.cancel) }
+            }
+        }
+        if (c.pending.isNotEmpty() && placing == null) {
+            OutlinedButton(onClick = { showPending = !showPending }) {
+                Text((if (showPending) "▾ " else "▸ ") + str.pendingHint(c.pending.size), color = Look.emergency)
+            }
+            if (showPending) {
+                Text(str.pendingInfo, color = Look.textMuted)
+                for (p in c.pending) {
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Look.surface)
+                            .border(width = 2.dp, color = tileColor(p.tile.color), shape = RoundedCornerShape(10.dp)).padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        MotifView(p.tile.motif, c.services.images, Modifier.size(44.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            val label = if (p.tile.hasChildren) TileTree.withEllipsis(p.tile.label) else p.tile.label
+                            Text(label.ifEmpty { str.noLabel }, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+                            Text(str.pendingOrigin(p.origin.joinToString(" › ")), color = Look.textMuted, maxLines = 1)
+                        }
+                        OutlinedButton(onClick = { placing = p; showPending = false }) { Text(str.pendingPlace) }
+                        TextButton(onClick = { discarding = p }) { Text(str.pendingDiscard, color = Look.emergency) }
+                    }
+                }
+                HorizontalDivider()
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = { path = emptyList() }) { Text(str.home, fontSize = 16.sp) }
             crumbs.forEachIndexed { i, t ->
@@ -130,7 +197,18 @@ fun TileEditorSection(c: AppController) {
                     MotifView(t.motif, c.services.images, Modifier.size(52.dp))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(if (t.hasChildren) TileTree.withEllipsis(t.label) else t.label, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(if (t.hasChildren) TileTree.withEllipsis(t.label) else t.label, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+                            marks[t.id]?.let { m ->
+                                Text(
+                                    if (m == TileMark.ADDED) str.markAdded else str.markChanged,
+                                    Modifier.clip(RoundedCornerShape(6.dp)).background(Look.textMuted.copy(alpha = 0.15f))
+                                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                                    fontSize = 13.sp,
+                                    color = Look.textMuted,
+                                )
+                            }
+                        }
                         Text(describe(str, t), color = Look.textMuted, maxLines = 1)
                     }
                     TextButton(enabled = i > 0, onClick = { save { ContentEdit.move(it, path, t.id, -1) } }) { Text("▲") }
@@ -155,6 +233,20 @@ fun TileEditorSection(c: AppController) {
                     ContentEdit.upsert(content, path, withId)
                 }
             },
+        )
+    }
+    discarding?.let { p ->
+        AlertDialog(
+            onDismissRequest = { discarding = null },
+            title = { Text(str.pendingDiscardTitle(p.tile.label)) },
+            text = { Text(str.pendingDiscardText) },
+            confirmButton = {
+                Button(onClick = {
+                    discarding = null
+                    pendingAction { c.discardPending(p) }
+                }) { Text(str.pendingDiscard) }
+            },
+            dismissButton = { TextButton(onClick = { discarding = null }) { Text(str.cancel) } },
         )
     }
     deleting?.let { t ->

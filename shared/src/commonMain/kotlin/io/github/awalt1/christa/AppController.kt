@@ -4,6 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.awalt1.christa.content.Content
+import io.github.awalt1.christa.content.ContentEdit
+import io.github.awalt1.christa.content.ContentMerge
+import io.github.awalt1.christa.content.PendingTile
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.SentencePath
 import io.github.awalt1.christa.content.TapResult
@@ -21,6 +24,8 @@ import io.github.awalt1.christa.content.Motif
 import io.github.awalt1.christa.content.Placeholders
 import io.github.awalt1.christa.content.Tile
 import io.github.awalt1.christa.platform.AppServices
+import io.github.awalt1.christa.platform.ReloadOutcome
+import io.github.awalt1.christa.platform.ReloadPreview
 import io.github.awalt1.christa.settings.History
 import io.github.awalt1.christa.settings.Settings
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +63,12 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
     var screen by mutableStateOf(Screen.MAIN)
         private set
     var brokenContentKept by mutableStateOf(false)
+
+    /** Geparkte eigene Änderungen der aktuellen Sprache, Einsortieren im Admin-Bereich (ADR 0032). */
+    var pending by mutableStateOf<List<PendingTile>>(emptyList())
+
+    /** Zählt hoch, wenn der Inhalt als Ganzes ersetzt wurde (Ausgangsstand für die Kennzeichen neu lesen, ADR 0032). */
+    var baseGeneration by mutableStateOf(0)
         private set
     var loadWarnings by mutableStateOf<List<Issue>>(emptyList())
         private set
@@ -105,6 +116,7 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
                 history = s.history
                 learned = s.learned
                 brokenContentKept = s.brokenContentKept
+                pending = s.pending
                 loadWarnings = s.warnings
                 needsLanguageChoice = s.firstStart && s.settings.language == null
             }
@@ -142,7 +154,7 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
             return
         }
         scope.launch {
-            runCatching { services.storage.restoreDefaultContent(language) }.onSuccess { applyContent(it) }
+            runCatching { services.storage.restoreDefaultContent(language) }.onSuccess { applyContent(it); pending = emptyList(); baseGeneration++ }
             needsLanguageChoice = false
         }
     }
@@ -157,6 +169,8 @@ class AppController(val services: AppServices, private val scope: CoroutineScope
         val c = services.storage.switchContentLanguage(from, language)
         setLanguage(language)
         applyContent(c)
+        pending = runCatching { services.storage.loadPending() }.getOrDefault(emptyList())
+        baseGeneration++
     }
 
     /** Sprache der Bedienung und der Sprachausgabe ändern; der Inhalt bleibt unverändert (ADR 0025). */
@@ -465,6 +479,59 @@ ull = Standard des Systems), speichern
         services.storage.saveContent(c)
         applyContent(c)
         runCatching { services.storage.cleanupImages(c) }
+    }
+
+    // ---- Standard neu laden und geparkte Änderungen (ADR 0032) ----
+
+    /** Nach einem Import: geparkte Änderungen des neuen Stands lesen. */
+    suspend fun reloadPending() {
+        pending = runCatching { services.storage.loadPending() }.getOrDefault(emptyList())
+        baseGeneration++
+    }
+
+    suspend fun previewReload(): ReloadPreview = services.storage.previewReload(settings.effectiveLanguage)
+
+    /** Standard neu laden, mit oder ohne die eigenen Änderungen. Wirft, wenn nichts geändert wurde. */
+    suspend fun reloadDefault(keepEdits: Boolean): ReloadOutcome {
+        val r = services.storage.reloadDefaultContent(settings.effectiveLanguage, keepEdits)
+        applyContent(r.content)
+        pending = r.pending
+        baseGeneration++
+        return r
+    }
+
+    fun backupTime(): String? = runCatching { services.storage.backupTime() }.getOrNull()
+
+    /** Stand vor dem letzten Neuladen zurückholen; `false`, wenn es keine lesbare Sicherung gibt. */
+    suspend fun restoreBackup(): Boolean {
+        val (c, p) = services.storage.restoreBackup(settings.effectiveLanguage) ?: return false
+        applyContent(c)
+        pending = p
+        baseGeneration++
+        return true
+    }
+
+    /**
+     * Sortiert eine geparkte Änderung in die Ebene unter [path] ein (am Ende). Zuerst wird der Inhalt gespeichert, dann
+     * der Eintrag entfernt: Bricht es dazwischen ab, steht die Kachel doppelt da, verloren geht nichts.
+     */
+    suspend fun placePending(entry: PendingTile, path: List<String>) {
+        val level = ContentEdit.level(content, path) ?: return
+        val inUse = HashSet<String>()
+        content.allTiles().forEach { inUse += it.id }
+        val tile = ContentMerge.renameCollisions(entry.tile, inUse)
+        saveContent(ContentEdit.replaceLevel(content, path, level + tile))
+        val rest = pending.filter { it !== entry }
+        services.storage.savePending(rest)
+        pending = rest
+    }
+
+    /** Verwirft eine geparkte Änderung endgültig. */
+    suspend fun discardPending(entry: PendingTile) {
+        val rest = pending.filter { it !== entry }
+        services.storage.savePending(rest)
+        pending = rest
+        runCatching { services.storage.cleanupImages(content) }
     }
 
     companion object {

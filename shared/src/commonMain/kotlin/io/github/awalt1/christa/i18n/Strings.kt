@@ -120,8 +120,16 @@ interface Strings {
     val importWarning: String
     val restoreButton: String
     val restoreTitle: String
-    fun restoreText(language: Language): String
-    val restored: String
+    fun restoreText(language: Language, hasBase: Boolean, applied: Int, parked: Int): String
+    val restoreKeepEdits: String
+    val restoreDiscardEdits: String
+    fun restored(applied: Int, parked: Int): String
+    val restoreCheckFailed: String
+    fun backupButton(time: String): String
+    val backupTitle: String
+    val backupText: String
+    val backupRestored: String
+    val backupMissing: String
     fun imported(tiles: Int, people: Int): String
     val importConfirmTitle: String
     val importImpossible: String
@@ -219,6 +227,19 @@ interface Strings {
     val noChildrenHint: String
     fun openChildren(n: Int): String
     val addChildren: String
+
+    // ---- Eigene Änderungen und geparkte Einträge (ADR 0032) ----
+    val markAdded: String
+    val markChanged: String
+    fun pendingHint(n: Int): String
+    val pendingInfo: String
+    fun pendingOrigin(path: String): String
+    val pendingPlace: String
+    val pendingDiscard: String
+    fun pendingPlacing(name: String): String
+    val pendingPlaceHere: String
+    fun pendingDiscardTitle(name: String): String
+    val pendingDiscardText: String
     fun deleteTileText(descendants: Int): String
     val describeTopic: String
     fun describeSentence(s: String?): String

@@ -96,6 +96,10 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Persistenz:** Dateien im privaten App-Speicher, alles YAML, keine Datenbank, keine Cloud-Sicherung. Der Verlauf
   bleibt lokal über Neustarts erhalten. Beim Erststart wird ein umfangreicher, generischer Standardinhalt aus den
   Assets eingespielt ([ADR 0011](docs/adr/0011-persistenz-dateibasiert.md)).
+- **Standard neu laden:** Eigene Änderungen werden über die Kachel-ids gegen den gespeicherten Ausgangsstand
+  (`base.yaml`, je Sprache) erkannt und auf den neuen Standard übertragen. Nicht Zuordenbares wird geparkt
+  (`pending.yaml`), der Stand davor liegt als Sicherung in `previous/`. Im Standard die **ids stabil halten**
+  ([ADR 0032](docs/adr/0032-eigene-aenderungen-beim-neuladen.md)).
 - **Robustheit:** YAML wird beim Einlesen geprüft, nur Geprüftes wird gespeichert. Unlesbare Dateien werden beiseitegelegt
   und mit Standardwerten ersetzt. Bei Absturz startet die App neu, das Display bleibt an, bei Ausfall der Sprachausgabe
   bleibt der Satz sichtbar. Autostart ist zurückgestellt ([ADR 0014](docs/adr/0014-robustheit.md)).

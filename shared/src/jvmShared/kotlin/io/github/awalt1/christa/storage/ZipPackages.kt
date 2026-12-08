@@ -2,7 +2,10 @@ package io.github.awalt1.christa.storage
 
 import io.github.awalt1.christa.content.Content
 import io.github.awalt1.christa.content.ContentParser
+import io.github.awalt1.christa.content.ContentMerge
 import io.github.awalt1.christa.content.ContentWriter
+import io.github.awalt1.christa.content.PendingCodec
+import io.github.awalt1.christa.content.PendingTile
 import io.github.awalt1.christa.content.Issue
 import io.github.awalt1.christa.content.ParseResult
 import io.github.awalt1.christa.i18n.Strings
@@ -47,7 +50,10 @@ class ImportRejected(val issue: Issue) : Exception(issue.message)
  */
 class ZipPackages(private val storage: FileAppStorage) {
     private val tmpRoot: Path = storage.dataDir.resolve(DataLayout.IMPORT_TMP)
-    private val prepared = HashMap<String, Content>()
+    /** Vorbereiteter Import: Inhalt, Ausgangsstand und geparkte Änderungen (ADR 0032). */
+    private class Prepared(val content: Content, val baseYaml: String?, val pending: List<PendingTile>)
+
+    private val prepared = HashMap<String, Prepared>()
 
     /** Meldungen in der Sprache von [s] (ADR 0025). */
     fun prepare(input: InputStream, sourceName: String, s: Strings = StringsDe): ImportPreview {
@@ -65,9 +71,19 @@ class ZipPackages(private val storage: FileAppStorage) {
                 is ParseResult.Ok -> {
                     val warnings = r.warnings.toMutableList()
                     val out = work.resolve("out")
-                    val content = buildImages(r.content, root, out, warnings, s)
+                    // Ausgangsstand und geparkte Änderungen sind optional (ADR 0032); Unlesbares wird weggelassen.
+                    val baseYaml = readOptional(root, DataLayout.BASE_YAML)
+                        ?.takeIf { ContentParser.parse(it, s) is ParseResult.Ok }
+                    val pendingIn = readOptional(root, DataLayout.PENDING_YAML)?.let { PendingCodec.parse(it) }.orEmpty()
+                    // Bilder des Inhalts und der geparkten Änderungen in einem Durchgang aufbereiten.
+                    val combined = buildImages(r.content.copy(tiles = r.content.tiles + pendingIn.map { it.tile }), root, out, warnings, s)
+                    val content = combined.copy(tiles = combined.tiles.take(r.content.tiles.size))
+                    val inUse = HashSet<String>().also { ids -> content.allTiles().forEach { ids += it.id } }
+                    val pending = combined.tiles.drop(r.content.tiles.size).zip(pendingIn) { t, p ->
+                        PendingTile(ContentMerge.renameCollisions(t, inUse), p.origin)
+                    }
                     checkFreeSpace(out, s)
-                    prepared[token] = content
+                    prepared[token] = Prepared(content, baseYaml, pending)
                     ImportPreview(
                         token = token,
                         sourceName = sourceName,
@@ -93,11 +109,18 @@ class ZipPackages(private val storage: FileAppStorage) {
 
     /** Übernimmt den vorbereiteten Stand atomar (ADR 0006, 0011). */
     fun commit(token: String, s: Strings = StringsDe): Content {
-        val content = prepared[token] ?: throw IOException(s.zNotPrepared)
+        val p = prepared[token] ?: throw IOException(s.zNotPrepared)
         val out = tmpRoot.resolve(token).resolve("out")
-        storage.installContent(content) { rel -> out.resolve(rel).takeIf { it.isRegularFile() } }
+        // Ein Import ersetzt den Stand ohne neue Sicherung (ADR 0006); die Sicherung vom letzten Neuladen bleibt (ADR 0032).
+        storage.installContent(
+            p.content,
+            imageSource = { rel -> out.resolve(rel).takeIf { it.isRegularFile() } },
+            baseYaml = p.baseYaml,
+            pending = p.pending,
+            previousFrom = storage.contentDir.resolve(DataLayout.PREVIOUS),
+        )
         discard(token)
-        return content
+        return p.content
     }
 
     fun discard(token: String) {
@@ -203,6 +226,13 @@ class ZipPackages(private val storage: FileAppStorage) {
         return content.mapImages { mapping[it] }
     }
 
+    /** Liest eine optionale YAML-Datei des Pakets; `null`, wenn sie fehlt oder zu groß ist. */
+    private fun readOptional(root: Path, name: String): String? {
+        val f = root.resolve(name)
+        if (!f.isRegularFile() || Files.size(f) > ZipLimits.MAX_YAML_BYTES) return null
+        return runCatching { f.readText() }.getOrNull()
+    }
+
     private fun checkFreeSpace(out: Path, s: Strings) {
         val needed = Files.walk(out).use { st -> st.iterator().asSequence().toList().filter { it.isRegularFile() }.sumOf { Files.size(it) } }
         val free = runCatching { Files.getFileStore(storage.dataDir).usableSpace }.getOrDefault(Long.MAX_VALUE)
@@ -211,13 +241,24 @@ class ZipPackages(private val storage: FileAppStorage) {
         }
     }
 
-    /** Schreibt den aktuellen Stand als ZIP-Paket (ADR 0006). */
+    /**
+     * Schreibt den aktuellen Stand als ZIP-Paket (ADR 0006). Dazu kommen, falls vorhanden, der Ausgangsstand und die
+     * geparkten Änderungen samt Bildern (ADR 0032), nicht aber die Sicherung `previous/`.
+     */
     fun export(content: Content, output: OutputStream, exported: String, appVersion: String) {
+        val pending = storage.readPending()
+        val baseYaml = storage.readBaseYaml()
         ZipOutputStream(output.buffered()).use { zip ->
-            zip.putNextEntry(ZipEntry(DataLayout.CONTENT_YAML))
-            zip.write(ContentWriter.write(content, exported = exported, appVersion = appVersion).toByteArray(Charsets.UTF_8))
-            zip.closeEntry()
-            for (rel in content.imagePaths().sorted()) {
+            fun text(name: String, value: String) {
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(value.toByteArray(Charsets.UTF_8))
+                zip.closeEntry()
+            }
+            text(DataLayout.CONTENT_YAML, ContentWriter.write(content, exported = exported, appVersion = appVersion))
+            if (baseYaml != null) text(DataLayout.BASE_YAML, baseYaml)
+            if (pending.isNotEmpty()) text(DataLayout.PENDING_YAML, PendingCodec.write(pending))
+            val images = content.imagePaths() + Content(tiles = pending.map { it.tile }).imagePaths()
+            for (rel in images.sorted()) {
                 val file = storage.resolveImage(rel) ?: continue
                 if (!file.exists()) continue
                 zip.putNextEntry(ZipEntry(rel))
