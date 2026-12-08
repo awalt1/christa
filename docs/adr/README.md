@@ -62,7 +62,7 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0013](0013-bildschirmaufbau.md) | Bildschirmaufbau im Querformat | Akzeptiert, Blättern ersetzt durch 0026, Panel durch 0027 und 0029 |
 | [0014](0014-robustheit.md) | Robustheit: Fehler, Absturz und Display | Akzeptiert |
 | [0015](0015-kacheln-ohne-sprachausgabe.md) | Kacheln ohne Sprachausgabe (`sprechen: false`) | Akzeptiert |
-| [0016](0016-personen-und-platzhalter.md) | Personen zentral verwalten, Platzhalter in Kacheln | Akzeptiert |
+| [0016](0016-personen-und-platzhalter.md) | Personen zentral verwalten, Platzhalter in Kacheln | Akzeptiert, Standardpersonen ersetzt durch 0035 |
 | [0017](0017-yaml-schema-label-text-englisch.md) | YAML-Schema, Fassung 2: `label` und `text`, englische Schlüssel | Akzeptiert |
 | [0018](0018-weiterfuehrende-kacheln-auslassungspunkte.md) | Weiterführende Kacheln zeigen automatisch „…“ | Akzeptiert |
 | [0019](0019-ganzer-satz-am-pfadende.md) | Am Pfadende wird der ganze Satz gesprochen | Akzeptiert |
@@ -80,3 +80,5 @@ Kleinigkeiten, die sich mit einem Commit wieder ändern lassen, brauchen kein AD
 | [0031](0031-wiederherstellen-behaelt-personen.md) | „Standardinhalt wiederherstellen“ behält die Personen | Akzeptiert, teilweise ersetzt durch 0032 |
 | [0032](0032-eigene-aenderungen-beim-neuladen.md) | Eigene Änderungen beim Neuladen des Standardinhalts übernehmen | Akzeptiert |
 | [0033](0033-proportionale-skalierung.md) | Proportionale Skalierung auf andere Bildschirmgrößen | Akzeptiert |
+| [0034](0034-verteilung-ueber-app-stores.md) | Verteilung über Play Store und F-Droid mit eigener Store-Variante | Vorgeschlagen |
+| [0035](0035-neutrale-platzhalter-personen.md) | Neutrale Platzhalter statt Kürzel im Standardpaket | Akzeptiert |

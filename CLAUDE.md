@@ -112,7 +112,8 @@ Kernelemente des Erstentwurfs (noch zu prüfen):
 - **Personen:** Personen und Tiere werden einmal im Optionsmenü angelegt (`people`) und mit dem Inhalt exportiert.
   Kacheln mit `{name}`/`{dative}`/`{accusative}` erscheinen einmal je Person, darunter gilt die gewählte Person
   (Personenseite). Es werden immer alle Personen gezeigt, `only: humans`/`only: animals` filtert. Das Standardpaket
-  enthält nur Kürzel als Platzhalter ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md)).
+  enthält nur die neutralen Platzhalter `person1` und `animal1` ([ADR 0016](docs/adr/0016-personen-und-platzhalter.md),
+  [ADR 0035](docs/adr/0035-neutrale-platzhalter-personen.md)).
 - **Freitext:** Die App fügt am Ende jeder Ebene die Kachel „anderes…“ ein. Sie öffnet eine große QWERTZ-Tastatur,
   in der der bisherige Pfadsatz schon steht, mit Autovervollständigung und Vorschlag fürs nächste Wort. Die Wortliste
   kombiniert Untertitel-Häufigkeiten (FrequencyWords, CC BY-SA 4.0) mit der Schreibung aus den Leipzig-Korpora (CC BY).
@@ -164,8 +165,11 @@ Gradle liest ihn aus `~/.gradle/gradle.properties` (`christa.signing.*`). Fehlt 
 Kommandozeile (Java aus Android Studio, z. B. `JAVA_HOME=C:\Program Files\Android\Android Studio\jbr`):
 
 - Desktop starten: `gradlew :desktopApp:run`
-- Im Emulator installieren: `gradlew :androidApp:installDebug` (Emulator „New_Lenovo“, Android 10, 1200 × 1920)
-- Alles bauen: `gradlew :desktopApp:build :androidApp:assembleDebug`
+- Im Emulator installieren: `gradlew :androidApp:installGithubDebug` (Emulator „New_Lenovo“, Android 10, 1200 × 1920)
+- Alles bauen: `gradlew :desktopApp:build :androidApp:assembleGithubDebug`
+- Zwei Android-Varianten ([ADR 0034](docs/adr/0034-verteilung-ueber-app-stores.md)): `github` mit Update über
+  GitHub Releases, `store` für Play Store und F-Droid ohne Update-Funktion und ohne Internet
+  (`gradlew :androidApp:bundleStoreRelease` baut das AAB für die Play Console)
 - Release veröffentlichen: `powershell -ExecutionPolicy Bypass -File tools\release.ps1` (vorher `versionName` und
   `versionCode` in `androidApp/build.gradle.kts` erhöhen; `-DryRun` baut nur, `-NotesFile notes.md` übergibt die
   Beschreibung, `-Yes` veröffentlicht ohne Rückfrage, etwa wenn Claude das Skript ausführt)

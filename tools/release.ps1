@@ -9,7 +9,8 @@
     2. Stoppt die Gradle-Daemons, löscht androidApp/build (OneDrive sperrt dort sonst gern Dateien),
        führt die Tests aus und baut das Release-APK (signiert mit dem einen Schlüssel aus
        ~/.gradle/gradle.properties).
-    3. Prüft die Signatur mit apksigner und legt das APK als dist/christa-X.Y.Z.apk ab.
+    3. Prüft die Signatur mit apksigner und legt das APK (Variante "github") als dist/christa-X.Y.Z.apk ab,
+       dazu das Bundle der Variante "store" als dist/christa-X.Y.Z-store.aab für die Play Console (ADR 0034).
     4. Nach Rückfrage (oder sofort mit -Yes): Tag vX.Y.Z setzen und pushen, GitHub-Release mit dem APK
        anlegen. Die Beschreibung geht immer als Datei an gh (--notes-file), damit Anführungszeichen und
        Umlaute unter Windows PowerShell 5.1 heil ankommen.
@@ -113,9 +114,12 @@ if (Test-Path "androidApp\build") {
     catch { Stop-Release "androidApp\build ließ sich nicht löschen (OneDrive oder Android Studio greift darauf zu?): $_" }
 }
 Write-Host "Tests und Release-Build ..." -ForegroundColor Cyan
-Invoke-Native ".\gradlew.bat" @("--console=plain", ":shared:desktopTest", ":androidApp:assembleRelease")
-$apk = "androidApp\build\outputs\apk\release\androidApp-release.apk"
+# Variante "github" als APK fürs GitHub-Release, Variante "store" als AAB für den Play Store (ADR 0034).
+Invoke-Native ".\gradlew.bat" @("--console=plain", ":shared:desktopTest", ":androidApp:assembleGithubRelease", ":androidApp:bundleStoreRelease")
+$apk = "androidApp\build\outputs\apk\github\release\androidApp-github-release.apk"
 if (-not (Test-Path $apk)) { Stop-Release "Release-APK nicht gefunden: $apk" }
+$aab = "androidApp\build\outputs\bundle\storeRelease\androidApp-store-release.aab"
+if (-not (Test-Path $aab)) { Stop-Release "Store-Bundle nicht gefunden: $aab" }
 
 # ---- Signatur prüfen ----
 $sdk = $env:ANDROID_HOME
@@ -134,6 +138,10 @@ $out = "dist\christa-$version.apk"
 Copy-Item $apk $out -Force
 $size = [math]::Round((Get-Item $out).Length / 1MB, 1)
 Write-Host "APK: $out ($size MB)" -ForegroundColor Green
+# Das Bundle kommt nicht ins GitHub-Release, es wird von Hand in der Play Console hochgeladen.
+$outAab = "dist\christa-$version-store.aab"
+Copy-Item $aab $outAab -Force
+Write-Host "Store-Bundle (Play Console): $outAab" -ForegroundColor Green
 
 if ($DryRun) {
     Write-Host "Probelauf: nichts getaggt, nichts veröffentlicht." -ForegroundColor Yellow

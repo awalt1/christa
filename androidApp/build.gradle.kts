@@ -27,6 +27,26 @@ android {
         versionName = "0.2.0"
     }
 
+    // Zwei Varianten (ADR 0034): "github" mit Selbstaktualisierung über GitHub Releases (ADR 0010),
+    // "store" für Play Store und F-Droid ohne Update-Funktion, ohne INTERNET und REQUEST_INSTALL_PACKAGES.
+    // Beide haben dieselbe App-ID und werden mit demselben Schlüssel signiert.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            isDefault = true
+            buildConfigField("boolean", "SELF_UPDATE", "true")
+        }
+        create("store") {
+            dimension = "distribution"
+            buildConfigField("boolean", "SELF_UPDATE", "false")
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     signingConfigs {
         create("christa") {
             if (hasSigning) {

@@ -48,9 +48,9 @@ import kotlin.system.exitProcess
 
 /**
  * Plattformdienste für Android. Wird in `onCreate` der Activity erzeugt, weil die Dateiauswahl
- * dort angemeldet werden muss.
+ * dort angemeldet werden muss. [selfUpdate] `false` für die Store-Variante ohne Update über GitHub (ADR 0034).
  */
-class AndroidServices(activity: ComponentActivity) {
+class AndroidServices(activity: ComponentActivity, selfUpdate: Boolean = true) {
     private val ctx: Context = activity.applicationContext
     private val dataDir = ctx.filesDir.toPath()
     private val storage = FileAppStorage(dataDir, defaultContentYaml = { DefaultContent.yaml(it) })
@@ -66,7 +66,7 @@ class AndroidServices(activity: ComponentActivity) {
         images = JvmImageLoader(storage),
         device = AndroidDevice(ctx),
         appVersion = appVersion(ctx),
-        updater = AndroidUpdater(ctx),
+        updater = if (selfUpdate) AndroidUpdater(ctx) else null,
     )
 
     fun onResume() = speech.onResume()
@@ -107,7 +107,7 @@ class AndroidServices(activity: ComponentActivity) {
  * Android-TextToSpeech mit der Stimme der eingestellten Sprache (ADR 0025).
  * Initialisierung asynchron, Kacheln sind sofort bedienbar (ADR 0014).
  *
- * Die Stimme kann aus allen installierten Engines gewählt werden (z. B. Google oder SherpaTTS). Gespeichert wird
+ * Die Stimme kann aus allen installierten Engines gewählt werden (z. B. Google). Gespeichert wird
  * `engine:stimme` ([VoiceOption.key]); die App verbindet sich dann gezielt mit dieser Engine, unabhängig von der
  * Systemeinstellung. Ist die Engine nicht mehr installiert, nimmt Android die Standard-Engine.
  */

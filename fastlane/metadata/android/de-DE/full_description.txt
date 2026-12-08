@@ -1,0 +1,38 @@
+Christa ist eine App für Unterstützte Kommunikation (UK) auf Android-Tablets. Sie hilft Menschen, die nicht mehr verlässlich sprechen können und deren Hände nur eingeschränkt mitmachen, sich schnell und selbstbestimmt mitzuteilen.
+
+Man wählt über große Kacheln mit Bild und Text eine Aussage aus, und das Tablet spricht sie laut aus. Ein vollständiger Satz ist in der Regel nach zwei bis drei Berührungen erreicht.
+
+<b>Für eingeschränkte Motorik gemacht</b>
+• Große Kacheln, etwa sechs bis acht pro Seite, Größe einstellbar
+• Auslösung schon beim Berühren, mit Sperrzeit gegen versehentliches Doppeltippen
+• Große Blättertasten statt Wischen
+• Ja, Nein, Klingel, Verlauf und ein Notfallsignal sind immer mit einem Tipp erreichbar
+
+<b>Umfangreicher Wortschatz</b>
+• Rund 5000 Kacheln in elf Themen, etwa Essen und Trinken, Hilfe und Pflege, Schmerzen und Gesundheit, Befinden, Familie und Freunde, Freizeit
+• Sätze entstehen Schritt für Schritt aus Bausteinen: erst der Satzanfang, dann die Ergänzung
+• Schon Teilschritte werden gesprochen, das Gegenüber weiß früh Bescheid
+• „anderes…“ öffnet auf jeder Ebene eine große Tastatur mit Wortvorschlägen, der bisherige Satz steht schon darin
+
+<b>Persönlich einrichten</b>
+• Familie, Freunde und Haustiere einmal anlegen, mit Foto. Sie erscheinen danach automatisch überall, wo ein Satz sie braucht
+• Kacheln direkt auf dem Tablet anlegen und bearbeiten (Admin-Bereich, geschützt durch langes Drücken)
+• Export und Import als ZIP-Paket zur Sicherung und zur Bearbeitung am PC
+• Eigene Änderungen bleiben erhalten, wenn ein verbesserter Standardinhalt geladen wird
+
+<b>Vollständig offline und privat</b>
+• Inhalte, Bilder, Einstellungen und Sprachausgabe bleiben auf dem Gerät
+• Kein Konto, keine Werbung, kein Tracking, keine Internetverbindung nötig
+• Die Sprachausgabe nutzt die Android-Sprachausgabe mit einer Offline-Stimme
+
+<b>Deutsch und Englisch</b>
+Die Sprache wird beim ersten Start gewählt und lässt sich jederzeit ändern. Sie gilt für Oberfläche, Wortschatz und Stimme.
+
+<b>Freie Software</b>
+Christa ist Open Source unter der GNU GPL 3.0. Quellcode: https://github.com/awalt1/christa
+Emoji-Grafiken: OpenMoji (CC BY-SA 4.0).
+
+<b>Wichtiger Hinweis</b>
+Christa ist kein Medizinprodukt. Der Notfall-Knopf alarmiert niemanden, er spielt nur ein lautes Signal ab und spricht einen Satz. Er ersetzt keinen Hausnotruf.
+
+Empfohlen für Tablets ab 10 Zoll im Querformat, ab Android 10.

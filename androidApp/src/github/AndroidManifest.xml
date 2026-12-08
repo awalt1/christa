@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur Variante "github" (ADR 0034): Update über GitHub Releases (ADR 0010).
+     Die Variante "store" (Play Store, F-Droid) hat keine dieser Angaben und arbeitet vollständig offline. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nur für die manuelle Update-Prüfung im Admin-Bereich. Sonst arbeitet die App offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <!-- Rückmeldung der Update-Installation (ADR 0010). -->
+        <receiver
+            android:name="io.github.awalt1.christa.platform.UpdateReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

@@ -18,7 +18,8 @@ class MainActivity : ComponentActivity() {
         // Display bleibt an, solange die App im Vordergrund ist (ADR 0014).
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemBars()
-        platform = AndroidServices(this)
+        // Die Update-Funktion gibt es nur in der Variante "github" (ADR 0034).
+        platform = AndroidServices(this, selfUpdate = BuildConfig.SELF_UPDATE)
         setContent { App(platform.services) }
     }
 

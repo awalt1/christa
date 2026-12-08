@@ -1,0 +1,38 @@
+Christa is an AAC (augmentative and alternative communication) app for Android tablets. It helps people who can no longer speak reliably, and whose hands only partly cooperate, to communicate quickly and on their own terms.
+
+You pick a statement from large tiles with a picture and text, and the tablet speaks it aloud. As a rule, a complete sentence takes two to three touches.
+
+<b>Built for limited motor control</b>
+• Large tiles, about six to eight per page, adjustable size
+• Activation on touch, with a lockout time against accidental double taps
+• Large page buttons instead of swiping
+• Yes, No, a bell, the history and an emergency signal are always one tap away
+
+<b>Rich vocabulary</b>
+• About 5,000 tiles in eleven topics, such as food and drink, help and care, pain and health, feelings, family and friends, leisure
+• Sentences are built step by step from phrases: first the beginning, then the rest
+• Each step is spoken right away, so the other person understands early
+• "other …" opens a large keyboard with word suggestions on every level, with the sentence so far already filled in
+
+<b>Make it personal</b>
+• Add family, friends and pets once, with a photo. They then appear automatically wherever a sentence needs them
+• Create and edit tiles directly on the tablet (admin area, protected by a long press)
+• Export and import as a ZIP package for backup and for editing on a PC
+• Your own changes are kept when an improved default content is loaded
+
+<b>Fully offline and private</b>
+• Content, images, settings and speech stay on the device
+• No account, no ads, no tracking, no internet connection needed
+• Speech uses Android's text-to-speech with an offline voice
+
+<b>German and English</b>
+The language is chosen on first start and can be changed at any time. It applies to the interface, the vocabulary and the voice.
+
+<b>Free software</b>
+Christa is open source under the GNU GPL 3.0. Source code: https://github.com/awalt1/christa
+Emoji graphics: OpenMoji (CC BY-SA 4.0).
+
+<b>Important</b>
+Christa is not a medical device. The emergency button does not alert anyone; it only plays a loud signal and speaks a sentence. It does not replace a personal emergency alarm.
+
+Recommended for tablets of 10 inches or larger in landscape mode, Android 10 or later.

@@ -4,9 +4,8 @@
     <!-- Kurze Vibration beim Antippen (ADR 0012). -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Nur für die manuelle Update-Prüfung im Admin-Bereich (ADR 0010). Sonst arbeitet die App offline. -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- INTERNET, REQUEST_INSTALL_PACKAGES und der UpdateReceiver stehen nur in der Variante "github"
+         (src/github/AndroidManifest.xml, ADR 0010, 0034). -->
 
     <!-- Sprachausgabe: Android 11+ verlangt die Angabe, dass die App TTS-Dienste nutzt. -->
     <queries>
@@ -36,11 +35,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Rückmeldung der Update-Installation (ADR 0010). -->
-        <receiver
-            android:name="io.github.awalt1.christa.platform.UpdateReceiver"
-            android:exported="false" />
     </application>
 
 </manifest>
