@@ -48,8 +48,7 @@ class StorageTest {
             val r = ContentParser.parse(DefaultContent.yaml(language), language.strings)
             if (r !is ParseResult.Ok) fail("Standardinhalt ($language) abgelehnt: $r")
             assertEquals(emptyList(), r.warnings, r.warnings.joinToString("\n"))
-            // Der englische Standardinhalt folgt dem überarbeiteten deutschen in einem eigenen Schritt.
-            assertEquals(if (language == Language.DE) 11 else 8, r.content.tiles.size)
+            assertEquals(11, r.content.tiles.size)
             assertEquals(12, r.content.people.size)
         }
     }

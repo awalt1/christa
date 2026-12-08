@@ -2,7 +2,9 @@
 
 > Umgesetzt in `shared/src/commonMain/resources/default-content/de/content.yaml`. Die englische Fassung liegt in
 > `default-content/en/content.yaml` ([ADR 0025](adr/0025-zweisprachigkeit.md)). Sie ist eine Übersetzung, deren Satzbausteine
-> an die englische Grammatik angepasst sind. Ändert sich der deutsche Inhalt, wird sie nicht automatisch mitgeändert.
+> an die englische Grammatik angepasst sind. Sie hat dieselbe Struktur und dieselben `id`s wie die deutsche, ist aber,
+> wo nötig, an englischsprachige Gewohnheiten angepasst (etwa bei Kartenspielen, Sportarten und Behördengängen).
+> Ändert sich der deutsche Inhalt, wird sie nicht automatisch mitgeändert.
 >
 > **Status: umgesetzt, im Dezember 2026 überarbeitet.** Das ist die Grundlage für das mitgelieferte Standardpaket
 > ([ADR 0011](adr/0011-persistenz-dateibasiert.md)). Für die Überarbeitung wurde der Bedarf neu gesammelt, in drei
